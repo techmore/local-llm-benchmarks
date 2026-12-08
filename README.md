@@ -1,5 +1,7 @@
 # Local LLM benchmarks on Apple M1 Pro
 
+[Qwen 4 research register and prioritized device experiments](research.md)
+
 2021 MacBook Pro, Apple M1 Pro with 16 GPU cores and 32 GB of unified memory. macOS 27.2.1, connected to AC power.
 
 Each configuration uses an 8,192-token context, one active request, greedy sampling, thinking disabled, and up to 128 output tokens. The figures are medians of three runs after a warm-up request. Prompt caching is disabled. First-token latency is measured at the local HTTP client. Prompt and generation rates come from each server's timing data.
