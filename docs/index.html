@@ -8,10 +8,20 @@
 .prefix-plot th:first-child{width:24%}.prefix-plot td small,.prefix-stage{display:block;color:var(--muted);font-size:.76rem}
 .prefix-meter{height:6px;margin:4px 0;background:#edf0ed}.prefix-fill{display:block;height:100%;background:#677675}
 .prefix-fill.reuse{background:var(--green)}.prefix-plot caption{text-align:left;color:var(--muted);font-size:.85rem}
-.checkpoint-list th:first-child{width:36%}.checkpoint-list td,.checkpoint-list th{font-size:.875rem}.checkpoint-list h3{font-size:1.15rem}.checkpoint-list caption{padding-bottom:.5rem}
-</style><header><div class="meta">Local inference</div><h1>Benchmark notebook</h1><p>Instruction following and generation speed on iPhone 14 Pro and M1 Pro.</p></header>
-<main><nav aria-label="Notebook views"><a href="#overview">Quality vs speed</a><a href="#iterations">Iterations</a><a href="#changes">Change log</a></nav>
-<section id="overview"><p>Compare iPhone optimization runs in the first table. Each numbered point in the quality plots represents a nine-turn Multi-IF pilot.</p><div class="devices" id="comparison"></div></section>
+.checkpoint-list th:first-child{width:36%}.checkpoint-list td,.checkpoint-list th{font-size:.875rem}.checkpoint-list h3{font-size:1.15rem}.pilot-result{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.pilot-result h4{margin:0 0 4px;font-size:1rem}.checkpoint-list caption{padding-bottom:.5rem}
+
+#comparison{display:block}.snapshot-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.snapshot-plots>section,.quality-chart{min-width:0}.snapshot-plots h3,.quality-chart h3{margin:0 0 6px;font-size:1.05rem}
+#m1-pro{margin-top:32px}#m1-pro .quality-chart{max-width:620px}.checkpoint-list{margin-top:14px}
+.snapshot-graphic{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+.snapshot-graphic text{font:14px system-ui;fill:var(--ink)}.snapshot-graphic .value{font-weight:650}.snapshot-graphic .note{font-size:12px;fill:var(--muted)}
+nav{position:sticky;top:0;z-index:3;background:var(--paper);gap:clamp(12px,3vw,36px);margin:0 0 12px}
+#iphone,#iphone-checkpoints,#m1-pro,#iphone-prefix-quality,#iterations,#changes{scroll-margin-top:48px}
+header{padding-top:16px;padding-bottom:8px}header h1{font-size:clamp(1.65rem,3.6vw,3rem)}main{padding-top:0}
+@media(max-width:740px){.snapshot-plots{grid-template-columns:1fr;gap:14px}.device-panel h2{margin:3px 0 12px}nav{font-size:.88rem;gap:14px}}
+</style><header><h1>Benchmark notebook</h1></header>
+<main><nav aria-label="Notebook views"><a href="#iphone">iPhone plots</a><a href="#m1-pro">M1 Pro plots</a><a href="#iterations">Iterations</a><a href="#changes">Change log</a></nav>
+<section id="overview"><div class="devices" id="comparison"></div></section>
 <section id="iterations" hidden><div class="devices" id="charts"></div></section>
 <section id="changes" hidden><h2>Change log</h2><div id="logs"></div></section></main>
 <template id="device-chart"><section class="device-panel"><h2></h2><div class="filters"><label>Workload<select data-ref="workload"></select></label><label>Metric<select data-ref="metric"></select></label></div><div class="plot" aria-live="polite"><h3 data-ref="plotTitle"></h3><p class="sub" data-ref="caption"></p><div data-ref="trend"></div><div data-ref="bars"></div></div></section></template><footer><a href="https://github.com/techmore/local-llm-benchmarks">Benchmark repository</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/research.md">Research register</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/progress.jsonl">Machine-readable log</a></footer>
@@ -77,9 +87,9 @@ for(const [device, previousWorkload] of [['M1 Pro','Context sweep · 256 output'
 }
 const devices = ['iPhone 14 Pro', 'M1 Pro'];
 const checkpoints = events.flatMap(event => event.series
- .filter(row => row.workload === pilot && row.n === 9 && Number.isFinite(row.metrics.strict) && Number.isFinite(row.metrics.decode))
+ .filter(row => row.workload === pilot && row.n === 9 && (!event.quality_pilot || event.quality_pilot.completed === 9) && Number.isFinite(row.metrics.strict) && Number.isFinite(row.metrics.decode))
  .map(row => ({event, row})));
-const ceiling = Math.max(5, ...checkpoints.map(({row}) => Math.ceil(row.metrics.decode / 5) * 5));
+
 function mark(parent, tag, attrs, content) {
  const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
  for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
@@ -167,10 +177,66 @@ function prefixPlot(panel) {
  draw();
  panel.append(box);
 }
+function iphoneQualitySummary(box) {
+ const event = events.findLast(e => e.device === devices[0] && e.quality_pilot && e.report === 'iphone14-multi-if-prefix.md');
+ if (!event) return;
+ const run = event.quality_pilot;
+ const section = node('section',undefined,'pilot-result');
+ section.id = 'iphone-prefix-quality';
+ section.setAttribute('aria-labelledby','iphone-prefix-quality-title');
+ const title = node('h4','Q8 prefix reuse · nine-turn Multi-IF');
+ title.id = 'iphone-prefix-quality-title';
+ section.append(title);
+ const result = node('p');
+ result.append(node('strong',run.completed+'/'+run.planned+' replies saved'));
+ result.append(' · '+run.strict_passed+'/'+run.planned+' planned turns met every instruction.');
+ section.append(result);
+ if (run.stop_reason) section.append(node('p',run.stop_reason,'sub'));
+ if (run.completed < run.planned) {
+  const count = checkpoints.filter(point => point.event.device === devices[0]).length;
+  const noun = count === 1 ? 'completed pilot' : 'completed pilots';
+  section.append(node('p','The quality plot shows '+count+' '+noun+'. A point requires all nine replies.','sub'));
+ }
+ section.append(source(event.report,'Nine-turn report'),' · ',source(event.raw,'Scored measurements'));
+ box.append(section);
+}
+const iphoneRuns = [
+  ['Uncached Q8',prefixTrial?.arms.control,'iphone14-system-prefix.md'],
+  ['Q8 prefix reuse',prefixTrial?.arms.snapshot,'iphone14-system-prefix.md'],
+  ['Prefix reuse + forecast disabled',prefixPlus?.arms.plus,prefixPlus ? 'iphone14-prefix-plus.md' : 'iphone-quality.md']
+ ];
+function iphoneSpeedPlot(group) {
+ const panel = node('section');
+ panel.append(node('h3','Fresh-chat prefill · stage 3'));
+ const svg = mark(panel,'svg',{class:'snapshot-graphic',viewBox:'0 0 440 250',role:'img','aria-labelledby':'prefill-snapshot-title prefill-snapshot-desc'});
+ mark(svg,'title',{id:'prefill-snapshot-title'},'Fresh-chat stage 3 prefill time on iPhone 14 Pro');
+ const names = [];
+ const maximum = Math.max(5,...iphoneRuns.map(([,arm]) => Math.ceil((arm?.stages[3]?.seconds || 0)/5)*5));
+ iphoneRuns.forEach(([label,arm],i) => {
+  const y = 25+i*67, value=arm?.stages[3]?.seconds;
+  const stages = Object.values(arm?.stages ?? {});
+  const formatted = Number.isFinite(value) ? value.toFixed(2)+' s' : 'Unmeasured';
+  const status = arm ? stages.filter(s=>s.verdict==='clean').length+'/4 thermally clean · '+stages.filter(s=>s.answered).length+'/4 saved' : 'Pending';
+  names.push(label+', '+formatted+', '+status);
+  mark(svg,'text',{x:14,y,class:'value'},label);
+  mark(svg,'text',{x:426,y,'text-anchor':'end',class:'value'},formatted);
+  if (Number.isFinite(value)) {
+   mark(svg,'rect',{x:14,y:y+8,width:412,height:8,rx:2,fill:'#e8eeea'});
+   mark(svg,'rect',{x:14,y:y+8,width:412*value/maximum,height:8,rx:2,fill:['#697b73','#086a53','#357e9a'][i]});
+  }
+  mark(svg,'text',{x:14,y:y+33,class:'note'},status);
+ });
+ mark(svg,'text',{x:14,y:236,class:'note'},'0 s');
+ mark(svg,'text',{x:220,y:236,class:'note','text-anchor':'middle'},'Prefill time · lower is faster');
+ mark(svg,'text',{x:426,y:236,class:'note','text-anchor':'end'},maximum+' s');
+ mark(svg,'desc',{id:'prefill-snapshot-desc'},names.join('. '));
+ group.append(panel);
+}
+
 function iphoneCheckpoints(panel) {
  const box = node('section',undefined,'prefix-plot checkpoint-list');
- box.id = 'iphone-checkpoints';
- const heading = node('h3','iPhone optimization checkpoints');
+ box.id = 'iphone-checkpoint-details';
+ const heading = node('h3','Optimization checkpoint details');
  heading.id = 'iphone-checkpoints-title';
  box.setAttribute('aria-labelledby',heading.id);
  box.append(heading);
@@ -183,12 +249,7 @@ function iphoneCheckpoints(panel) {
   head.append(th);
  }
  const body = table.createTBody();
- const entries = [
-  ['Uncached Q8',prefixTrial?.arms.control,'iphone14-system-prefix.md'],
-  ['Q8 prefix reuse',prefixTrial?.arms.snapshot,'iphone14-system-prefix.md'],
-  ['Prefix reuse + forecast disabled',prefixPlus?.arms.plus,prefixPlus ? 'iphone14-prefix-plus.md' : 'iphone-quality.md']
- ];
- for (const [label,arm,report] of entries) {
+ for (const [label,arm,report] of iphoneRuns) {
   const tr = body.insertRow(), th = node('th');
   th.scope = 'row';
   th.append(source(report,label));
@@ -204,6 +265,7 @@ function iphoneCheckpoints(panel) {
  const link = node('a','Link to these checkpoints');
  link.href = '#iphone-checkpoints';
  box.append(link);
+ iphoneQualitySummary(box);
  panel.append(box);
 }
 
@@ -213,21 +275,32 @@ function comparison(device) {
  panel.id = device === devices[0] ? 'iphone' : 'm1-pro';
  panel.append(node('h2', device));
  document.querySelector('#comparison').append(panel);
- if (device === devices[0]) iphoneCheckpoints(panel);
- panel.append(node('h3','Multi-IF · nine-turn quality vs speed'));
- const svg = mark(panel, 'svg', {class:'scatter',viewBox:'0 0 470 268',role:'group','aria-label':device+' checkpoint plot'});
+ const phone = device === devices[0];
+ const group = node('div',undefined,phone ? 'snapshot-plots' : undefined);
+ if (phone) {
+  group.id='iphone-checkpoints';
+  group.setAttribute('aria-label','iPhone optimization and quality plots');
+  iphoneSpeedPlot(group);
+ }
+ panel.append(group);
+ const quality=node('section',undefined,'quality-chart');
+ group.append(quality);
+ quality.append(node('h3','Multi-IF · nine-turn quality vs speed'));
+ const svg = mark(quality, 'svg', {class:'scatter',viewBox:'0 0 470 268',role:'group','aria-label':device+' checkpoint plot'});
+ const points = checkpoints.filter(({event}) => event.device === device);
+ const step = phone ? 0.5 : 5;
+ const ceiling = Math.max(step, ...points.map(({row})=>Math.ceil(row.metrics.decode/step)*step));
  const x = score => 60 + 380 * score / 100, y = speed => 210 - 165 * speed / ceiling;
  for (let i = 0; i <= 5; i++) {
   const height = y(i*ceiling/5);
   mark(svg,'line',{x1:60,x2:440,y1:height,y2:height,stroke:'#d8e0dc'});
-  mark(svg,'text',{x:48,y:height+4,'text-anchor':'end'},i*ceiling/5);
+  mark(svg,'text',{x:48,y:height+4,'text-anchor':'end'},Number((i*ceiling/5).toFixed(2)));
   mark(svg,'text',{x:x(i*20),y:232,'text-anchor':'middle'},i*20+'%');
  }
  mark(svg,'text',{x:60,y:24},'Median decode (tokens/s)');
  mark(svg,'text',{x:250,y:256,'text-anchor':'middle'},'Replies meeting every instruction (%)');
  const keys = node('div'), detail = node('div',undefined,'detail');
- const points = checkpoints.filter(({event}) => event.device === device);
- panel.append(keys,detail);
+ quality.append(keys);
  if (!points.length) detail.append(node('p','Awaiting a completed nine-turn pilot.'));
  points.forEach(({event,row}, index) => {
   const m = row.metrics, name = (index+1)+' · '+row.label;
@@ -240,24 +313,28 @@ function comparison(device) {
   mark(pin,'circle',{cx:x(m.strict),cy:y(m.decode),r:12,fill:'currentColor'});
   mark(pin,'text',{x:x(m.strict),y:y(m.decode)+4,'text-anchor':'middle'},index+1);
   mark(pin,'title',{},name+' · '+info);
-  const key=node('button',name,'key');
+  const key=node('button',name+' · '+info,'key');
   keys.append(key);
   for (const item of [pin,key]) for (const action of ['pointerenter','click','focus']) item.addEventListener(action,inspect);
   pin.onkeydown = e => {if(['Enter',' '].includes(e.key)){e.preventDefault();inspect()}};
   if (index === points.length-1) inspect();
  });
- if (device === devices[0]) prefixPlot(panel);
+ if (phone) iphoneCheckpoints(panel);
+ panel.append(detail);
+ if (phone) prefixPlot(panel);
 }
 devices.forEach(comparison);
 function navigate() {
  const id = location.hash.slice(1);
  const view = ['iterations','changes'].includes(id) ? id : 'overview';
- for (const link of document.querySelectorAll('nav a')) {
-  const active = link.hash === '#'+view;
-  document.querySelector(link.hash).hidden = !active;
-  if (active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+ for (const section of ['overview','iterations','changes']) {
+  document.getElementById(section).hidden = section !== view;
  }
- if (id === 'iphone' || id === 'iphone-checkpoints') {
+ const activeID = view === 'overview' ? (id === 'm1-pro' ? 'm1-pro' : 'iphone') : view;
+ for (const link of document.querySelectorAll('nav a')) {
+  if (link.hash === '#'+activeID) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+ }
+ if (['iphone','iphone-checkpoints','iphone-prefix-quality','m1-pro','iterations','changes'].includes(id)) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }

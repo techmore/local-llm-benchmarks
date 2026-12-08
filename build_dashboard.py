@@ -70,6 +70,13 @@ def build():
             path = (ROOT/event[key]).resolve()
             if not path.is_relative_to(ROOT) or not path.is_file():
                 raise ValueError(f"Missing local evidence: {event[key]}")
+        if "quality_pilot" in event:
+            pilot = event["quality_pilot"]
+            counts = [pilot[k] for k in ("strict_passed", "completed", "planned")]
+            if not all(type(n) is int for n in counts) or not 0 <= counts[0] <= counts[1] <= counts[2] == 9:
+                raise ValueError("Invalid nine-turn quality pilot counts")
+            if pilot.get("stop_reason") is not None and not isinstance(pilot["stop_reason"], str):
+                raise ValueError("Pilot stop reason must be text")
         for row in event["series"]:
             if not isinstance(row["n"],int) or row["n"] < 1:
                 raise ValueError("A measured observation requires a sample count")
