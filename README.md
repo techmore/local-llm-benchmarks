@@ -1,5 +1,7 @@
 # Local LLM benchmarks on Apple M1 Pro
 
+[Open the interactive benchmark notebook](https://techmore.github.io/local-llm-benchmarks/) · [Experiment log](progress.jsonl)
+
 [Qwen 4 research register and prioritized device experiments](research.md)
 
 2021 MacBook Pro, Apple M1 Pro with 16 GPU cores and 32 GB of unified memory. macOS 27.2.1, connected to AC power.

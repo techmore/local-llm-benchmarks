@@ -26,3 +26,5 @@ or benchmark. Keep the method pinned so later runs remain comparable.
   Verify retrieval close to the declared context limit and a sustained run
   within the device memory budget before recommending a setting. List any
   checks still pending and qualify conclusions to the workloads tested.
+
+When publishing measured results, append an event to `progress.jsonl` in the same commit as its evidence. Use a timezone-qualified publication timestamp, device, descriptive title, actual change, observed outcome or decision, and repository-relative report and raw-data paths. Each measured series includes a workload, configuration label, valid sample count and numeric metrics in the units defined by `build_dashboard.py`. Record failures and unrun cases in the decision and raw data. Use a distinct workload when the input, output budget or measurement definition changes. Run `python3 build_dashboard.py` and include the rebuilt `docs/index.html`. Published events are historical records. Append a dated correction if a result changes.
