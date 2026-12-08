@@ -53,3 +53,5 @@ For the smaller microbatch, add `--ubatch-size 256`. Run `python3 qwen-stability
 - [Qwen GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS)
 - [Inference optimisation methodology](https://github.com/sybil-solutions/inference-optimisation-skill)
 - [Raw samples](benchmark-results.json)
+
+[iPhone 14 Pro Qwen 4 measurements for resident Q8 and Q4](iphone14-resident.md)

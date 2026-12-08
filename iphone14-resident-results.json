@@ -1,0 +1,500 @@
+{
+  "device": "iPhone 14 Pro",
+  "ios": "27.2.1",
+  "checkpointRevision": "7d83fac3c8f038eebf69d6373e332853fb5001a7",
+  "engineCommit": "ca6910e883c2123558e58294ff48c29fd1a54ab2",
+  "firstFragmentPair": {
+    "binarySHA256": "07b6e6cc2c8225f29de14657a3934834bf5ab5806a9900af530efbb8afbb23db",
+    "checkpointReceiptSHA256": "5ae2d346ec105fae720c6bb2817aba46ac7327a7d1a2570ee74851f33b50a912",
+    "runs": [
+      {
+        "mode": "q8",
+        "prompt": "Return exactly the single digit 7.",
+        "maxGeneratedTokens": 4,
+        "deadlineSeconds": 180,
+        "start": {
+          "availableBeforeLoadBytes": 4283251040,
+          "cacheMiB": 256,
+          "contextLimit": 2048,
+          "count": 1,
+          "loadSeconds": 20.06677499999978,
+          "maxGeneratedTokens": 96,
+          "priming": false,
+          "temperature": 0
+        },
+        "firstFragment": {
+          "firstTokenSeconds": 26.745353458333284,
+          "fragment": "**",
+          "id": "first-token",
+          "thermalState": 2
+        },
+        "result": {
+          "contextTokens": 75,
+          "decodeSeconds": 4.657228999999916,
+          "errorName": "",
+          "firstTokenSeconds": 26.745353458333284,
+          "generatedTokens": 3,
+          "id": "first-token",
+          "maxGeneratedTokens": 4,
+          "peakFootprintBytes": 3196162024,
+          "prefillSeconds": 26.710911000000124,
+          "promptTokens": 71,
+          "rc": 0,
+          "reply": "**7**",
+          "resetBefore": true,
+          "thermalState": 2,
+          "thermalStateBefore": 2,
+          "turnSeconds": 31.402524041666766
+        },
+        "end": {
+          "completed": 1,
+          "contextFullTurns": []
+        },
+        "launchStatus": 0,
+        "residentModeVerified": true
+      },
+      {
+        "mode": "q4",
+        "prompt": "Return exactly the single digit 7.",
+        "maxGeneratedTokens": 4,
+        "deadlineSeconds": 180,
+        "start": {
+          "availableBeforeLoadBytes": 4283267400,
+          "cacheMiB": 256,
+          "contextLimit": 2048,
+          "count": 1,
+          "loadSeconds": 17.141200000000026,
+          "maxGeneratedTokens": 96,
+          "priming": false,
+          "temperature": 0
+        },
+        "firstFragment": {
+          "firstTokenSeconds": 44.377922458333614,
+          "fragment": "7",
+          "id": "first-token",
+          "thermalState": 2
+        },
+        "result": {
+          "contextTokens": 73,
+          "decodeSeconds": 1.3799370000001545,
+          "errorName": "",
+          "firstTokenSeconds": 44.377922458333614,
+          "generatedTokens": 1,
+          "id": "first-token",
+          "maxGeneratedTokens": 4,
+          "peakFootprintBytes": 2050264248,
+          "prefillSeconds": 44.36148800000001,
+          "promptTokens": 71,
+          "rc": 0,
+          "reply": "7",
+          "resetBefore": true,
+          "thermalState": 2,
+          "thermalStateBefore": 2,
+          "turnSeconds": 45.75644666666676
+        },
+        "end": {
+          "completed": 1,
+          "contextFullTurns": []
+        },
+        "launchStatus": 0,
+        "residentModeVerified": true
+      }
+    ]
+  },
+  "longerBlock": {
+    "q8": [
+      {
+        "block": 1,
+        "cacheMiB": 256,
+        "contextLimit": 2048,
+        "contextTokens": 130,
+        "decodeSeconds": 13.348496999999952,
+        "decodeTokPerSec": 1.797955230465279,
+        "errorName": "",
+        "exactPass": true,
+        "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "firstTokenSeconds": 37.88251833333334,
+        "generatedTokens": 24,
+        "id": "speed-1",
+        "kind": "speed",
+        "launchStatus": 0,
+        "loadSeconds": 17.942623999999796,
+        "maxGeneratedTokens": 48,
+        "maxTokens": 48,
+        "mode": "q8",
+        "modeVerified": true,
+        "peakFootprintBytes": 3195162576,
+        "prefillSeconds": 37.87164699999994,
+        "prefillTokPerSec": 2.772522673756443,
+        "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "promptTokens": 105,
+        "rc": 0,
+        "recognizedContent": true,
+        "reply": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "resetBefore": true,
+        "started": "2026-12-08T18:56:08.606886+00:00",
+        "thermalState": 2,
+        "thermalStateBefore": 2,
+        "turnSeconds": 51.23097129166672,
+        "usable": true
+      },
+      {
+        "block": 1,
+        "cacheMiB": 256,
+        "contextLimit": 2048,
+        "contextTokens": 100,
+        "decodeSeconds": 3.2996180000000095,
+        "decodeTokPerSec": 0.6061307702891651,
+        "errorName": "",
+        "exactPass": false,
+        "expected": 28,
+        "firstTokenSeconds": 37.578764833333025,
+        "generatedTokens": 2,
+        "id": "arithmetic",
+        "kind": "accuracy",
+        "launchStatus": 0,
+        "loadSeconds": 17.942623999999796,
+        "maxGeneratedTokens": 48,
+        "maxTokens": 48,
+        "mode": "q8",
+        "modeVerified": true,
+        "peakFootprintBytes": 3197407184,
+        "prefillSeconds": 37.574763000000075,
+        "prefillTokPerSec": 2.5815199419887174,
+        "prompt": "A till has 53 credits. A clerk pays for 8 items at 5 credits each, then deposits 15 credits. Return only the final integer.",
+        "promptTokens": 97,
+        "rc": 0,
+        "recognizedContent": false,
+        "reply": "56",
+        "resetBefore": true,
+        "seed": 17,
+        "started": "2026-12-08T18:56:08.606886+00:00",
+        "thermalState": 2,
+        "thermalStateBefore": 2,
+        "turnSeconds": 40.87810187499963,
+        "usable": true
+      },
+      {
+        "block": 1,
+        "cacheMiB": 256,
+        "contextLimit": 2048,
+        "contextTokens": 130,
+        "decodeSeconds": 15.96770000000015,
+        "decodeTokPerSec": 1.5030342503929668,
+        "errorName": "",
+        "exactPass": true,
+        "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "firstTokenSeconds": 38.18267799999967,
+        "generatedTokens": 24,
+        "id": "speed-2",
+        "kind": "speed",
+        "launchStatus": 0,
+        "loadSeconds": 17.942623999999796,
+        "maxGeneratedTokens": 48,
+        "maxTokens": 48,
+        "mode": "q8",
+        "modeVerified": true,
+        "peakFootprintBytes": 3197800400,
+        "prefillSeconds": 38.177700000000186,
+        "prefillTokPerSec": 2.7502966391374937,
+        "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "promptTokens": 105,
+        "rc": 0,
+        "recognizedContent": true,
+        "reply": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "resetBefore": true,
+        "started": "2026-12-08T18:56:08.606886+00:00",
+        "thermalState": 2,
+        "thermalStateBefore": 2,
+        "turnSeconds": 54.15049745833312,
+        "usable": true
+      },
+      {
+        "block": 1,
+        "cacheMiB": 256,
+        "contextLimit": 2048,
+        "contextTokens": 114,
+        "decodeSeconds": 11.85418299999992,
+        "decodeTokPerSec": 1.4340929273658178,
+        "errorName": "",
+        "exactPass": false,
+        "expected": [
+          "fir",
+          "elm",
+          "pine",
+          "ash"
+        ],
+        "firstTokenSeconds": 37.022768833332975,
+        "generatedTokens": 17,
+        "id": "ordering",
+        "kind": "accuracy",
+        "launchStatus": 0,
+        "loadSeconds": 17.942623999999796,
+        "maxGeneratedTokens": 48,
+        "maxTokens": 48,
+        "mode": "q8",
+        "modeVerified": true,
+        "peakFootprintBytes": 3197800400,
+        "prefillSeconds": 37.01803000000018,
+        "prefillTokPerSec": 2.593330871469917,
+        "prompt": "Order these four jobs. ash follows pine. fir precedes elm. elm precedes pine. Return only a JSON array of the job names from first to last.",
+        "promptTokens": 96,
+        "rc": 0,
+        "recognizedContent": true,
+        "reply": "```json\n[\"fir\", \"elm\", \"pine\", \"ash\"]\n```",
+        "resetBefore": true,
+        "seed": 17,
+        "started": "2026-12-08T18:56:08.606886+00:00",
+        "thermalState": 2,
+        "thermalStateBefore": 2,
+        "turnSeconds": 48.87657295833333,
+        "usable": true
+      }
+    ],
+    "q4": [
+      {
+        "block": 1,
+        "cacheMiB": 256,
+        "contextLimit": 2048,
+        "decodeTokPerSec": null,
+        "exactPass": false,
+        "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "id": "speed-1",
+        "kind": "speed",
+        "launchStatus": 1,
+        "loadSeconds": 17.935895999999957,
+        "maxTokens": 48,
+        "mode": "q4",
+        "modeVerified": true,
+        "prefillTokPerSec": null,
+        "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "recognizedContent": false,
+        "resetBefore": true,
+        "started": "2026-12-08T18:59:56.245263+00:00",
+        "usable": false
+      },
+      {
+        "block": 1,
+        "cacheMiB": 256,
+        "contextLimit": 2048,
+        "decodeTokPerSec": null,
+        "exactPass": false,
+        "expected": 28,
+        "id": "arithmetic",
+        "kind": "accuracy",
+        "launchStatus": 1,
+        "loadSeconds": 17.935895999999957,
+        "maxTokens": 48,
+        "mode": "q4",
+        "modeVerified": true,
+        "prefillTokPerSec": null,
+        "prompt": "A till has 53 credits. A clerk pays for 8 items at 5 credits each, then deposits 15 credits. Return only the final integer.",
+        "recognizedContent": false,
+        "resetBefore": true,
+        "seed": 17,
+        "started": "2026-12-08T18:59:56.245263+00:00",
+        "usable": false
+      },
+      {
+        "block": 1,
+        "cacheMiB": 256,
+        "contextLimit": 2048,
+        "decodeTokPerSec": null,
+        "exactPass": false,
+        "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "id": "speed-2",
+        "kind": "speed",
+        "launchStatus": 1,
+        "loadSeconds": 17.935895999999957,
+        "maxTokens": 48,
+        "mode": "q4",
+        "modeVerified": true,
+        "prefillTokPerSec": null,
+        "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+        "recognizedContent": false,
+        "resetBefore": true,
+        "started": "2026-12-08T18:59:56.245263+00:00",
+        "usable": false
+      },
+      {
+        "block": 1,
+        "cacheMiB": 256,
+        "contextLimit": 2048,
+        "decodeTokPerSec": null,
+        "exactPass": false,
+        "expected": [
+          "fir",
+          "elm",
+          "pine",
+          "ash"
+        ],
+        "id": "ordering",
+        "kind": "accuracy",
+        "launchStatus": 1,
+        "loadSeconds": 17.935895999999957,
+        "maxTokens": 48,
+        "mode": "q4",
+        "modeVerified": true,
+        "prefillTokPerSec": null,
+        "prompt": "Order these four jobs. ash follows pine. fir precedes elm. elm precedes pine. Return only a JSON array of the job names from first to last.",
+        "recognizedContent": false,
+        "resetBefore": true,
+        "seed": 17,
+        "started": "2026-12-08T18:59:56.245263+00:00",
+        "usable": false
+      }
+    ]
+  },
+  "longerBlockProtocol": {
+    "identity": {
+      "checkpointReceiptSHA256": "5ae2d346ec105fae720c6bb2817aba46ac7327a7d1a2570ee74851f33b50a912",
+      "binarySHA256": "6b88f3e25cf9ea1543a5e4bea8ea12dcf34197355e215075113eb610a2e632db",
+      "appCommit": "fc8d596f624e05f6ccc156fa9b7a6f76bbe36dbb",
+      "engineCommit": "ca6910e883c2123558e58294ff48c29fd1a54ab2"
+    },
+    "blocks": [
+      {
+        "block": 1,
+        "modes": [
+          "q8",
+          "q4"
+        ],
+        "turns": [
+          {
+            "id": "speed-1",
+            "kind": "speed",
+            "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "arithmetic",
+            "kind": "accuracy",
+            "prompt": "A till has 53 credits. A clerk pays for 8 items at 5 credits each, then deposits 15 credits. Return only the final integer.",
+            "seed": 17,
+            "expected": 28,
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "speed-2",
+            "kind": "speed",
+            "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "ordering",
+            "kind": "accuracy",
+            "prompt": "Order these four jobs. ash follows pine. fir precedes elm. elm precedes pine. Return only a JSON array of the job names from first to last.",
+            "seed": 17,
+            "expected": [
+              "fir",
+              "elm",
+              "pine",
+              "ash"
+            ],
+            "resetBefore": true,
+            "maxTokens": 48
+          }
+        ]
+      },
+      {
+        "block": 2,
+        "modes": [
+          "q4",
+          "q8"
+        ],
+        "turns": [
+          {
+            "id": "speed-1",
+            "kind": "speed",
+            "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "structured_filter",
+            "kind": "accuracy",
+            "prompt": "Records [[\"fir\", 1], [\"elm\", 4], [\"pine\", 7], [\"ash\", 7]]. Select quantities strictly above 5. Return only a JSON array of the qualifying names sorted alphabetically.",
+            "seed": 17,
+            "expected": [
+              "ash",
+              "pine"
+            ],
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "speed-2",
+            "kind": "speed",
+            "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "code_trace",
+            "kind": "accuracy",
+            "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [10, 7, 8, 3, 6]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+            "seed": 17,
+            "expected": -24,
+            "resetBefore": true,
+            "maxTokens": 48
+          }
+        ]
+      },
+      {
+        "block": 3,
+        "modes": [
+          "q8",
+          "q4"
+        ],
+        "turns": [
+          {
+            "id": "speed-1",
+            "kind": "speed",
+            "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "arithmetic",
+            "kind": "accuracy",
+            "prompt": "A till has 55 credits. A clerk pays for 3 items at 5 credits each, then deposits 19 credits. Return only the final integer.",
+            "seed": 29,
+            "expected": 59,
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "speed-2",
+            "kind": "speed",
+            "prompt": "Repeat these 18 words exactly once, in this order, without punctuation or extra text: cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "expected": "cedar lantern window meadow river copper kettle summit sparrow velvet orchard bridge moss ribbon falcon harbor maple pebble",
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "ordering",
+            "kind": "accuracy",
+            "prompt": "Order these four jobs. pine follows ash. yew precedes fir. fir precedes ash. Return only a JSON array of the job names from first to last.",
+            "seed": 29,
+            "expected": [
+              "yew",
+              "fir",
+              "ash",
+              "pine"
+            ],
+            "resetBefore": true,
+            "maxTokens": 48
+          }
+        ]
+      }
+    ]
+  }
+}
