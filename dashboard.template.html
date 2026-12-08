@@ -178,14 +178,23 @@ function prefixPlot(panel) {
  panel.append(box);
 }
 function iphoneQualitySummary(box) {
- const event = events.findLast(e => e.device === devices[0] && e.quality_pilot && e.report === 'iphone14-multi-if-prefix.md');
- if (!event) return;
+ const pilots = [
+  ['iphone14-multi-if-prefix.md','iphone-prefix-quality','Q8 prefix reuse · nine-turn Multi-IF'],
+  ['iphone14-multi-if-prefix-paced.md','iphone-paced-prefix-quality','Q8 paced prefix reuse · nine-turn Multi-IF'],
+  ['iphone14-lfm3.md','iphone-lfm3-quality','LFM3-1.7B Q4_K_M · same-device reference']
+ ];
+ for (const [report,id,label] of pilots) {
+  const event = events.findLast(e => e.device === devices[0] && e.quality_pilot && e.report === report);
+  if (event) iphonePilotCard(box,event,id,label);
+ }
+}
+function iphonePilotCard(box,event,id,label) {
  const run = event.quality_pilot;
  const section = node('section',undefined,'pilot-result');
- section.id = 'iphone-prefix-quality';
- section.setAttribute('aria-labelledby','iphone-prefix-quality-title');
- const title = node('h4','Q8 prefix reuse · nine-turn Multi-IF');
- title.id = 'iphone-prefix-quality-title';
+ section.id = id;
+ section.setAttribute('aria-labelledby',id+'-title');
+ const title = node('h4',label);
+ title.id = id+'-title';
  section.append(title);
  const result = node('p');
  result.append(node('strong',run.completed+'/'+run.planned+' replies saved'));
@@ -193,13 +202,27 @@ function iphoneQualitySummary(box) {
  else result.append(' · '+run.strict_passed+'/'+run.planned+' planned turns met every instruction.');
  section.append(result);
  if (run.stop_reason) {
-  const reason = run.stop_reason === 'ThermalReworkDuringGeneration' ? 'The thermal cutoff stopped generation during a reply.' : run.stop_reason;
+  const reasons = {
+   ThermalReworkDuringGeneration: 'The thermal cutoff stopped generation during a reply.',
+   PacedStageNotClean: 'The thermal samples did not confirm a clean stage. See the run report for the measured gap and thermal bounds.'
+  };
+  const reason = reasons[run.stop_reason] || run.stop_reason;
   section.append(node('p',reason,'sub'));
  }
  if (run.completed < run.planned) {
   const count = checkpoints.filter(point => point.event.device === devices[0]).length;
   const noun = count === 1 ? 'completed pilot' : 'completed pilots';
   section.append(node('p','The quality plot shows '+count+' '+noun+'. A point requires all nine replies.','sub'));
+ }
+ if (event.model_reference) {
+  const model = event.model_reference;
+  section.append(node('p','Math and reasoning: '+model.capability_exact_passed+' exact answers across '+model.capability_planned+' planned prompts. '+model.capability_completed+' replies saved. Historical Qwen Q8 saved 2/6 replies, with 0 exact answers.'));
+  section.append(node('p','Multi-IF instruction checks: '+model.individual_checks_passed+'/'+model.individual_checks_scored+' passed among scored checks.'));
+  const baseline = events.find(e => e.report === 'iphone14-multi-if.md')?.series.find(s => s.workload === 'Multi-IF · sustained session')?.metrics.correct_per_min;
+  if (Number.isFinite(model.correct_per_min) && Number.isFinite(baseline)) {
+   section.append(node('p','Strictly correct Multi-IF replies per elapsed minute: '+model.correct_per_min.toFixed(3)+' for '+model.name+' and '+baseline.toFixed(3)+' for historical Qwen Q8.'));
+  }
+  section.append(source('iphone14-tg32-accuracy.md','Qwen capability reference'),' · ',source('iphone14-multi-if.md','Qwen nine-turn reference'),document.createElement('br'));
  }
  section.append(source(event.report,'Nine-turn report'),' · ',source(event.raw,'Scored measurements'));
  box.append(section);
@@ -366,7 +389,7 @@ function navigate() {
  for (const link of document.querySelectorAll('nav a')) {
   if (link.hash === '#'+activeID) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
  }
- if (['iphone','iphone-checkpoints','iphone-prefix-quality','m1-pro','iterations','changes'].includes(id)) {
+ if (['iphone','iphone-checkpoints','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','m1-pro','iterations','changes'].includes(id)) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }

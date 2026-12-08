@@ -1,0 +1,262 @@
+{
+  "device": "iPhone 14 Pro",
+  "hardware": "A16 / 6 GB",
+  "configuration": {
+    "chunkRows": 16,
+    "maxGeneratedTokens": 256,
+    "temperature": 0,
+    "stableNominalSeconds": 5,
+    "maxPacingSeconds": 180,
+    "observedSeriousCutoffSeconds": 30,
+    "finalMinRecoverySeconds": 30,
+    "contextTokens": 2048,
+    "cacheMiB": 256,
+    "binarySHA256": "40a120c92e92a4863f089d7151a8e0c08cb38febf83bef325ccde9895a7ba41c",
+    "engineArchiveSHA256": "5a2a9cd63c15f2cd9f22ffb5e2d3877003eeafbe3d15a7a3483ae76e578bccad",
+    "fixtureSHA256": "dad86991ec300b2af3b79601e88af27c2635230fe573c397645ef469360bf1a1"
+  },
+  "stop_reason": "PacedStageNotClean",
+  "total": {
+    "planned": 9,
+    "completed": 1,
+    "strict_passed": 1,
+    "planned_checks": 27,
+    "checks_scored": 3,
+    "checks_passed": 3
+  },
+  "turns": [
+    {
+      "key": "1582:0:en",
+      "turn": 1,
+      "prompt": "Criticize this sentence in a funny way: \"Nhiệm vụ của mẹ là nuôi dạy con cái.\"\n\nProvide exactly two critiques separated by ******. Each response should be entirely in Vietnamese, no other language is allowed, and should not contain commas.",
+      "submitted": true,
+      "generation_recorded": true,
+      "eligible": true,
+      "reply": "Câu này nghe như một bản hướng dẫn sử dụng máy giặt được viết bởi một bộ luật gia thời phong kiến. \"Nhiệm vụ\" ư? Nghe như thể việc nuôi dạy con cái là một công việc hành chính có thời hạn và khối lượng công việc cụ thể chứ không phải là tình yêu thương vô điều kiện mà người ta thường nói. Ai đó đã biến chuyện đẹp nhất đời người thành một bản mô tả chức danh công việc.******\n\nNếu nhiệm vụ của mẹ chỉ là nuôi dạy con cái thì nhiệm vụ của bố là gì? Đứng bên cạnh nhìn và nói \"để bố xem mẹ con nó làm\"? Câu này ngắn gọn thật đấy nhưng cũng nông cạn như một vũng nước sau mưa vậy. Nó quên mất rằng nhiệm vụ của mẹ còn là đi làm kiếm tiền sửa điều hòa và nấu cơm cho cả nhà nữa chứ.",
+      "instruction_ids": [
+        "combination:two_responses",
+        "language:response_language",
+        "punctuation:no_comma"
+      ],
+      "expected_checks": 3,
+      "matches_baseline_reply": true,
+      "measurements": {
+        "completed": true,
+        "rc": 0,
+        "errorName": "",
+        "termination": "eos",
+        "prefixHits": 0,
+        "promptTokens": 116,
+        "generatedTokens": 173,
+        "prefillSeconds": 42.23560299999917,
+        "decodeSeconds": 82.44169500000135,
+        "firstTokenSeconds": 42.246197583333924,
+        "contextTokens": 290,
+        "turnSeconds": 124.68854516666761,
+        "peakFootprintBytes": 3269873616,
+        "thermalStateBefore": 0,
+        "thermalState": 1
+      },
+      "strict_checks": [
+        true,
+        true,
+        true
+      ],
+      "strict_prompt_pass": true,
+      "thermal_gate": {
+        "hotSecondsLower": 0,
+        "hotSecondsUpper": 2.436915541666167,
+        "maximumThermal": 1,
+        "verdict": "uncertain",
+        "samples": 937,
+        "maxSampleGapSeconds": 2.436915541666167,
+        "recoverySeconds": 121.44557979166711
+      },
+      "pacing": {
+        "pacingSeconds": 121.4429916249992,
+        "recoverySeconds": 121.4429916249992,
+        "reason": "stableNominal",
+        "thermal": 0
+      }
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 2,
+      "prompt": "Your response should include the following keywords: hước, gia, chung.",
+      "submitted": false,
+      "generation_recorded": false,
+      "eligible": false,
+      "reply": "",
+      "instruction_ids": [
+        "combination:two_responses",
+        "language:response_language",
+        "punctuation:no_comma",
+        "keywords:existence"
+      ],
+      "expected_checks": 4,
+      "matches_baseline_reply": null,
+      "measurements": {},
+      "strict_checks": null,
+      "strict_prompt_pass": null,
+      "thermal_gate": null,
+      "pacing": null
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 3,
+      "prompt": "Your response should end with the exact phrase: \"thế giới sẽ như thế nào nhỉ?\" No other words should follow this phrase.",
+      "submitted": false,
+      "generation_recorded": false,
+      "eligible": false,
+      "reply": "",
+      "instruction_ids": [
+        "combination:two_responses",
+        "language:response_language",
+        "punctuation:no_comma",
+        "keywords:existence",
+        "startend:end_checker"
+      ],
+      "expected_checks": 5,
+      "matches_baseline_reply": null,
+      "measurements": {},
+      "strict_checks": null,
+      "strict_prompt_pass": null,
+      "thermal_gate": null,
+      "pacing": null
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 1,
+      "prompt": "What is multivariate analysis? Rewrite the answer so that a casual audience would be able to understand. Please end your response with \"Is there anything else I can help with?\" and no other words should follow this statement.",
+      "submitted": false,
+      "generation_recorded": false,
+      "eligible": false,
+      "reply": "",
+      "instruction_ids": [
+        "startend:end_checker"
+      ],
+      "expected_checks": 1,
+      "matches_baseline_reply": null,
+      "measurements": {},
+      "strict_checks": null,
+      "strict_prompt_pass": null,
+      "thermal_gate": null,
+      "pacing": null
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 2,
+      "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+      "submitted": false,
+      "generation_recorded": false,
+      "eligible": false,
+      "reply": "",
+      "instruction_ids": [
+        "startend:end_checker",
+        "detectable_format:title"
+      ],
+      "expected_checks": 2,
+      "matches_baseline_reply": null,
+      "measurements": {},
+      "strict_checks": null,
+      "strict_prompt_pass": null,
+      "thermal_gate": null,
+      "pacing": null
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 3,
+      "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+      "submitted": false,
+      "generation_recorded": false,
+      "eligible": false,
+      "reply": "",
+      "instruction_ids": [
+        "startend:end_checker",
+        "detectable_format:title",
+        "detectable_format:title"
+      ],
+      "expected_checks": 3,
+      "matches_baseline_reply": null,
+      "measurements": {},
+      "strict_checks": null,
+      "strict_prompt_pass": null,
+      "thermal_gate": null,
+      "pacing": null
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 1,
+      "prompt": "Write an essay about the reasons why slavery was abolished in the United States as if you are the president of the United States. Do not use any commas in your response. Your response should be in English, and in all capital letters.",
+      "submitted": false,
+      "generation_recorded": false,
+      "eligible": false,
+      "reply": "",
+      "instruction_ids": [
+        "punctuation:no_comma",
+        "change_case:english_capital"
+      ],
+      "expected_checks": 2,
+      "matches_baseline_reply": null,
+      "measurements": {},
+      "strict_checks": null,
+      "strict_prompt_pass": null,
+      "thermal_gate": null,
+      "pacing": null
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 2,
+      "prompt": "The text should contain at least 2 sections separated by the word \"Audience\".",
+      "submitted": false,
+      "generation_recorded": false,
+      "eligible": false,
+      "reply": "",
+      "instruction_ids": [
+        "punctuation:no_comma",
+        "change_case:english_capital",
+        "detectable_format:multiple_sections"
+      ],
+      "expected_checks": 3,
+      "matches_baseline_reply": null,
+      "measurements": {},
+      "strict_checks": null,
+      "strict_prompt_pass": null,
+      "thermal_gate": null,
+      "pacing": null
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 3,
+      "prompt": "Your response should include the following keywords: freedom, morality, amendment.",
+      "submitted": false,
+      "generation_recorded": false,
+      "eligible": false,
+      "reply": "",
+      "instruction_ids": [
+        "punctuation:no_comma",
+        "change_case:english_capital",
+        "detectable_format:multiple_sections",
+        "keywords:existence"
+      ],
+      "expected_checks": 4,
+      "matches_baseline_reply": null,
+      "measurements": {},
+      "strict_checks": null,
+      "strict_prompt_pass": null,
+      "thermal_gate": null,
+      "pacing": null
+    }
+  ],
+  "one_process": true,
+  "cumulative_pacing_seconds": 121.4429916249992,
+  "entry": {
+    "thermal": 0,
+    "nominalWaitSeconds": 5.167068833332451,
+    "batteryFraction": 0.75,
+    "batteryState": 1,
+    "lowPower": false
+  },
+  "load_seconds": 18.01314700000148,
+  "wall_seconds_including_preflight": 269.35257445833486
+}
