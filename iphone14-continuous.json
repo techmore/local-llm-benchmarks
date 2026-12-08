@@ -11,9 +11,11 @@
     "residentFormat": "Q8",
     "context": 2048,
     "expertCacheMiB": 256,
-    "temperature": 0
+    "temperature": 0,
+    "prefixPriming": false,
+    "shortSystemPrompt": false,
+    "prepackedFile": false
   },
-  "processID": 4990,
   "turns": [
     {
       "turn": 1,
@@ -90,7 +92,6 @@
   ],
   "events": [
     {
-      "pid": 4990,
       "freeBytes": 4283545928,
       "optimized": true,
       "sinceLaunch": 0.0004079166665178491,
@@ -102,20 +103,17 @@
       "turn": 1,
       "sinceLaunch": 0.10205404166663357,
       "thermal": 0,
-      "event": "smokeSubmit",
-      "pid": 4990
+      "event": "smokeSubmit"
     },
     {
       "thermal": 0,
       "sinceLaunch": 0.10562791666689009,
       "freeBytes": 4275124456,
-      "pid": 4990,
       "event": "thermal"
     },
     {
       "freeBytes": 2034496064,
       "event": "thermal",
-      "pid": 4990,
       "sinceLaunch": 15.584188833333428,
       "thermal": 0
     },
@@ -124,21 +122,18 @@
       "context": 2048,
       "event": "load",
       "engineSeconds": 17.71459700000014,
-      "pid": 4990,
       "sinceLaunch": 17.822762416666592,
       "seconds": 17.71562037500007
     },
     {
       "freeBytes": 1097035848,
       "event": "thermal",
-      "pid": 4990,
       "sinceLaunch": 30.955936708332956,
       "thermal": 0
     },
     {
       "freeBytes": 1094135880,
       "event": "thermal",
-      "pid": 4990,
       "thermal": 0,
       "sinceLaunch": 46.09182400000009
     },
@@ -151,7 +146,6 @@
       "firstPieceSeconds": 44.83884549999948,
       "prefillSeconds": 27.114143999999214,
       "turnSeconds": 50.50998666666601,
-      "pid": 4990,
       "decodeSeconds": 5.672144000000117,
       "generatedTokens": 8,
       "engineReadyAtDispatch": false,
@@ -164,13 +158,11 @@
       "normalized": true,
       "event": "smokeAnswer",
       "turn": 1,
-      "pid": 4990,
       "exact": true,
       "sinceLaunch": 50.61992454166648
     },
     {
       "event": "smokeSubmit",
-      "pid": 4990,
       "thermal": 0,
       "sinceLaunch": 50.62008483333375,
       "turn": 2
@@ -178,7 +170,6 @@
     {
       "event": "thermal",
       "thermal": 0,
-      "pid": 4990,
       "sinceLaunch": 61.738719458333435,
       "freeBytes": 1099640904
     },
@@ -191,7 +182,6 @@
       "firstPieceSeconds": 10.882699458333263,
       "prefillSeconds": 10.879538000000139,
       "turnSeconds": 12.90476687499995,
-      "pid": 4990,
       "decodeSeconds": 2.022914000000128,
       "generatedTokens": 2,
       "engineReadyAtDispatch": true,
@@ -201,7 +191,6 @@
       "firstVisibleSeconds": 10.882703166666943
     },
     {
-      "pid": 4990,
       "sinceLaunch": 63.53620558333296,
       "turn": 2,
       "normalized": true,
@@ -212,8 +201,7 @@
       "event": "smokeSubmit",
       "thermal": 0,
       "turn": 3,
-      "sinceLaunch": 63.536369458332956,
-      "pid": 4990
+      "sinceLaunch": 63.536369458332956
     },
     {
       "promptTokens": 20,
@@ -224,7 +212,6 @@
       "firstPieceSeconds": 7.623839416666669,
       "prefillSeconds": 7.622035999999753,
       "turnSeconds": 9.037806291667039,
-      "pid": 4990,
       "decodeSeconds": 1.4141349999999875,
       "generatedTokens": 1,
       "engineReadyAtDispatch": true,
@@ -238,14 +225,13 @@
       "turn": 3,
       "event": "smokeAnswer",
       "normalized": true,
-      "pid": 4990,
       "exact": true
     },
     {
       "event": "smokeComplete",
       "turns": 3,
-      "pid": 4990,
       "sinceLaunch": 72.58882637500028
     }
-  ]
+  ],
+  "distinctProcessCount": 1
 }
