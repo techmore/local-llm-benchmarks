@@ -118,7 +118,7 @@ function prefixPlot(panel) {
     const bar = node('span',undefined,'prefix-fill'+(arm === 'snapshot' ? ' reuse' : ''));
     bar.style.width = (maximum ? stage.seconds*100/maximum : 0)+'%';
     track.append(bar);
-    cell.append(node('span',stage.seconds+' s'),track);
+    cell.append(node('span',stage.seconds.toFixed(2)+' s'),track);
    } else {
     cell.append(node('span','Unmeasured'));
    }
