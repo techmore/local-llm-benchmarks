@@ -192,7 +192,10 @@ function iphoneQualitySummary(box) {
  if (run.completed === 0) result.append('. No completed replies were available to grade.');
  else result.append(' · '+run.strict_passed+'/'+run.planned+' planned turns met every instruction.');
  section.append(result);
- if (run.stop_reason) section.append(node('p',run.stop_reason,'sub'));
+ if (run.stop_reason) {
+  const reason = run.stop_reason === 'ThermalReworkDuringGeneration' ? 'The thermal cutoff stopped generation during a reply.' : run.stop_reason;
+  section.append(node('p',reason,'sub'));
+ }
  if (run.completed < run.planned) {
   const count = checkpoints.filter(point => point.event.device === devices[0]).length;
   const noun = count === 1 ? 'completed pilot' : 'completed pilots';
