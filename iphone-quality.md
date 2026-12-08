@@ -19,7 +19,7 @@ python multi_if_phone.py ./sources > conversations.jsonl
 PYTHAINLP_DATA="$PWD/sources/thai-data" python multi_if_phone.py ./sources --replies iphone-replies.jsonl
 ```
 
-Supply one JSON object per recorded turn with `key`, integer `turn`, the unedited `reply` string, and boolean `completed`. Missing turns count toward the planned denominator. A generation that reached a cap can still return a final reply; publish the cap flag alongside that generation. The adapter uses upstream strict checks with a fixed language-detection seed. Synthetic replies exercised all nine scoring paths as a harness check. Physical Multi-IF scores require separate on-device runs.
+Supply one JSON object per recorded turn with `key`, integer `turn`, the unedited `reply` string, and boolean `completed`. Missing turns count toward the planned denominator. A generation that reached a cap can still return a final reply; publish the cap flag alongside that generation. The adapter uses upstream strict checks with a fixed language-detection seed. Synthetic replies exercised all nine scoring paths as a harness check. The first physical run completed all nine prompts. [iPhone 14 Pro results and transcript](iphone14-multi-if.md)
 
 ## Sustained use and charging
 

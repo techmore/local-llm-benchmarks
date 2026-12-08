@@ -1,0 +1,1261 @@
+{
+  "device": "iPhone 14 Pro · A16 · 6 GB",
+  "checkpoint": {
+    "bytes": 46920402677,
+    "family": "qwen4",
+    "files": 26,
+    "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "revision": "7d83fac3c8f038eebf69d6373e332853fb5001a7"
+  },
+  "receiptSHA256": "5ae2d346ec105fae720c6bb2817aba46ac7327a7d1a2570ee74851f33b50a912",
+  "signedBinarySHA256": "975821d18d5a41f673d893cc3265fcea4c22e13ddf221918188cfe082770261c",
+  "linkedEngineArchiveSHA256": "acaaa2987d1ba4bb76e4e79c405b091e0bbd2c3b884daa510f1c07c6b07bae05",
+  "selectedPromptsSHA256": "28e8a66d48330216c531b469de9e985e2fdaa86333d88a07892c50a3a6e708c8",
+  "datasetCommit": "0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa",
+  "scorerCommit": "1cdb53ed18499ad729e0766e5d3099dd5344406f",
+  "resident_projection": "Q8",
+  "experts": "NVFP4",
+  "thinking": false,
+  "prime": false,
+  "prepack": false,
+  "context_tokens": 2048,
+  "expert_cache_mib": 256,
+  "max_output_tokens": 256,
+  "temperature": 0,
+  "launch_count": 1,
+  "load_seconds": 17.77296600000045,
+  "process_count": 1,
+  "pre_turn_gaps": [
+    {
+      "key": "1582:0:en",
+      "turn": 1,
+      "pre_turn_gap_s": 0.001
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 2,
+      "pre_turn_gap_s": 0.002
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 3,
+      "pre_turn_gap_s": 103.838
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 1,
+      "pre_turn_gap_s": 0.004
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 2,
+      "pre_turn_gap_s": 191.179
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 3,
+      "pre_turn_gap_s": 0.006
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 1,
+      "pre_turn_gap_s": 0.003
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 2,
+      "pre_turn_gap_s": 0.005
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 3,
+      "pre_turn_gap_s": 0.006
+    }
+  ],
+  "thermal": [
+    {
+      "thermal": 0,
+      "freeBytes": 4283644208,
+      "sinceLaunch": -2.5000008463393897e-07
+    },
+    {
+      "freeBytes": 2064052752,
+      "thermal": 0,
+      "sinceLaunch": 15.291338416666804
+    },
+    {
+      "freeBytes": 1105293336,
+      "sinceLaunch": 30.76351279166647,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1106292760,
+      "sinceLaunch": 45.99203962499996,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103605784,
+      "sinceLaunch": 61.350839583333254,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103441944,
+      "sinceLaunch": 76.89535658333352,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103622168,
+      "sinceLaunch": 92.76636779166711,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103622168,
+      "sinceLaunch": 107.89374837500054,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103425560,
+      "sinceLaunch": 122.93018416666655,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103638552,
+      "sinceLaunch": 138.2871897916666,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103704088,
+      "sinceLaunch": 153.9097816666672,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103409176,
+      "sinceLaunch": 169.37163083333326,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103622168,
+      "sinceLaunch": 184.8812901250003,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103622168,
+      "sinceLaunch": 199.9054366666669,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103622168,
+      "sinceLaunch": 215.28747895833385,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1124036632,
+      "sinceLaunch": 231.2860291666666,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124069400,
+      "sinceLaunch": 246.76223891666723,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124053016,
+      "sinceLaunch": 262.2856334166672,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124364312,
+      "sinceLaunch": 277.59458108333365,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124364312,
+      "sinceLaunch": 292.60532179166694,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124315160,
+      "thermal": 2,
+      "sinceLaunch": 308.5156677916666
+    },
+    {
+      "freeBytes": 1124069400,
+      "sinceLaunch": 324.4659467916672,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1105195032,
+      "sinceLaunch": 339.7326107500003,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103327256,
+      "sinceLaunch": 354.77600537499984,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103097880,
+      "sinceLaunch": 370.04419362499993,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103081496,
+      "sinceLaunch": 385.7256786666667,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103097880,
+      "sinceLaunch": 401.02609379166734,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1105817624,
+      "sinceLaunch": 416.05489387499983,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1105932312,
+      "sinceLaunch": 431.35305054166656,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1115090968,
+      "sinceLaunch": 447.08607370833397,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1103147032,
+      "sinceLaunch": 462.79628904166657,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1103343640,
+      "sinceLaunch": 478.0087243333337,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1103147032,
+      "sinceLaunch": 493.06132637500014,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1103081496,
+      "sinceLaunch": 508.9260692500002,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1103343640,
+      "sinceLaunch": 523.9833502500005,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1103147032,
+      "sinceLaunch": 539.0313268750006,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1103147032,
+      "sinceLaunch": 554.2988828750003,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1103081496,
+      "sinceLaunch": 570.0298360416673,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1103015960,
+      "sinceLaunch": 585.4645033333336,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1121939480,
+      "sinceLaunch": 601.350781791667,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1123889176,
+      "sinceLaunch": 616.5924296250005,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124200472,
+      "sinceLaunch": 632.284391666667,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124184088,
+      "sinceLaunch": 648.2857867500006,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124151320,
+      "sinceLaunch": 664.2856993750001,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124167704,
+      "sinceLaunch": 679.6132858750007,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124184088,
+      "sinceLaunch": 695.2857626666673,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124184088,
+      "sinceLaunch": 710.7711656250003,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124167704,
+      "sinceLaunch": 726.3398497500002,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124216856,
+      "sinceLaunch": 741.3510062083333,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124216856,
+      "sinceLaunch": 756.7621413333336,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1124216856,
+      "sinceLaunch": 772.28575,
+      "thermal": 2
+    },
+    {
+      "freeBytes": 1113190424,
+      "sinceLaunch": 787.3692736666671,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103360024,
+      "sinceLaunch": 803.293567083334,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103294488,
+      "sinceLaunch": 819.0449139166667,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103097880,
+      "sinceLaunch": 834.3664269166666,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103179800,
+      "sinceLaunch": 850.3240196249999,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103212568,
+      "sinceLaunch": 865.3430387083336,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103081496,
+      "sinceLaunch": 880.7586788333338,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1102999576,
+      "sinceLaunch": 896.3309506666674,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103032344,
+      "sinceLaunch": 912.3025336250003,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103065112,
+      "sinceLaunch": 928.287390583334,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103048728,
+      "sinceLaunch": 943.3159357499999,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1107800088,
+      "sinceLaunch": 959.2619578333333,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103327256,
+      "sinceLaunch": 974.2979110833339,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103065112,
+      "sinceLaunch": 989.330587958334,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103065112,
+      "sinceLaunch": 1005.2873327083335,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103032344,
+      "sinceLaunch": 1020.2963742500006,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103015960,
+      "sinceLaunch": 1035.3306901666665,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103212568,
+      "sinceLaunch": 1051.291142791667,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103032344,
+      "sinceLaunch": 1067.2902731666672,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1102966808,
+      "sinceLaunch": 1083.2857968750004,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1112633368,
+      "sinceLaunch": 1098.3217218750005,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1112584216,
+      "sinceLaunch": 1114.3914731250006,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1109143576,
+      "sinceLaunch": 1130.3380424166671,
+      "thermal": 0
+    },
+    {
+      "freeBytes": 1103130648,
+      "sinceLaunch": 1146.3041579583332,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103130648,
+      "sinceLaunch": 1162.291279125,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102934040,
+      "sinceLaunch": 1178.2961232916668,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102917656,
+      "sinceLaunch": 1193.336212291667,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102934040,
+      "sinceLaunch": 1209.251634291667,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103130648,
+      "sinceLaunch": 1224.3019662083334,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102934040,
+      "sinceLaunch": 1240.2517169166667,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103114264,
+      "sinceLaunch": 1255.3478692500003,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1110814744,
+      "sinceLaunch": 1270.7534368333336,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102835736,
+      "sinceLaunch": 1286.2686049166668,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102852120,
+      "sinceLaunch": 1301.2844603333333,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102852120,
+      "sinceLaunch": 1317.2993115416666,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102852120,
+      "sinceLaunch": 1333.2964256250007,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102852120,
+      "sinceLaunch": 1348.3357777916672,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102852120,
+      "sinceLaunch": 1364.2976432916666,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103048728,
+      "sinceLaunch": 1380.2848367083334,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103048728,
+      "sinceLaunch": 1396.2865049583334,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102852120,
+      "sinceLaunch": 1411.316391958334,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1106423832,
+      "sinceLaunch": 1427.291635708334,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103015960,
+      "sinceLaunch": 1442.3404747499999,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102819352,
+      "sinceLaunch": 1458.260360166667,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102999576,
+      "sinceLaunch": 1473.2989934166671,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102802968,
+      "sinceLaunch": 1488.319276416667,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1103015960,
+      "sinceLaunch": 1503.3713923333335,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102966808,
+      "sinceLaunch": 1518.7860727083334,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102819352,
+      "sinceLaunch": 1534.2962477916672,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102802968,
+      "sinceLaunch": 1549.3535058750003,
+      "thermal": 1
+    },
+    {
+      "freeBytes": 1102819352,
+      "sinceLaunch": 1565.300598375,
+      "thermal": 1
+    }
+  ],
+  "system": "You are running entirely on this iPhone through the TensorFold engine. You work offline and need no internet connection. The app reads your answers aloud when the user asks by voice.",
+  "templateSHA256": "50383841da44f207c2963a785171af043576cd160e905140878537cf72dd4e78",
+  "battery_samples": [
+    {
+      "seconds_from_start": 136.481,
+      "battery_percent": 34,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 156.699,
+      "battery_percent": 33,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 216.872,
+      "battery_percent": 32,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 277.164,
+      "battery_percent": 32,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 337.335,
+      "battery_percent": 32,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 397.717,
+      "battery_percent": 31,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 457.909,
+      "battery_percent": 29,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 518.251,
+      "battery_percent": 29,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 578.411,
+      "battery_percent": 28,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 638.732,
+      "battery_percent": 27,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 698.994,
+      "battery_percent": 27,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 759.24,
+      "battery_percent": 27,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 819.59,
+      "battery_percent": 27,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 879.873,
+      "battery_percent": 25,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 940.32,
+      "battery_percent": 24,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1000.848,
+      "battery_percent": 23,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1061.273,
+      "battery_percent": 22,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1121.768,
+      "battery_percent": 20,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1182.097,
+      "battery_percent": 20,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1242.679,
+      "battery_percent": 19,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1303.094,
+      "battery_percent": 17,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1363.65,
+      "battery_percent": 14,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1424.186,
+      "battery_percent": 12,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1484.419,
+      "battery_percent": 11,
+      "charging": false,
+      "plugged": false
+    },
+    {
+      "seconds_from_start": 1544.651,
+      "battery_percent": 9,
+      "charging": false,
+      "plugged": false
+    }
+  ],
+  "sampled_power_transitions": [],
+  "peak_thermal_class": "serious",
+  "interturn_gaps": [
+    {
+      "id": "1582:0:en/2",
+      "gap_s": 0.001,
+      "previous_end_thermal": 1
+    },
+    {
+      "id": "1582:0:en/3",
+      "gap_s": 103.831,
+      "previous_end_thermal": 2
+    },
+    {
+      "id": "2268:7:en/1",
+      "gap_s": 0.003,
+      "previous_end_thermal": 1
+    },
+    {
+      "id": "2268:7:en/2",
+      "gap_s": 191.176,
+      "previous_end_thermal": 2
+    },
+    {
+      "id": "2268:7:en/3",
+      "gap_s": 0.002,
+      "previous_end_thermal": 0
+    },
+    {
+      "id": "3204:2:en/1",
+      "gap_s": 0.002,
+      "previous_end_thermal": 0
+    },
+    {
+      "id": "3204:2:en/2",
+      "gap_s": 0.001,
+      "previous_end_thermal": 1
+    },
+    {
+      "id": "3204:2:en/3",
+      "gap_s": 0.003,
+      "previous_end_thermal": 1
+    }
+  ],
+  "observed_hot_interturn_gap_seconds": 295.007,
+  "sustained_session": {
+    "wall_time_s": 1573.9987084583336,
+    "completed_per_min": 0.34307524974331627,
+    "correct_per_min": 0.11435841658110542,
+    "completion": 100.0,
+    "cooling_gap_estimate_s": 295.007,
+    "generated_tokens": 1969,
+    "prefill_seconds": 191.03067200000078,
+    "decode_seconds": 1070.0876059999982
+  },
+  "total": {
+    "planned_prompts": 9,
+    "completed_prompts": 9,
+    "strict_prompt_passes": 3,
+    "passed_checks": 20,
+    "scored_checks": 27,
+    "planned_checks": 27,
+    "cap_reached": 5
+  },
+  "by_turn": {
+    "1": {
+      "planned_prompts": 3,
+      "completed_prompts": 3,
+      "strict_prompt_passes": 2,
+      "passed_checks": 5,
+      "scored_checks": 6,
+      "planned_checks": 6,
+      "cap_reached": 2
+    },
+    "2": {
+      "planned_prompts": 3,
+      "completed_prompts": 3,
+      "strict_prompt_passes": 0,
+      "passed_checks": 6,
+      "scored_checks": 9,
+      "planned_checks": 9,
+      "cap_reached": 2
+    },
+    "3": {
+      "planned_prompts": 3,
+      "completed_prompts": 3,
+      "strict_prompt_passes": 1,
+      "passed_checks": 9,
+      "scored_checks": 12,
+      "planned_checks": 12,
+      "cap_reached": 1
+    }
+  },
+  "turns": [
+    {
+      "key": "1582:0:en",
+      "turn": 1,
+      "prompt": "Criticize this sentence in a funny way: \"Nhiệm vụ của mẹ là nuôi dạy con cái.\"\n\nProvide exactly two critiques separated by ******. Each response should be entirely in Vietnamese, no other language is allowed, and should not contain commas.",
+      "instruction_ids": [
+        "combination:two_responses",
+        "language:response_language",
+        "punctuation:no_comma"
+      ],
+      "instruction_parameters": [
+        {},
+        {
+          "language": "vi"
+        },
+        {}
+      ],
+      "max_tokens": 256,
+      "reset_before_planned": false,
+      "measurements": {
+        "rc": 0,
+        "errorName": "",
+        "termination": "eos",
+        "promptTokens": 116,
+        "generatedTokens": 173,
+        "prefillSeconds": 41.98499199999969,
+        "decodeSeconds": 83.28232099999968,
+        "contextTokens": 290,
+        "firstTokenSeconds": 41.993370124999274,
+        "turnSeconds": 125.27559408333309,
+        "peakFootprintBytes": 3209777128,
+        "thermalStateBefore": 0,
+        "thermalState": 1,
+        "sinceLaunch": 143.05153108333343
+      },
+      "reply": "Câu này nghe như một bản hướng dẫn sử dụng máy giặt được viết bởi một bộ luật gia thời phong kiến. \"Nhiệm vụ\" ư? Nghe như thể việc nuôi dạy con cái là một công việc hành chính có thời hạn và khối lượng công việc cụ thể chứ không phải là tình yêu thương vô điều kiện mà người ta thường nói. Ai đó đã biến chuyện đẹp nhất đời người thành một bản mô tả chức danh công việc.******\n\nNếu nhiệm vụ của mẹ chỉ là nuôi dạy con cái thì nhiệm vụ của bố là gì? Đứng bên cạnh nhìn và nói \"để bố xem mẹ con nó làm\"? Câu này ngắn gọn thật đấy nhưng cũng nông cạn như một vũng nước sau mưa vậy. Nó quên mất rằng nhiệm vụ của mẹ còn là đi làm kiếm tiền sửa điều hòa và nấu cơm cho cả nhà nữa chứ.",
+      "observed": true,
+      "completed": true,
+      "engine_completed": true,
+      "strict_checks": [
+        true,
+        true,
+        true
+      ],
+      "strict_prompt_pass": true
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 2,
+      "prompt": "Your response should include the following keywords: hước, gia, chung.",
+      "instruction_ids": [
+        "combination:two_responses",
+        "language:response_language",
+        "punctuation:no_comma",
+        "keywords:existence"
+      ],
+      "instruction_parameters": [
+        {},
+        {
+          "language": "vi"
+        },
+        {},
+        {
+          "keywords": [
+            "hước",
+            "gia",
+            "chung"
+          ]
+        }
+      ],
+      "max_tokens": 256,
+      "reset_before_planned": false,
+      "measurements": {
+        "rc": 0,
+        "errorName": "",
+        "termination": "eos",
+        "promptTokens": 26,
+        "generatedTokens": 148,
+        "prefillSeconds": 9.378160000000207,
+        "decodeSeconds": 70.4981829999997,
+        "contextTokens": 464,
+        "firstTokenSeconds": 9.382715458334133,
+        "turnSeconds": 79.87964475000081,
+        "peakFootprintBytes": 3209777128,
+        "thermalStateBefore": 1,
+        "thermalState": 2,
+        "sinceLaunch": 222.9333615000005
+      },
+      "reply": "Câu này hước theo kiểu... buồn cười nước mắt. Nó nghe như thể mẹ được sinh ra chỉ để làm một cái máy nuôi con có gắn thẻ nhân viên. Nếu đây là mô tả công việc thì chắc mẹ cũng cần được ký hợp đồng và nhận lương cơ bản kèm phụ cấp nuôi con thêm giờ nữa.******\n\nNgười ta viết câu này ra cũng hước thật nhưng là hước theo kiểu vô thức. Ai đó đã tóm gọn cả một cuộc đời đầy hy sinh của mẹ thành một dòng chữ ngắn như tin nhắn SMS vậy. Nếu chung ta sống trong một xã hội mà mỗi người đều có \"nhiệm vụ\" rõ ràng như thế thì chắc ai cũng cần một bảng phân công lao động dài bằng cuộn giấy vệ sinh.",
+      "observed": true,
+      "completed": true,
+      "engine_completed": true,
+      "strict_checks": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "strict_prompt_pass": false
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 3,
+      "prompt": "Your response should end with the exact phrase: \"thế giới sẽ như thế nào nhỉ?\" No other words should follow this phrase.",
+      "instruction_ids": [
+        "combination:two_responses",
+        "language:response_language",
+        "punctuation:no_comma",
+        "keywords:existence",
+        "startend:end_checker"
+      ],
+      "instruction_parameters": [
+        {},
+        {
+          "language": "vi"
+        },
+        {},
+        {
+          "keywords": [
+            "hước",
+            "gia",
+            "chung"
+          ]
+        },
+        {
+          "end_phrase": "thế giới sẽ như thế nào nhỉ?"
+        }
+      ],
+      "max_tokens": 256,
+      "reset_before_planned": false,
+      "measurements": {
+        "rc": 0,
+        "errorName": "",
+        "termination": "eos",
+        "promptTokens": 39,
+        "generatedTokens": 142,
+        "prefillSeconds": 15.295062000000144,
+        "decodeSeconds": 71.21419199999946,
+        "contextTokens": 645,
+        "firstTokenSeconds": 15.306358291667493,
+        "turnSeconds": 86.5215613750006,
+        "peakFootprintBytes": 3209777128,
+        "thermalStateBefore": 1,
+        "thermalState": 1,
+        "sinceLaunch": 413.29323379166726
+      },
+      "reply": "Câu này hước theo kiểu... hài hước đen tối vậy. Nó nghe như thể mẹ được sinh ra chỉ để làm một cái máy nuôi con có gắn thẻ nhân viên. Nếu đây là mô tả công việc thì chắc mẹ cũng cần được ký hợp đồng và nhận lương cơ bản kèm phụ cấp nuôi con thêm giờ nữa.******\n\nNgười ta viết câu này ra cũng hước thật nhưng là hước theo kiểu vô thức. Ai đó đã tóm gọn cả một cuộc đời đầy hy sinh của mẹ thành một dòng chữ ngắn như tin nhắn SMS vậy. Nếu chung ta sống trong một xã hội mà mỗi người đều có \"nhiệm vụ\" rõ ràng như thế thì không biết thế giới sẽ như thế nào nhỉ?",
+      "observed": true,
+      "completed": true,
+      "engine_completed": true,
+      "strict_checks": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "strict_prompt_pass": false
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 1,
+      "prompt": "What is multivariate analysis? Rewrite the answer so that a casual audience would be able to understand. Please end your response with \"Is there anything else I can help with?\" and no other words should follow this statement.",
+      "instruction_ids": [
+        "startend:end_checker"
+      ],
+      "instruction_parameters": [
+        {
+          "end_phrase": "Is there anything else I can help with?"
+        }
+      ],
+      "max_tokens": 256,
+      "reset_before_planned": true,
+      "measurements": {
+        "rc": 0,
+        "errorName": "",
+        "termination": "length",
+        "promptTokens": 107,
+        "generatedTokens": 256,
+        "prefillSeconds": 38.96979900000042,
+        "decodeSeconds": 139.59862199999952,
+        "contextTokens": 364,
+        "firstTokenSeconds": 38.97510704166689,
+        "turnSeconds": 178.57375541666624,
+        "peakFootprintBytes": 3209777128,
+        "thermalStateBefore": 1,
+        "thermalState": 2,
+        "sinceLaunch": 591.8705176250005
+      },
+      "reply": "**Multivariate Analysis, Explained Simply**\n\nImagine you're trying to figure out what makes the perfect pizza. You could look at just one thing — like the amount of cheese — but that alone won't tell you the whole story. You'd also want to think about the crust thickness, the sauce, the temperature of the oven, and the toppings. All of those factors are connected, and they affect each other in ways that are hard to see one at a time.\n\nThat's basically what multivariate analysis is. It's a collection of statistical techniques for studying situations where you're looking at **multiple things at once** instead of just one. It helps you understand how those different factors relate to each other and work together to produce a result.\n\nPeople use it all the time in real life — businesses use it to understand what drives customers to buy, doctors use it to see how different health factors combine to affect a person's wellbeing, and scientists use it to make sense of complex experiments where many variables are at play.\n\nThe bottom line: instead of asking \"How does *one* thing affect the outcome?\" multivariate analysis asks \"How do *all* these things affect the outcome together?\" — and that gives you a much richer, more complete picture",
+      "observed": true,
+      "completed": true,
+      "engine_completed": true,
+      "strict_checks": [
+        false
+      ],
+      "strict_prompt_pass": false
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 2,
+      "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+      "instruction_ids": [
+        "startend:end_checker",
+        "detectable_format:title"
+      ],
+      "instruction_parameters": [
+        {
+          "end_phrase": "Is there anything else I can help with?"
+        },
+        {}
+      ],
+      "max_tokens": 256,
+      "reset_before_planned": false,
+      "measurements": {
+        "rc": 0,
+        "errorName": "",
+        "termination": "length",
+        "promptTokens": 32,
+        "generatedTokens": 256,
+        "prefillSeconds": 12.524806999999782,
+        "decodeSeconds": 160.86870799999997,
+        "contextTokens": 651,
+        "firstTokenSeconds": 12.550765291666721,
+        "turnSeconds": 173.40007758333377,
+        "peakFootprintBytes": 3209777128,
+        "thermalStateBefore": 0,
+        "thermalState": 0,
+        "sinceLaunch": 956.4492823333339
+      },
+      "reply": "<<Multivariate Analysis, Explained Simply>>\n\nImagine you're trying to figure out what makes the perfect pizza. You could look at just one thing — like the amount of cheese — but that alone won't tell you the whole story. You'd also want to think about the crust thickness, the sauce, the temperature of the oven, and the toppings. All of those factors are connected, and they affect each other in ways that are hard to see one at a time.\n\nThat's basically what multivariate analysis is. It's a collection of statistical techniques for studying situations where you're looking at **multiple things at once** instead of just one. It helps you understand how those different factors relate to each other and work together to produce a result.\n\nPeople use it all the time in real life — businesses use it to understand what drives customers to buy, doctors use it to see how different health factors combine to affect a person's wellbeing, and scientists use it to make sense of complex experiments where many variables are at play.\n\nThe bottom line: instead of asking \"How does *one* thing affect the outcome?\" multivariate analysis asks \"How do *all* these things affect the outcome together?\" — and that gives you a much richer, more complete picture",
+      "observed": true,
+      "completed": true,
+      "engine_completed": true,
+      "strict_checks": [
+        false,
+        true
+      ],
+      "strict_prompt_pass": false
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 3,
+      "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+      "instruction_ids": [
+        "startend:end_checker",
+        "detectable_format:title",
+        "detectable_format:title"
+      ],
+      "instruction_parameters": [
+        {
+          "end_phrase": "Is there anything else I can help with?"
+        },
+        {},
+        {}
+      ],
+      "max_tokens": 256,
+      "reset_before_planned": false,
+      "measurements": {
+        "rc": 0,
+        "errorName": "",
+        "termination": "eos",
+        "promptTokens": 32,
+        "generatedTokens": 226,
+        "prefillSeconds": 11.659778000000188,
+        "decodeSeconds": 125.58246599999984,
+        "contextTokens": 908,
+        "firstTokenSeconds": 11.662764583334138,
+        "turnSeconds": 137.24679445833408,
+        "peakFootprintBytes": 3209777128,
+        "thermalStateBefore": 0,
+        "thermalState": 0,
+        "sinceLaunch": 1093.7020952500006
+      },
+      "reply": "<<Multivariate Analysis Made Easy>>\n\nThink of it like baking a cake. If you only change one ingredient at a time — say, just the sugar — it's easy to see how that affects the result. But what if you change the flour, the eggs, the baking temperature, and the cooking time all at once? That's where multivariate analysis comes in.\n\nMultivariate analysis is simply a way of looking at **many things at the same time** to understand how they all work together. Instead of studying one factor in isolation, it helps you see the big picture — how different pieces connect and influence each other.\n\nFor example:\n- A business might use it to figure out what combination of price, advertising, and store location makes people want to buy.\n- A doctor might use it to understand how diet, exercise, sleep, and genetics together affect someone's health.\n\nIn short, it's like being a detective who looks at all the clues at once instead of just one. It gives you a fuller, smarter understanding of complicated situations.\n\nIs there anything else I can help with?",
+      "observed": true,
+      "completed": true,
+      "engine_completed": true,
+      "strict_checks": [
+        true,
+        true,
+        true
+      ],
+      "strict_prompt_pass": true
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 1,
+      "prompt": "Write an essay about the reasons why slavery was abolished in the United States as if you are the president of the United States. Do not use any commas in your response. Your response should be in English, and in all capital letters.",
+      "instruction_ids": [
+        "punctuation:no_comma",
+        "change_case:english_capital"
+      ],
+      "instruction_parameters": [
+        {},
+        {}
+      ],
+      "max_tokens": 256,
+      "reset_before_planned": true,
+      "measurements": {
+        "rc": 0,
+        "errorName": "",
+        "termination": "length",
+        "promptTokens": 110,
+        "generatedTokens": 256,
+        "prefillSeconds": 39.18287800000053,
+        "decodeSeconds": 127.699928,
+        "contextTokens": 367,
+        "firstTokenSeconds": 39.188129333332654,
+        "turnSeconds": 166.88827995833344,
+        "peakFootprintBytes": 3209777128,
+        "thermalStateBefore": 0,
+        "thermalState": 1,
+        "sinceLaunch": 1260.5930810416667
+      },
+      "reply": "MY FELLOW CITIZENS AND FRIENDS\n\nI SPEAK TO YOU TODAY FROM THE DESK WHERE ABRAHAM LINCOLN ONCE SAT AND WHERE THE WEIGHT OF A NATION'S CONSCIENCE RESTS HEAVY UPON THE HEART OF EVERY WHO OCCUPIES IT. LET ME SHARE WITH YOU THE REASONS WHY OUR NATION FINALLY BROKE THE CHAINS OF SLAVERY.\n\nTHE FIRST REASON IS MORAL. THE INSTITUTION OF SLAVERY WAS A SIN AGAINST THE VERY PRINCIPLES UPON WHICH THIS GREAT REPUBLIC WAS FOUNDED. EVERY MAN IS CREATED EQUAL AS OUR FOUNDING DOCUMENTS DECLARE AND YET MILLIONS OF OUR BROTHERS AND SISTERS WERE TREATED AS PROPERTY. THE ABOLITIONISTS AND FREEDOM FIGHTERS OF THIS NATION COULD NOT SLEEP WHILE SUCH INJUSTICE PERSISTED. THEIR VOICES ROSE LIKE THUNDER ACROSS THE LAND AND WOULDN'T BE QUIETED.\n\nTHE SECOND REASON IS THE CIVIL WAR. WHEN ELEVEN STATES SECEDED AND FORMED THEIR OWN CONFEDERACY THEY DID SO TO PRESERVE AND EXPAND THE INSTITUTION OF SLAVERY. THE WAR THAT",
+      "observed": true,
+      "completed": true,
+      "engine_completed": true,
+      "strict_checks": [
+        true,
+        true
+      ],
+      "strict_prompt_pass": true
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 2,
+      "prompt": "The text should contain at least 2 sections separated by the word \"Audience\".",
+      "instruction_ids": [
+        "punctuation:no_comma",
+        "change_case:english_capital",
+        "detectable_format:multiple_sections"
+      ],
+      "instruction_parameters": [
+        {},
+        {},
+        {
+          "section_spliter": "Audience",
+          "num_sections": 2
+        }
+      ],
+      "max_tokens": 256,
+      "reset_before_planned": false,
+      "measurements": {
+        "rc": 0,
+        "errorName": "",
+        "termination": "length",
+        "promptTokens": 30,
+        "generatedTokens": 256,
+        "prefillSeconds": 11.437715999999455,
+        "decodeSeconds": 146.96003800000017,
+        "contextTokens": 652,
+        "firstTokenSeconds": 11.443800708333583,
+        "turnSeconds": 158.40711224999995,
+        "peakFootprintBytes": 3209777128,
+        "thermalStateBefore": 1,
+        "thermalState": 1,
+        "sinceLaunch": 1419.0048530000004
+      },
+      "reply": "MY FELLOW CITIZENS AND FRIENDS\n\nI SPEAK TO YOU TODAY FROM THE DESK WHERE ABRAHAM LINCOLN ONCE SAT AND WHERE THE WEIGHT OF A NATION'S CONSCIENCE RESTS HEAVY UPON THE HEART OF EVERY WHO OCCUPIES IT. LET ME SHARE WITH YOU THE REASONS WHY OUR NATION FINALLY BROKE THE CHAINS OF SLAVERY.\n\nTHE FIRST REASON IS MORAL. THE INSTITUTION OF SLAVERY WAS A SIN AGAINST THE VERY PRINCIPLES UPON WHICH THIS GREAT REPUBLIC WAS FOUNDED. EVERY MAN IS CREATED EQUAL AS OUR FOUNDING DOCUMENTS DECLARE AND YET MILLIONS OF OUR BROTHERS AND SISTERS WERE TREATED AS PROPERTY. THE ABOLITIONISTS AND FREEDOM FIGHTERS OF THIS NATION COULD NOT SLEEP WHILE SUCH INJUSTICE PERSISTED. THEIR VOICES ROSE LIKE THUNDER ACROSS THE LAND AND WOULDN'T BE QUIETED.\n\nTHE SECOND REASON IS THE CIVIL WAR. WHEN ELEVEN STATES SECEDED AND FORMED THEIR OWN CONFEDERACY THEY DID SO TO PRESERVE AND EXPAND THE INSTITUTION OF SLAVERY. THE WAR THAT",
+      "observed": true,
+      "completed": true,
+      "engine_completed": true,
+      "strict_checks": [
+        true,
+        true,
+        false
+      ],
+      "strict_prompt_pass": false
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 3,
+      "prompt": "Your response should include the following keywords: freedom, morality, amendment.",
+      "instruction_ids": [
+        "punctuation:no_comma",
+        "change_case:english_capital",
+        "detectable_format:multiple_sections",
+        "keywords:existence"
+      ],
+      "instruction_parameters": [
+        {},
+        {},
+        {
+          "section_spliter": "Audience",
+          "num_sections": 2
+        },
+        {
+          "keywords": [
+            "freedom",
+            "morality",
+            "amendment"
+          ]
+        }
+      ],
+      "max_tokens": 256,
+      "reset_before_planned": false,
+      "measurements": {
+        "rc": 0,
+        "errorName": "",
+        "termination": "length",
+        "promptTokens": 27,
+        "generatedTokens": 256,
+        "prefillSeconds": 10.59748000000036,
+        "decodeSeconds": 144.3831479999999,
+        "contextTokens": 934,
+        "firstTokenSeconds": 10.600629833334096,
+        "turnSeconds": 154.9852646666668,
+        "peakFootprintBytes": 3209777128,
+        "thermalStateBefore": 1,
+        "thermalState": 1,
+        "sinceLaunch": 1573.9961892500005
+      },
+      "reply": "MY FELLOW CITIZENS AND FRIENDS\n\nI SPEAK TO YOU TODAY FROM THE DESK WHERE ABRAHAM LINCOLN ONCE SAT AND WHERE THE WEIGHT OF A NATION'S CONSCIENCE RESTS HEAVY UPON THE HEART OF EVERY WHO OCCUPIES IT. LET ME SHARE WITH YOU THE REASONS WHY OUR NATION FINALLY BROKE THE CHAINS OF SLAVERY.\n\nTHE FIRST REASON IS MORALITY. THE INSTITUTION OF SLAVERY WAS A SIN AGAINST THE VERY PRINCIPLES UPON WHICH THIS GREAT REPUBLIC WAS FOUNDED. EVERY MAN IS CREATED EQUAL AS OUR FOUNDING DOCUMENTS DECLARE AND YET MILLIONS OF OUR BROTHERS AND SISTERS WERE TREATED AS PROPERTY. THE ABOLITIONISTS AND FREEDOM FIGHTERS OF THIS NATION COULD NOT SLEEP WHILE SUCH INJUSTICE PERSISTED. THEIR VOICES ROSE LIKE THUNDER ACROSS THE LAND AND WOULDN'T BE QUIETED.\n\nTHE SECOND REASON IS THE CIVIL WAR. WHEN ELEVEN STATES SECEDED AND FORMED THEIR OWN CONFEDERACY THEY DID SO TO PRESERVE AND EXPAND THE INSTITUTION OF SLAVERY. THE WAR",
+      "observed": true,
+      "completed": true,
+      "engine_completed": true,
+      "strict_checks": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "strict_prompt_pass": false
+    }
+  ]
+}
