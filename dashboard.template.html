@@ -104,6 +104,7 @@ function comparison(device) {
   const info = Math.round(m.strict*9/100)+'/9 strict passes · '+m.decode.toFixed(2)+' tokens/s';
   function inspect() {
    detail.replaceChildren(node('h3',name),node('p',info),node('p',event.decision,'sub'),source(event.report,'Run report'),' · ',source(event.raw,'Raw data'));
+   for (const annotation of events.filter(e => e.report === event.report && e.checkpoint_note)) detail.append(node('p',annotation.checkpoint_note,'sub'));
   }
   const pin = mark(svg,'g',{class:'pin',role:'button',tabindex:0,'aria-label':name+' · '+info});
   mark(pin,'circle',{cx:x(m.strict),cy:y(m.decode),r:12,fill:'currentColor'});

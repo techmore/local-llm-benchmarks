@@ -37,6 +37,8 @@ The phone generated 1,969 tokens across the nine replies, with 191.0 s of native
 
 ## Charging and thermal observations
 
+The operator reported removing the case and resting the iPhone on an aluminum block around turn 5. The exact time was unrecorded. Turns 2 and 4 ended at serious thermal state. From the fifth submission through the end, the app sampled 23 nominal and 28 fair readings, with zero serious or critical readings. The run establishes nine-turn completion under changing cooling conditions. It cannot isolate the effect of the block, case removal or software on sustained speed.
+
 The Mac collected 25 valid battery readings during the device run, starting 136.5 seconds after the first device timestamp. The reported battery level changed from 34% to 9%. The first reading was unplugged and not charging. The sampled plug and charge states remained constant. Charging state before the first valid reading is unknown. These samples cannot establish power draw or a charging effect on speed.
 
 The maximum recorded iOS thermal class was **serious**. The elapsed gap from a serious/critical turn completion until the next permitted submit summed to 295.0 seconds across completed turn boundaries. This is an approximation to cooling wait and includes bookkeeping and conversation resets. Turn-level process footprint peaked at 2.99 GiB, with 2.99 GiB on the first observed turn and 2.99 GiB on the last. Absolute watts and device temperature were unmeasured.
