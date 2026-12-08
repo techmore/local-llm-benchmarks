@@ -1,0 +1,411 @@
+{
+  "profile": "prime4",
+  "status": "failed",
+  "verdict": "rework",
+  "completed": 3,
+  "planned": 4,
+  "events": [
+    {
+      "event": "open",
+      "freeBytes": 4254578728,
+      "lowPower": false,
+      "optimized": true,
+      "thermal": 1,
+      "trial_relative_s": -0.0021620416664518416
+    },
+    {
+      "batteryFraction": 0.3499999940395355,
+      "batteryState": 2,
+      "event": "smokeConditions",
+      "lowPower": false,
+      "thermal": 1,
+      "trial_relative_s": 0.0
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "entry",
+      "thermal": 1,
+      "turn": 1,
+      "trial_relative_s": 0.00048245833386317827
+    },
+    {
+      "event": "smokeReady",
+      "turn": 1,
+      "trial_relative_s": 0.0016011250008887146
+    },
+    {
+      "cacheMiB": 256,
+      "context": 2048,
+      "engineSeconds": 16.878779000000577,
+      "event": "load",
+      "seconds": 16.880071291665445,
+      "trial_relative_s": 16.894271916668004
+    },
+    {
+      "event": "prime",
+      "prefillSeconds": 20.3853909999998,
+      "promptTokens": 56,
+      "rc": 0,
+      "seconds": 20.394704374999492,
+      "trial_relative_s": 37.29720979166814
+    },
+    {
+      "event": "smokeSubmit",
+      "thermal": 1,
+      "turn": 1,
+      "trial_relative_s": 37.29836766666813
+    },
+    {
+      "continued": false,
+      "decodeSeconds": 5.53385900000103,
+      "engineQueueSeconds": 2.1958334400551394e-05,
+      "engineReadyAtDispatch": true,
+      "event": "turn",
+      "firstPieceSeconds": 7.157590374999927,
+      "firstVisibleSeconds": 7.157592375000604,
+      "generatedTokens": 8,
+      "peakBytes": 3221835896,
+      "prefillSeconds": 7.155302999999549,
+      "primed": true,
+      "promptTokens": 18,
+      "thermal": 1,
+      "turnSeconds": 12.691434208332794,
+      "trial_relative_s": 50.001289541667575
+    },
+    {
+      "event": "smokeAnswer",
+      "exact": true,
+      "normalized": true,
+      "replySHA256": "fbc0bf56c99f83e684e09349dd7d67a8ef2938cfa5de004e70dabc32e2382e7b",
+      "turn": 1,
+      "trial_relative_s": 50.01228433333381
+    },
+    {
+      "answered": true,
+      "endingThermal": 1,
+      "event": "stageThermal",
+      "hotEpisodes": 0,
+      "hotSecondsLower": 0,
+      "hotSecondsUpper": 0,
+      "maxSampleGapSeconds": 0.5171190000000934,
+      "maximumThermal": 1,
+      "recoverySeconds": 2.0833431335631758e-07,
+      "samples": 115,
+      "turn": 1,
+      "verdict": "clean",
+      "trial_relative_s": 50.01282150000043
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "entry",
+      "thermal": 1,
+      "turn": 2,
+      "trial_relative_s": 50.01300120833366
+    },
+    {
+      "event": "smokeReady",
+      "turn": 2,
+      "trial_relative_s": 50.014054583334655
+    },
+    {
+      "event": "prime",
+      "prefillSeconds": 2.3186040000000503,
+      "promptTokens": 5,
+      "rc": 0,
+      "seconds": 2.320975874999931,
+      "trial_relative_s": 52.335467208333284
+    },
+    {
+      "event": "smokeSubmit",
+      "thermal": 1,
+      "turn": 2,
+      "trial_relative_s": 52.3358217916666
+    },
+    {
+      "continued": true,
+      "decodeSeconds": 1.9097450000008394,
+      "engineQueueSeconds": 1.4416667909245007e-05,
+      "engineReadyAtDispatch": true,
+      "event": "turn",
+      "firstPieceSeconds": 9.821194625001226,
+      "firstVisibleSeconds": 9.82119695833353,
+      "generatedTokens": 2,
+      "peakBytes": 3223146616,
+      "prefillSeconds": 9.819054999999935,
+      "primed": true,
+      "promptTokens": 25,
+      "thermal": 1,
+      "turnSeconds": 11.730078125001455,
+      "trial_relative_s": 64.07525679166793
+    },
+    {
+      "event": "smokeAnswer",
+      "exact": false,
+      "normalized": true,
+      "replySHA256": "22bffbe05428796413f413bb7b58516efa82e34149212bd6d2d8b2fe5e97189c",
+      "turn": 2,
+      "trial_relative_s": 64.08040662500025
+    },
+    {
+      "answered": true,
+      "endingThermal": 1,
+      "event": "stageThermal",
+      "hotEpisodes": 0,
+      "hotSecondsLower": 0,
+      "hotSecondsUpper": 0,
+      "maxSampleGapSeconds": 0.5171464583327179,
+      "maximumThermal": 1,
+      "recoverySeconds": 8.333336154464632e-08,
+      "samples": 38,
+      "turn": 2,
+      "verdict": "clean",
+      "trial_relative_s": 64.08087008333496
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "entry",
+      "thermal": 1,
+      "turn": 3,
+      "trial_relative_s": 64.08104466666737
+    },
+    {
+      "event": "smokeReady",
+      "turn": 3,
+      "trial_relative_s": 64.08178150000094
+    },
+    {
+      "event": "prime",
+      "prefillSeconds": 2.7376420000000508,
+      "promptTokens": 5,
+      "rc": 0,
+      "seconds": 2.738220708333756,
+      "trial_relative_s": 66.82045087500046
+    },
+    {
+      "event": "smokeSubmit",
+      "thermal": 1,
+      "turn": 3,
+      "trial_relative_s": 66.82116662500084
+    },
+    {
+      "continued": true,
+      "decodeSeconds": 1.2599179999997432,
+      "engineQueueSeconds": 2.0125000446569175e-05,
+      "engineReadyAtDispatch": true,
+      "event": "turn",
+      "firstPieceSeconds": 5.078486500000508,
+      "firstVisibleSeconds": 5.078488916666174,
+      "generatedTokens": 1,
+      "peakBytes": 3223146616,
+      "prefillSeconds": 5.076712000000043,
+      "primed": true,
+      "promptTokens": 15,
+      "thermal": 1,
+      "turnSeconds": 6.338148541666669,
+      "trial_relative_s": 73.16881625000133
+    },
+    {
+      "event": "smokeAnswer",
+      "exact": true,
+      "normalized": true,
+      "replySHA256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "turn": 3,
+      "trial_relative_s": 73.17879695833471
+    },
+    {
+      "answered": true,
+      "endingThermal": 1,
+      "event": "stageThermal",
+      "hotEpisodes": 0,
+      "hotSecondsLower": 0,
+      "hotSecondsUpper": 0,
+      "maxSampleGapSeconds": 0.5078093749998516,
+      "maximumThermal": 1,
+      "recoverySeconds": 8.333336154464632e-08,
+      "samples": 27,
+      "turn": 3,
+      "verdict": "clean",
+      "trial_relative_s": 73.1793275
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "entry",
+      "thermal": 1,
+      "turn": 4,
+      "trial_relative_s": 73.17949554166808
+    },
+    {
+      "event": "smokeReady",
+      "turn": 4,
+      "trial_relative_s": 73.18107737500031
+    },
+    {
+      "event": "prime",
+      "prefillSeconds": 2.6274429999994027,
+      "promptTokens": 5,
+      "rc": 0,
+      "seconds": 2.6306911666670203,
+      "trial_relative_s": 75.81220650000068
+    },
+    {
+      "event": "smokeSubmit",
+      "thermal": 1,
+      "turn": 4,
+      "trial_relative_s": 75.81254616666774
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "reply",
+      "thermal": 2,
+      "turn": 4,
+      "trial_relative_s": 79.00160795833472
+    },
+    {
+      "event": "smokeFailed",
+      "turn": 4,
+      "trial_relative_s": 109.38335479166744
+    },
+    {
+      "answered": false,
+      "endingThermal": 2,
+      "event": "stageThermal",
+      "hotEpisodes": 1,
+      "hotSecondsLower": 30.392410249998647,
+      "hotSecondsUpper": 30.689324583332564,
+      "maxSampleGapSeconds": 0.5170873750012106,
+      "maximumThermal": 2,
+      "recoverySeconds": 0,
+      "samples": 115,
+      "turn": 4,
+      "verdict": "rework",
+      "trial_relative_s": 109.3853439166669
+    },
+    {
+      "event": "smokeComplete",
+      "fourClean": false,
+      "turns": 3,
+      "trial_relative_s": 109.38553637500081
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "ready_to_first_s": 44.465846583334496,
+      "submit_to_first_s": 7.169080041667257,
+      "ready_to_saved_s": 50.01068320833292,
+      "prefill_s": 7.155302999999549,
+      "fresh_tokens": 18,
+      "generated_tokens": 8,
+      "decode_s": 5.53385900000103,
+      "checks": {
+        "exact": true,
+        "normalized": true,
+        "replySHA256": "fbc0bf56c99f83e684e09349dd7d67a8ef2938cfa5de004e70dabc32e2382e7b"
+      },
+      "thermal": {
+        "answered": true,
+        "endingThermal": 1,
+        "hotEpisodes": 0,
+        "hotSecondsLower": 0,
+        "hotSecondsUpper": 0,
+        "maxSampleGapSeconds": 0.5171190000000934,
+        "maximumThermal": 1,
+        "recoverySeconds": 2.0833431335631758e-07,
+        "samples": 115,
+        "verdict": "clean"
+      },
+      "reply": "The purple boat crossed the quiet lake."
+    },
+    {
+      "turn": 2,
+      "ready_to_first_s": 12.152321041665346,
+      "submit_to_first_s": 9.830553833333397,
+      "ready_to_saved_s": 14.066352041665596,
+      "prefill_s": 9.819054999999935,
+      "fresh_tokens": 25,
+      "generated_tokens": 2,
+      "decode_s": 1.9097450000008394,
+      "checks": {
+        "exact": false,
+        "normalized": true,
+        "replySHA256": "22bffbe05428796413f413bb7b58516efa82e34149212bd6d2d8b2fe5e97189c"
+      },
+      "thermal": {
+        "answered": true,
+        "endingThermal": 1,
+        "hotEpisodes": 0,
+        "hotSecondsLower": 0,
+        "hotSecondsUpper": 0,
+        "maxSampleGapSeconds": 0.5171464583327179,
+        "maximumThermal": 1,
+        "recoverySeconds": 8.333336154464632e-08,
+        "samples": 38,
+        "verdict": "clean"
+      },
+      "reply": "Purple boat"
+    },
+    {
+      "turn": 3,
+      "ready_to_first_s": 7.8273751249998895,
+      "submit_to_first_s": 5.087989999999991,
+      "ready_to_saved_s": 9.097015458333772,
+      "prefill_s": 5.076712000000043,
+      "fresh_tokens": 15,
+      "generated_tokens": 1,
+      "decode_s": 1.2599179999997432,
+      "checks": {
+        "exact": true,
+        "normalized": true,
+        "replySHA256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+      },
+      "thermal": {
+        "answered": true,
+        "endingThermal": 1,
+        "hotEpisodes": 0,
+        "hotSecondsLower": 0,
+        "hotSecondsUpper": 0,
+        "maxSampleGapSeconds": 0.5078093749998516,
+        "maximumThermal": 1,
+        "recoverySeconds": 8.333336154464632e-08,
+        "samples": 27,
+        "verdict": "clean"
+      },
+      "reply": "7"
+    }
+  ],
+  "checkpoint": {
+    "bytes": 46920402677,
+    "family": "qwen4",
+    "files": 26,
+    "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "revision": "7d83fac3c8f038eebf69d6373e332853fb5001a7"
+  },
+  "binary_sha256": "5476f1a768e2721bd75334fc26d58c5f4efdb2121331d88bdeb1743db28c362a",
+  "configuration": {
+    "resident": "Q8",
+    "experts": "NVFP4",
+    "expert_cache_MiB": 256,
+    "context_tokens": 2048,
+    "temperature": 0,
+    "output_cap_tokens": 512,
+    "system_prompt": "production",
+    "prepack": false
+  },
+  "device": "iPhone 14 Pro",
+  "linked_engine_sha256": "acaaa2987d1ba4bb76e4e79c405b091e0bbd2c3b884daa510f1c07c6b07bae05",
+  "checkpoint_receipt_sha256": "5ae2d346ec105fae720c6bb2817aba46ac7327a7d1a2570ee74851f33b50a912",
+  "comparison": [
+    {
+      "turn": 1,
+      "same_reply_hash": true
+    },
+    {
+      "turn": 2,
+      "same_reply_hash": true
+    },
+    {
+      "turn": 3,
+      "same_reply_hash": true
+    }
+  ]
+}
