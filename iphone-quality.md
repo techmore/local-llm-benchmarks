@@ -10,6 +10,14 @@ Start each conversation with fresh history and keep all three turns and the mode
 
 Publish turns completed / nine, all-instructions-passed turns / completed, and all-instructions-passed turns / nine. Also record strict instruction checks by turn, time to first visible text, actual prefill seconds and tokens, and thermal state. Retain failures. Use more unseen conversations before selecting a production configuration on quality. Keep the three-turn phone stability smoke separate from this benchmark. For an additional single-turn constraint check use [Google IFEval](https://github.com/google-research/google-research/tree/master/instruction_following_eval); for directly scored math use the [existing GSM8K sample](mac-gsm8k.md).
 
+## Three-stage thermal gate for the next iPhone iterations
+
+Run at most three consecutive chat turns per configuration in one foreground app process. A stage is one user submission and its reply, including any preparation for that reply and the thermal recovery required before another turn could start. Check recovery after stage three as well. Keep the case, surface, charging state, output budget and starting thermal class matched across configurations. Log any intervention.
+
+Use the iOS serious and critical thermal classes as the observable warning signal. Record the observations, their timing and any sampling gaps. Record reply latency separately from time in those classes. If a stage exceeds 30 seconds in serious or critical state, retain the partial run, end the trial and return to optimization. A shorter excursion keeps the configuration at the three-stage limit. Resume longer quality pilots only after three back-to-back replies complete with history intact, no observed serious or critical state and no thermal hold. An interrupted run or missing thermal coverage cannot pass.
+
+The published nine-turn resident-Q8 run is the historical quality reference. Stage two ended at serious. Its cooling and bookkeeping gap before stage three was 103.8 seconds, with multiple consecutive serious readings spanning over 90 seconds. It would already have crossed the new threshold in the first three-turn conversation. The operator changed the physical cooling setup around turn five. [Baseline report](iphone14-multi-if.md) · [Thermal trace](iphone14-multi-if.json)
+
 ## Reproduce the pilot
 
 Download the [pinned CSV](https://huggingface.co/datasets/facebook/Multi-IF/resolve/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv) as `multiIF.csv`, together with `metrics.py` and `ifeval.py` from the scorer revision above into the same directory. Use a Python environment with nltk, numpy, pandas, scipy, emoji, pythainlp and langdetect. The adapter verifies SHA-256 for all three files. Run:
