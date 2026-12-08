@@ -189,7 +189,8 @@ function iphoneQualitySummary(box) {
  section.append(title);
  const result = node('p');
  result.append(node('strong',run.completed+'/'+run.planned+' replies saved'));
- result.append(' · '+run.strict_passed+'/'+run.planned+' planned turns met every instruction.');
+ if (run.completed === 0) result.append('. No completed replies were available to grade.');
+ else result.append(' · '+run.strict_passed+'/'+run.planned+' planned turns met every instruction.');
  section.append(result);
  if (run.stop_reason) section.append(node('p',run.stop_reason,'sub'));
  if (run.completed < run.planned) {
