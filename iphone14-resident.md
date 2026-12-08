@@ -33,6 +33,8 @@ Within the specialized build, Q4 reached first text 16.7% sooner. Across builds,
 
 The planned experiment began with two repetitions of an 18-word transcript and two scored questions on the same binary. Q8 copied both transcripts exactly at 1.80 and 1.50 generated tokens per second (generated tokens divided by decode time). Q8 answered the arithmetic question incorrectly and returned the right job ordering inside a Markdown fence. The ordering passed the content check and failed strict JSON. The Q4 process loaded successfully, then terminated with signal 9 before returning its first full transcript. Its two scheduled accuracy questions were never reached. There is no paired accuracy percentage or long-reply Q4 decode rate from this block. Signal 9 alone does not identify the cause.
 
+The specialized Metal build completed two paired accuracy questions and two additional Q4-only questions before the thermal stop. Both modes scored 0/2 on strict answers in the paired set. Q8 returned the right ordering inside Markdown (1/2 for content), while Q4 scored 0/2 for content. Six question-and-mode runs remained pending. [Specialized Metal accuracy results and thermal limits](iphone14-tg32-accuracy.md)
+
 Across 425 converted matrices, native placement logged 2,317.8 MiB of resident projection weights in Q8 and 1,227.1 MiB in Q4. The routed-expert cache was the same size in both runs. The digit test above used a separate diagnostic build to flush the first fragment as it arrived. Each pair has a shared executable hash recorded in the data.
 
 ## What changes on the phone

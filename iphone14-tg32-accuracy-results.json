@@ -1,0 +1,404 @@
+{
+  "device": {
+    "model": "iPhone 14 Pro",
+    "soc": "A16 Bionic",
+    "ios": "27.2.1 (24B156)"
+  },
+  "checkpoint": {
+    "name": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "revision": "7d83fac3c8f038eebf69d6373e332853fb5001a7"
+  },
+  "settings": {
+    "contextTokens": 2048,
+    "configuredExpertCacheMiB": 256,
+    "measuredExpertCacheSlabMiB": 254.8,
+    "expertCacheSlots": 151,
+    "tg32": 7,
+    "temperature": 0,
+    "priming": false,
+    "maxNewTokensPerTurn": 48,
+    "resetBeforeEveryTurn": true,
+    "prepackEnabled": false
+  },
+  "thermalStates": [
+    "nominal",
+    "fair",
+    "serious",
+    "critical"
+  ],
+  "thermalPausePolicy": {
+    "stopThreshold": 3,
+    "checkTiming": "after each two-turn app session",
+    "firstBlockIdleBetweenSessionsSeconds": 12,
+    "idleBeforeBlock2RetrySeconds": 196,
+    "configuredIdleBetweenLaterSessionsSeconds": 90
+  },
+  "protocol": {
+    "identity": {
+      "checkpointReceiptSHA256": "5ae2d346ec105fae720c6bb2817aba46ac7327a7d1a2570ee74851f33b50a912",
+      "binarySHA256": "f0eda9faf136006101ccdc7279d1720ed39eb26530025e80d4eab141bf0e74b7",
+      "appCommit": "dc2487c3e51f326e877c2df1e8037917f8df00f8",
+      "engineCommit": "8e50136bc1b95da7bd89d106fa5d487c09f8d73f"
+    },
+    "blocks": [
+      {
+        "block": 1,
+        "modes": [
+          "q8",
+          "q4"
+        ],
+        "turns": [
+          {
+            "id": "arithmetic",
+            "kind": "accuracy",
+            "prompt": "A till has 53 credits. A clerk pays for 8 items at 5 credits each, then deposits 15 credits. Return only the final integer.",
+            "seed": 17,
+            "expected": 28,
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "ordering",
+            "kind": "accuracy",
+            "prompt": "Order these four jobs. ash follows pine. fir precedes elm. elm precedes pine. Return only a JSON array of the job names from first to last.",
+            "seed": 17,
+            "expected": [
+              "fir",
+              "elm",
+              "pine",
+              "ash"
+            ],
+            "resetBefore": true,
+            "maxTokens": 48
+          }
+        ]
+      },
+      {
+        "block": 2,
+        "modes": [
+          "q4",
+          "q8"
+        ],
+        "turns": [
+          {
+            "id": "structured_filter",
+            "kind": "accuracy",
+            "prompt": "Records [[\"fir\", 1], [\"elm\", 4], [\"pine\", 7], [\"ash\", 7]]. Select quantities strictly above 5. Return only a JSON array of the qualifying names sorted alphabetically.",
+            "seed": 17,
+            "expected": [
+              "ash",
+              "pine"
+            ],
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "code_trace",
+            "kind": "accuracy",
+            "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [10, 7, 8, 3, 6]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+            "seed": 17,
+            "expected": -24,
+            "resetBefore": true,
+            "maxTokens": 48
+          }
+        ]
+      },
+      {
+        "block": 3,
+        "modes": [
+          "q8",
+          "q4"
+        ],
+        "turns": [
+          {
+            "id": "arithmetic",
+            "kind": "accuracy",
+            "prompt": "A till has 55 credits. A clerk pays for 3 items at 5 credits each, then deposits 19 credits. Return only the final integer.",
+            "seed": 29,
+            "expected": 59,
+            "resetBefore": true,
+            "maxTokens": 48
+          },
+          {
+            "id": "ordering",
+            "kind": "accuracy",
+            "prompt": "Order these four jobs. pine follows ash. yew precedes fir. fir precedes ash. Return only a JSON array of the job names from first to last.",
+            "seed": 29,
+            "expected": [
+              "yew",
+              "fir",
+              "ash",
+              "pine"
+            ],
+            "resetBefore": true,
+            "maxTokens": 48
+          }
+        ]
+      }
+    ],
+    "tg32": 7
+  },
+  "samples": [
+    {
+      "block": 1,
+      "mode": "q8",
+      "id": "arithmetic",
+      "seed": 17,
+      "prompt": "A till has 53 credits. A clerk pays for 8 items at 5 credits each, then deposits 15 credits. Return only the final integer.",
+      "expected": 28,
+      "resetBefore": true,
+      "maxTokens": 48,
+      "started": "2026-12-08T19:10:55.061065+00:00",
+      "launchStatus": 0,
+      "modeVerified": true,
+      "usable": true,
+      "exactPass": false,
+      "recognizedContent": false,
+      "loadSeconds": 17.841309999999794,
+      "cacheMiB": 256,
+      "contextLimit": 2048,
+      "decodeTokPerSec": 0.8136137100419059,
+      "prefillTokPerSec": 2.6529566969912515,
+      "contextTokens": 100,
+      "decodeSeconds": 2.458168999999998,
+      "errorName": "",
+      "firstTokenSeconds": 36.57922491666659,
+      "generatedTokens": 2,
+      "maxGeneratedTokens": 48,
+      "peakFootprintBytes": 3202732008,
+      "prefillSeconds": 36.562978999999814,
+      "promptTokens": 97,
+      "rc": 0,
+      "reply": "56",
+      "thermalState": 2,
+      "thermalStateBefore": 2,
+      "turnSeconds": 39.03649462500016
+    },
+    {
+      "block": 1,
+      "mode": "q8",
+      "id": "ordering",
+      "seed": 17,
+      "prompt": "Order these four jobs. ash follows pine. fir precedes elm. elm precedes pine. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "fir",
+        "elm",
+        "pine",
+        "ash"
+      ],
+      "resetBefore": true,
+      "maxTokens": 48,
+      "started": "2026-12-08T19:10:55.061065+00:00",
+      "launchStatus": 0,
+      "modeVerified": true,
+      "usable": true,
+      "exactPass": false,
+      "recognizedContent": true,
+      "loadSeconds": 17.841309999999794,
+      "cacheMiB": 256,
+      "contextLimit": 2048,
+      "decodeTokPerSec": 1.150290999940542,
+      "prefillTokPerSec": 2.6933442413774857,
+      "contextTokens": 114,
+      "decodeSeconds": 14.778868999999759,
+      "errorName": "",
+      "firstTokenSeconds": 35.647985999999946,
+      "generatedTokens": 17,
+      "maxGeneratedTokens": 48,
+      "peakFootprintBytes": 3204141032,
+      "prefillSeconds": 35.64342000000033,
+      "promptTokens": 96,
+      "rc": 0,
+      "reply": "```json\n[\"fir\", \"elm\", \"pine\", \"ash\"]\n```",
+      "thermalState": 2,
+      "thermalStateBefore": 2,
+      "turnSeconds": 50.426395749999756
+    },
+    {
+      "block": 1,
+      "mode": "q4",
+      "id": "arithmetic",
+      "seed": 17,
+      "prompt": "A till has 53 credits. A clerk pays for 8 items at 5 credits each, then deposits 15 credits. Return only the final integer.",
+      "expected": 28,
+      "resetBefore": true,
+      "maxTokens": 48,
+      "started": "2026-12-08T19:12:57.586404+00:00",
+      "launchStatus": 0,
+      "modeVerified": true,
+      "usable": true,
+      "exactPass": false,
+      "recognizedContent": false,
+      "loadSeconds": 17.110861000000114,
+      "cacheMiB": 256,
+      "contextLimit": 2048,
+      "decodeTokPerSec": 1.497486842705637,
+      "prefillTokPerSec": 3.2712233684057073,
+      "contextTokens": 100,
+      "decodeSeconds": 1.3355710000005274,
+      "errorName": "",
+      "firstTokenSeconds": 29.658663583333237,
+      "generatedTokens": 2,
+      "maxGeneratedTokens": 48,
+      "peakFootprintBytes": 2060831928,
+      "prefillSeconds": 29.652514999999767,
+      "promptTokens": 97,
+      "rc": 0,
+      "reply": "53",
+      "thermalState": 2,
+      "thermalStateBefore": 2,
+      "turnSeconds": 30.994270125000185
+    },
+    {
+      "block": 1,
+      "mode": "q4",
+      "id": "ordering",
+      "seed": 17,
+      "prompt": "Order these four jobs. ash follows pine. fir precedes elm. elm precedes pine. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "fir",
+        "elm",
+        "pine",
+        "ash"
+      ],
+      "resetBefore": true,
+      "maxTokens": 48,
+      "started": "2026-12-08T19:12:57.586404+00:00",
+      "launchStatus": 0,
+      "modeVerified": true,
+      "usable": true,
+      "exactPass": false,
+      "recognizedContent": false,
+      "loadSeconds": 17.110861000000114,
+      "cacheMiB": 256,
+      "contextLimit": 2048,
+      "decodeTokPerSec": 1.7630232322386585,
+      "prefillTokPerSec": 2.7927310099091422,
+      "contextTokens": 145,
+      "decodeSeconds": 27.22595999999976,
+      "errorName": "",
+      "firstTokenSeconds": 34.37757987499981,
+      "generatedTokens": 48,
+      "maxGeneratedTokens": 48,
+      "peakFootprintBytes": 2062814416,
+      "prefillSeconds": 34.37495399999989,
+      "promptTokens": 96,
+      "rc": 0,
+      "reply": "Based on the constraints:\n\n- **fir precedes elm** \u2192 fir comes before elm\n- **elm precedes pine** \u2192 elm comes before pine\n- **ash follows pine** \u2192 pine comes before ash\n\nChaining them together",
+      "thermalState": 3,
+      "thermalStateBefore": 2,
+      "turnSeconds": 61.60320704166634
+    },
+    {
+      "block": 2,
+      "mode": "q4",
+      "id": "structured_filter",
+      "seed": 17,
+      "prompt": "Records [[\"fir\", 1], [\"elm\", 4], [\"pine\", 7], [\"ash\", 7]]. Select quantities strictly above 5. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "ash",
+        "pine"
+      ],
+      "resetBefore": true,
+      "maxTokens": 48,
+      "started": "2026-12-08T19:18:05.278818+00:00",
+      "launchStatus": 0,
+      "modeVerified": true,
+      "usable": true,
+      "exactPass": false,
+      "recognizedContent": false,
+      "loadSeconds": 18.04095899999993,
+      "cacheMiB": 256,
+      "contextLimit": 2048,
+      "decodeTokPerSec": 1.3594802823408116,
+      "prefillTokPerSec": 2.959204002619323,
+      "contextTokens": 123,
+      "decodeSeconds": 10.298052999999527,
+      "errorName": "",
+      "firstTokenSeconds": 36.50107349999962,
+      "generatedTokens": 14,
+      "maxGeneratedTokens": 48,
+      "peakFootprintBytes": 2061044872,
+      "prefillSeconds": 36.49630100000013,
+      "promptTokens": 108,
+      "rc": 0,
+      "reply": "```json\n[\"ash\", \"elm\", \"pine\"]\n```",
+      "thermalState": 3,
+      "thermalStateBefore": 3,
+      "turnSeconds": 46.79858991666606
+    },
+    {
+      "block": 2,
+      "mode": "q4",
+      "id": "code_trace",
+      "seed": 17,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [10, 7, 8, 3, 6]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": -24,
+      "resetBefore": true,
+      "maxTokens": 48,
+      "started": "2026-12-08T19:18:05.278818+00:00",
+      "launchStatus": 0,
+      "modeVerified": true,
+      "usable": true,
+      "exactPass": false,
+      "recognizedContent": false,
+      "loadSeconds": 18.04095899999993,
+      "cacheMiB": 256,
+      "contextLimit": 2048,
+      "decodeTokPerSec": 1.5354245474463881,
+      "prefillTokPerSec": 3.111844301781466,
+      "contextTokens": 173,
+      "decodeSeconds": 31.261712000000443,
+      "errorName": "",
+      "firstTokenSeconds": 39.850507666667,
+      "generatedTokens": 48,
+      "maxGeneratedTokens": 48,
+      "peakFootprintBytes": 2063502472,
+      "prefillSeconds": 39.84775199999967,
+      "promptTokens": 124,
+      "rc": 0,
+      "reply": "**2**\n\nHere's the step-by-step trace:\n\n| Iteration | `n` | `n % 2` | Condition | `s` |\n|-----------|-----|---------|----------|-----|\n|",
+      "thermalState": 3,
+      "thermalStateBefore": 3,
+      "turnSeconds": 71.11313895833337
+    }
+  ],
+  "pending": [
+    {
+      "block": 2,
+      "mode": "q8",
+      "id": "structured_filter",
+      "seed": 17
+    },
+    {
+      "block": 2,
+      "mode": "q8",
+      "id": "code_trace",
+      "seed": 17
+    },
+    {
+      "block": 3,
+      "mode": "q8",
+      "id": "arithmetic",
+      "seed": 29
+    },
+    {
+      "block": 3,
+      "mode": "q8",
+      "id": "ordering",
+      "seed": 29
+    },
+    {
+      "block": 3,
+      "mode": "q4",
+      "id": "arithmetic",
+      "seed": 29
+    },
+    {
+      "block": 3,
+      "mode": "q4",
+      "id": "ordering",
+      "seed": 29
+    }
+  ]
+}
