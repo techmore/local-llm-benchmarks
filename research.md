@@ -49,3 +49,5 @@ The M5 data include three timed samples after warmup at each length, 8/8 synthet
 [Independent M1 Pro reference on the six prespecified phone tasks](mac-phone-fixtures.md)
 
 [Mac browser first text and final replies from the iPhone](iphone14-shared-chat.md)
+
+[Standard multi-turn quality benchmark and pinned pilot](iphone-quality.md)

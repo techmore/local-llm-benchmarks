@@ -1,0 +1,22 @@
+# Qwen 4 iPhone conversation quality
+
+Use Meta’s **Multi-IF** as the standard multi-turn instruction-following benchmark. Its 4,501 three-turn conversations span eight languages. Score each real reply with the upstream strict checker. Also retain the answer text for a blinded relevance and factuality review: a response can obey every formatting constraint and still be unhelpful. [Paper](https://arxiv.org/abs/2410.15553) · [Official scorer](https://github.com/facebookresearch/Multi-IF/tree/1cdb53ed18499ad729e0766e5d3099dd5344406f)
+
+## Fixed on-device pilot
+
+Select three distinct keys from the 909 English-tagged rows, ordered by SHA-256 of `a16-qwen4-v1/` followed by the published key. The keys, fixed before scoring any iPhone replies, are `1582:0:en`, `2268:7:en`, and `3204:2:en`. Some English instructions ask for output in another language. Preserve those requirements. This nine-turn pilot tests our device configurations; it covers a small slice of the benchmark.
+
+Start each conversation with fresh history and keep all three turns and the model's actual previous replies in order. Keep Qwen 4, app build, template, context (2,048), output cap (256 per turn), and greedy decoding fixed between Q8 and a candidate. Reset conversation state at a conversation boundary in the same app process. Record overflows, cap hits, background interruptions or thermal stops, and any time spent waiting. Keep the original prompts unchanged. Score visible final text exactly as the app delivered it, including Markdown.
+
+Publish turns completed / nine, all-instructions-passed turns / completed, and all-instructions-passed turns / nine. Also record strict instruction checks by turn, time to first visible text, actual prefill seconds and tokens, and thermal state. Retain failures. Use more unseen conversations before selecting a production configuration on quality. Keep the three-turn phone stability smoke separate from this benchmark. For an additional single-turn constraint check use [Google IFEval](https://github.com/google-research/google-research/tree/master/instruction_following_eval); for directly scored math use the [existing GSM8K sample](mac-gsm8k.md).
+
+## Reproduce the pilot
+
+Download the [pinned CSV](https://huggingface.co/datasets/facebook/Multi-IF/resolve/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv) as `multiIF.csv`, together with `metrics.py` and `ifeval.py` from the scorer revision above into the same directory. Use a Python environment with nltk, numpy, pandas, scipy, emoji, pythainlp and langdetect. The adapter verifies SHA-256 for all three files. Run:
+
+```sh
+python multi_if_phone.py ./sources > conversations.jsonl
+PYTHAINLP_DATA="$PWD/sources/thai-data" python multi_if_phone.py ./sources --replies iphone-replies.jsonl
+```
+
+Supply one JSON object per recorded turn with `key`, integer `turn`, the unedited `reply` string, and boolean `completed`. Missing turns count toward the planned denominator. A generation that reached a cap can still return a final reply; publish the cap flag alongside that generation. The adapter uses upstream strict checks with a fixed language-detection seed. Synthetic replies exercised all nine scoring paths as a harness check. Physical Multi-IF scores require separate on-device runs.
