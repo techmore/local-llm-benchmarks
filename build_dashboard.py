@@ -8,7 +8,9 @@ ROOT = Path(__file__).resolve().parent
 METRICS = {"first":"First text (s)", "prefill":"Prefill (tok/s)", "decode":"Decode (tok/s)",
            "prefill_s":"Prefill time (s)", "fresh_tokens":"Prompt tokens processed", "generated_tokens":"Generated tokens",
            "load":"Model load (s)", "memory":"Peak footprint (GiB)", "strict":"Strict accuracy (%)",
-           "instruction_strict":"Instruction checks passed (%)",
+           "instruction_strict":"Instruction checks passed (%)", "completion":"Completion (%)",
+           "completed_per_min":"Completed replies per minute", "correct_per_min":"Strictly correct replies per minute",
+           "cooling_s":"Estimated between-turn cooling wait (s)",
            "content":"Content accuracy (%)", "hit":"Cache hits (%)", "reads":"Expert reads (GiB)"}
 
 def build():
