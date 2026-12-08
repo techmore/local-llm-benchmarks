@@ -20,3 +20,11 @@ PYTHAINLP_DATA="$PWD/sources/thai-data" python multi_if_phone.py ./sources --rep
 ```
 
 Supply one JSON object per recorded turn with `key`, integer `turn`, the unedited `reply` string, and boolean `completed`. Missing turns count toward the planned denominator. A generation that reached a cap can still return a final reply; publish the cap flag alongside that generation. The adapter uses upstream strict checks with a fixed language-detection seed. Synthetic replies exercised all nine scoring paths as a harness check. Physical Multi-IF scores require separate on-device runs.
+
+## Sustained use and charging
+
+Run the fixed Q8 baseline with its existing between-turn cooling rule. Record the four iOS thermal states throughout generation. When pairing allows it, also sample battery percentage, external power connection, and active charging once a minute. Report any gap or late start in power sampling. A connected charger can temporarily supply power while charging is paused. Apple describes temperature-dependent charging limits for both wired and wireless chargers. [Apple’s charging guidance](https://support.apple.com/en-us/118431)
+
+For a future thermal adaptation trial, use the same prompts, model, precision and answer budget. Treat plugged-in and unplugged sessions as separate conditions and match starting thermal state. Count completed and strictly correct replies per wall-clock minute, including cooling pauses, alongside per-turn latency and time at serious or critical state. Record charging method if known. Battery percentage and the system thermal categories cannot establish input wattage, internal temperature or energy per token.
+
+The first candidate to evaluate is pacing: reduce optional background preparation when warm, let queued turns wait at serious thermal state, and expose a cooling status that preserves chat history. Test whether this improves sustained correct replies and thermal behavior at Q8 before considering a lower-precision model. The candidate needs a real plugged-in trial. Keep the pilot’s Q8 settings fixed throughout a conversation.
