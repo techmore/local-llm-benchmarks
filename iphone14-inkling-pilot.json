@@ -1,0 +1,70 @@
+{
+  "device": "iPhone 14 Pro",
+  "model": "Inkling 2 Mini",
+  "quant": "AtomicChat AD-IQ1_S",
+  "revision": "412917a4dbf42232b5366e00e5913926e63f2973",
+  "expectedBytes": 6881463904,
+  "sha256": "4d3cab7e88016548136e13f7ec465db7fc49ab8cf9559a60f3daad1f3f15c9d5",
+  "runtime": "llama.cpp b13083 CPU mmap",
+  "signedFixtureSHA256": "703cbf62de41247891fb5bec69b3ac8eba6ba12ad3779b08f899162717af8d4c",
+  "plannedPrompts": 2,
+  "phonePromptsSubmitted": 0,
+  "phoneReplies": 0,
+  "firstVisibleSeconds": null,
+  "nativeModelLoadSeconds": null,
+  "physicalFootprintBytes": null,
+  "thermalOutcome": null,
+  "status": "stopped during transfer",
+  "deviceObservedError": "chunk append failed",
+  "userReportedCondition": "phone storage full",
+  "transfer": {
+    "interruptedSingleWriteBytes": 1179968528,
+    "verifiedBlocksRetainedFromFirstWrite": 17,
+    "totalBlocks": 103,
+    "finalVerifiedBlocks": 50,
+    "blockBytes": 67108864,
+    "verifiedModelPrefixBytes": 3355443200,
+    "additionalBufferedBlocks": 2
+  },
+  "cleanup": {
+    "beforeBytes": null,
+    "afterBytes": null,
+    "fixtureDocumentBytes": 4589308921,
+    "fileCount": 8,
+    "productionInstalled": true,
+    "fixtureInstalled": false,
+    "phoneGenerationStarted": false
+  },
+  "macPrerequisite": {
+    "runtime": "macOS arm64 slice of the same b13083 XCFramework",
+    "model": "same SHA256 as iPhone target",
+    "threads": 2,
+    "n_gpu_layers": 0,
+    "quant": "AD-IQ1_S",
+    "context": 128,
+    "prefilledAssistantTextChannel": true,
+    "thinkingEffort": 0,
+    "greedy": true,
+    "tokenCap": 8,
+    "samples": [
+      {
+        "prompt": "Reply with only the digit 7.",
+        "promptTokens": 23,
+        "reply": "7",
+        "tokenIDs": [
+          22,
+          200010
+        ]
+      },
+      {
+        "prompt": "What is 2 plus 2? Reply with only the digit.",
+        "promptTokens": 29,
+        "reply": "4",
+        "tokenIDs": [
+          19,
+          200010
+        ]
+      }
+    ]
+  }
+}
