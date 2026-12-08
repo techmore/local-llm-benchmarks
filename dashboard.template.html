@@ -49,7 +49,7 @@ function drawTimeline(rs,metric,max){
 }
 function renderBars(){
  const metric=el('metric').value,group=el('workload').value,rs=records().filter(({r})=>r.workload===group&&metric in r.metrics);
- const max=metric==='hit'||metric==='strict'||metric==='content'?100:Math.max(...rs.map(({r})=>r.metrics[metric]),1e-9);
+ const max=['hit','strict','content','instruction_strict'].includes(metric)?100:Math.max(...rs.map(({r})=>r.metrics[metric]),1e-9);
  el('plotTitle').textContent=metrics[metric];el('caption').textContent=group+' · Publication order · Bars start at zero. Sample counts refer to each configuration.';
  drawTimeline(rs,metric,max);const bars=el('bars');bars.replaceChildren();
  for(const {e,r} of rs){const val=r.metrics[metric],row=node('div',undefined,'row'),name=node('div',r.label),track=node('div',undefined,'track'),bar=node('div',undefined,'bar'),num=node('div',val.toLocaleString('en-US',{maximumFractionDigits:2}),'num');
@@ -61,5 +61,7 @@ const groups=unique(records().map(({r})=>r.workload));options(el('workload'),gro
  el('workload').onchange=pickWorkload;el('metric').onchange=renderBars;pickWorkload();renderLog();
 }
 mountDevice('M1 Pro','Context sweep · 256 output');
-mountDevice('iPhone 14 Pro','Consecutive replies · one iPhone session');
+const pilot='Multi-IF · fixed English pilot';
+const hasPhonePilot=events.some(e=>e.device==='iPhone 14 Pro' && e.series.some(r=>r.workload===pilot));
+mountDevice('iPhone 14 Pro',hasPhonePilot ? pilot : 'Consecutive replies · one iPhone session');
 </script></html>
