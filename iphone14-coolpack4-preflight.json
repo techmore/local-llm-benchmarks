@@ -1,0 +1,22 @@
+{
+  "device": "iPhone 14 Pro",
+  "profile": "coolpack4",
+  "completed": 0,
+  "verdict": "interrupted",
+  "reason": "Nominal-start preflight deadline expired.",
+  "events": [
+    {
+      "event": "open",
+      "freeBytes": 4268718240,
+      "lowPower": false,
+      "optimized": true,
+      "thermal": 2,
+      "elapsed_s": 0.0
+    },
+    {
+      "event": "smokeFailed",
+      "turn": 1,
+      "elapsed_s": 300.401
+    }
+  ]
+}
