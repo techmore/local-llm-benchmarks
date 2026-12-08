@@ -1,0 +1,263 @@
+{
+  "device": "iPhone 14 Pro",
+  "app": "TensorFold",
+  "signedBinarySHA256": "261b05c6ad65732d343acfb1701b445a01baa7bc40823299eb1cb5b9e4c74c41",
+  "qwenEngineArchiveSHA256": "5a2a9cd63c15f2cd9f22ffb5e2d3877003eeafbe3d15a7a3483ae76e578bccad",
+  "llamaRuntimeCommit": "866dc60a3b378e4e40460cddd2fd59deb2e79205",
+  "llamaFrameworkArchiveSHA256": "94ca897001143f29df060d76c81a2b63b245416d4f6475ea3b503a2971e5d80c",
+  "verifiedModelReceiptSHA256": {
+    "qwen": "5ae2d346ec105fae720c6bb2817aba46ac7327a7d1a2570ee74851f33b50a912",
+    "lfm": "5a9b4a1fb2506c98687e060279efec10929a11b522ab1bfc708697b786612e07"
+  },
+  "existingChatMessagesPreserved": 6,
+  "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "thinking": [
+        false
+      ],
+      "available": true
+    },
+    {
+      "id": "lfm3-1.7b",
+      "thinking": [
+        false,
+        true
+      ],
+      "available": true
+    }
+  ],
+  "cases": [
+    {
+      "case": "qwen-cold",
+      "model": "qwen4-35b-a3b",
+      "thinking": false,
+      "cap": 16,
+      "finishReason": "stop",
+      "streamChunks": null,
+      "wallSeconds": 51.91327179200016,
+      "goldenMatch": true,
+      "native": {
+        "model": "qwen4-35b-a3b",
+        "thinking": false,
+        "prefixHits": 0,
+        "generatedTokens": 1
+      },
+      "fixture": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with only the digit 7."
+          }
+        ]
+      },
+      "stream": false,
+      "clientFirstVisibleSeconds": null,
+      "observedVisibleAnswer": "7"
+    },
+    {
+      "case": "qwen-fresh-conversation",
+      "model": "qwen4-35b-a3b",
+      "thinking": false,
+      "cap": 16,
+      "finishReason": "stop",
+      "streamChunks": 1,
+      "wallSeconds": 11.788428208004916,
+      "goldenMatch": true,
+      "native": {
+        "model": "qwen4-35b-a3b",
+        "thinking": false,
+        "prefixHits": 1,
+        "generatedTokens": 1
+      },
+      "fixture": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with only the digit 8."
+          }
+        ]
+      },
+      "stream": true,
+      "clientFirstVisibleSeconds": null,
+      "observedVisibleAnswer": "8"
+    },
+    {
+      "case": "lfm-standard",
+      "model": "lfm3-1.7b",
+      "thinking": false,
+      "cap": 24,
+      "finishReason": "stop",
+      "streamChunks": null,
+      "wallSeconds": 2.278630582994083,
+      "goldenMatch": true,
+      "native": {
+        "model": "lfm3-1.7b",
+        "thinking": false,
+        "prefixHits": null,
+        "generatedTokens": 2
+      },
+      "fixture": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Remember the word orchid for my next question. Reply with only the word SAVED."
+          }
+        ]
+      },
+      "stream": false,
+      "clientFirstVisibleSeconds": null,
+      "observedVisibleAnswer": "SAVED"
+    },
+    {
+      "case": "lfm-history-sse",
+      "model": "lfm3-1.7b",
+      "thinking": false,
+      "cap": 24,
+      "finishReason": "stop",
+      "streamChunks": 2,
+      "wallSeconds": 0.5151806249923538,
+      "goldenMatch": true,
+      "native": {
+        "model": "lfm3-1.7b",
+        "thinking": false,
+        "prefixHits": null,
+        "generatedTokens": 3
+      },
+      "fixture": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Remember the word orchid for my next question. Reply with only the word SAVED."
+          },
+          {
+            "role": "assistant",
+            "content": "SAVED"
+          },
+          {
+            "role": "user",
+            "content": "Reply with only the word I asked you to remember."
+          }
+        ]
+      },
+      "stream": true,
+      "clientFirstVisibleSeconds": null,
+      "observedVisibleAnswer": "ORCHID"
+    },
+    {
+      "case": "lfm-thinking",
+      "model": "lfm3-1.7b",
+      "thinking": true,
+      "cap": 256,
+      "finishReason": "stop",
+      "streamChunks": 1,
+      "wallSeconds": 1.9813217500050087,
+      "goldenMatch": true,
+      "native": {
+        "model": "lfm3-1.7b",
+        "thinking": true,
+        "prefixHits": null,
+        "generatedTokens": 50
+      },
+      "fixture": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer basic arithmetic accurately. Follow the requested output format."
+          },
+          {
+            "role": "user",
+            "content": "Compute 19 times 7. Reply with only the number."
+          }
+        ]
+      },
+      "stream": true,
+      "clientFirstVisibleSeconds": null,
+      "observedVisibleAnswer": "133"
+    },
+    {
+      "case": "lfm-token-cap",
+      "model": "lfm3-1.7b",
+      "thinking": false,
+      "cap": 1,
+      "finishReason": "length",
+      "streamChunks": null,
+      "wallSeconds": 0.5750624579959549,
+      "budgetHonored": true,
+      "native": {
+        "model": "lfm3-1.7b",
+        "thinking": false,
+        "prefixHits": null,
+        "generatedTokens": 1
+      },
+      "fixture": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "List the integers from one to fifty, in order."
+          }
+        ]
+      },
+      "stream": false,
+      "clientFirstVisibleSeconds": null,
+      "observedVisibleAnswer": null
+    }
+  ],
+  "existingSwiftTestsPassed": 35,
+  "kind": "integration_smoke",
+  "os": {
+    "name": "iOS",
+    "version": "27.2.1",
+    "build": "24B156"
+  },
+  "transport": {
+    "interface": "OpenAI-compatible Mac relay",
+    "execution": "iPhone",
+    "isolation": "One ephemeral conversation per request",
+    "streaming": "SSE"
+  },
+  "timing": {
+    "wallSeconds": "Monotonic client time from request until response completion, including any queueing, model load and output delivery.",
+    "firstVisibleSeconds": "Unmeasured",
+    "samplesPerCase": 1
+  },
+  "configuration": {
+    "qwen4-35b-a3b": {
+      "checkpoint": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "checkpointRevision": "7d83fac3c8f038eebf69d6373e332853fb5001a7",
+      "engineRevision": "718c7291e0c69602ca5b4d20ad0e30a0b204bea8",
+      "residentProjections": "Q8",
+      "expertWeights": "NVFP4",
+      "expertCacheMiB": 256,
+      "contextTokens": 2048,
+      "greedy": true,
+      "prefixReuse": true,
+      "thinking": false
+    },
+    "lfm3-1.7b": {
+      "checkpoint": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpointRevision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "file": "LFM3-1.7B-Q4_K_M.gguf",
+      "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
+      "fileBytes": 1099627808,
+      "runtime": "llama.cpp b13083",
+      "backend": "Metal",
+      "contextTokens": 2048,
+      "greedy": true,
+      "thinkingModes": [
+        false,
+        true
+      ]
+    }
+  },
+  "scope": {
+    "passed": 6,
+    "planned": 6,
+    "firstVisibleMeasured": false,
+    "sustainedMeasured": false,
+    "peakMemoryMeasured": false,
+    "thermalMeasured": false,
+    "comparativeQualityMeasured": false,
+    "priorDeploymentSmoke": "An earlier build had a queued request until the app was foregrounded. Its timing is excluded."
+  }
+}
