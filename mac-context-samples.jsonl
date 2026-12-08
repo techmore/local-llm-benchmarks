@@ -1,0 +1,14 @@
+{"warmup": true, "sample": 0, "prompt_tokens": 512, "output_tokens": 256, "prefill_tps": 310.984557673058, "decode_tps": 25.58541178014566, "first_text_s": 1.649314416004927}
+{"warmup": false, "sample": 1, "prompt_tokens": 512, "output_tokens": 256, "prefill_tps": 313.4951711334626, "decode_tps": 25.34537042954638, "first_text_s": 1.6342027920036344}
+{"warmup": false, "sample": 2, "prompt_tokens": 512, "output_tokens": 256, "prefill_tps": 327.8692723735558, "decode_tps": 29.757823827848075, "first_text_s": 1.562727124997764}
+{"warmup": false, "sample": 3, "prompt_tokens": 512, "output_tokens": 256, "prefill_tps": 378.41217659432, "decode_tps": 30.212869213109972, "first_text_s": 1.3542566660034936}
+{"warmup": false, "sample": 4, "prompt_tokens": 512, "output_tokens": 256, "prefill_tps": 372.9179959153826, "decode_tps": 28.44641097768195, "first_text_s": 1.374190542002907}
+{"warmup": false, "sample": 5, "prompt_tokens": 512, "output_tokens": 256, "prefill_tps": 300.55273526469773, "decode_tps": 25.993107443376054, "first_text_s": 1.7046882079885108}
+{"warmup": false, "sample": 6, "prompt_tokens": 512, "output_tokens": 256, "prefill_tps": 320.8391950194728, "decode_tps": 29.632101768955135, "first_text_s": 1.5968931250099558}
+{"warmup": true, "sample": 0, "prompt_tokens": 4096, "output_tokens": 256, "prefill_tps": 351.69186023099184, "decode_tps": 29.4427900033992, "first_text_s": 11.648353374999715}
+{"warmup": false, "sample": 1, "prompt_tokens": 4096, "output_tokens": 256, "prefill_tps": 325.9465640210856, "decode_tps": 29.747770404608175, "first_text_s": 12.56879704099265}
+{"warmup": false, "sample": 2, "prompt_tokens": 4096, "output_tokens": 256, "prefill_tps": 327.23245072179685, "decode_tps": 24.825837017698483, "first_text_s": 12.52057891599543}
+{"warmup": false, "sample": 3, "prompt_tokens": 4096, "output_tokens": 256, "prefill_tps": 329.55787349241956, "decode_tps": 24.89497493466533, "first_text_s": 12.432160208991263}
+{"warmup": false, "sample": 4, "prompt_tokens": 4096, "output_tokens": 256, "prefill_tps": 297.93259798680197, "decode_tps": 24.41825190596426, "first_text_s": 13.750677000003634}
+{"warmup": false, "sample": 5, "prompt_tokens": 4096, "output_tokens": 256, "prefill_tps": 316.5579026987875, "decode_tps": 28.150797307856454, "first_text_s": 12.94224116699479}
+{"warmup": false, "sample": 6, "prompt_tokens": 4096, "output_tokens": 256, "prefill_tps": 350.2527831457266, "decode_tps": 28.83929961894803, "first_text_s": 11.698657583008753}
