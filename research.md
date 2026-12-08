@@ -43,3 +43,5 @@ The M5 data include three timed samples after warmup at each length, 8/8 synthet
 | **Mojo / Modular** | A candidate for authoring the same small projection benchmark. Modular documents Metal GPU support on M-series chips and limitations on M1. Establish numerical parity and measure synchronized per-shape runtime on M1 first. A16 use would additionally require a deployable iOS kernel verified on the phone. [Mojo](https://mojolang.org/) · [Hardware support](https://max.modular.com/gpu/hardware-compatibility/) |
 
 [Phone checkpoint, DFlash2, transfer and shared chat experiments](iphone-research.md) · [Atomic Chat, Seppia, Lily, Theta, Warren and Franzon](serving-research.md)
+
+[Measured A16 expert-cache reads and hits](iphone14-expert-cache.md)
