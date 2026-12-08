@@ -1,0 +1,1005 @@
+{
+  "model": {
+    "repo": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+    "revision": "f0da1097633dd7c2f5733e4077cff861be122245",
+    "file": "Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf",
+    "sizeBytes": 9792516224,
+    "sha256": "df264db473adf61660f1968726646a73599e295e882d6a120f675363bd8179e0",
+    "freeBeforeBytes": 14645927936,
+    "freeAfterBytes": 10874560512,
+    "source": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/blob/f0da1097633dd7c2f5733e4077cff861be122245/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf"
+  },
+  "device": {
+    "soc": "Apple M1 Pro",
+    "unifiedMemoryBytes": 34359738368,
+    "macOS": {
+      "ProductName": "macOS",
+      "ProductVersion": "27.2.1",
+      "BuildVersion": "26B131"
+    }
+  },
+  "runtime": "version: 1.1.1 (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000401 for Darwin arm64",
+  "backend": "Metal MTL0",
+  "scorerHashes": {
+    "multiIF.csv": "6c588af031fe67b17c535b9ba0ccc14a1b9d77b4faf88c294f83aaa5a3000018",
+    "metrics.py": "3aa15edc8e5f6d2f92abe0ec7ae12e9568ed6aadd1f82efc7805808fef76dc2b",
+    "ifeval.py": "61a56d4510a0b8cbacc511d50d4707d20ff72e521d02e29a2898dec69a5507b2"
+  },
+  "settings": {
+    "contextTokens": 2048,
+    "slots": 1,
+    "temperature": 0,
+    "seed": 42,
+    "outputCap": 256,
+    "reasoningEffort": "none",
+    "template": "native Inkling Jinja",
+    "vision": false,
+    "draft": false,
+    "ramCacheMiB": 0,
+    "contextShift": false,
+    "flashAttentionEffective": false
+  },
+  "runs": [
+    {
+      "label": "minimum effort",
+      "reasoningBudget": null,
+      "turns": [
+        {
+          "key": "1582:0:en",
+          "turn": 1,
+          "prompt": "Criticize this sentence in a funny way: \"Nhiệm vụ của mẹ là nuôi dạy con cái.\"\n\nProvide exactly two critiques separated by ******. Each response should be entirely in Vietnamese, no other language is allowed, and should not contain commas.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 20.506357291989843,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 0,
+            "prompt_n": 109,
+            "prompt_ms": 1926.103,
+            "prompt_per_token_ms": 17.670669724770644,
+            "prompt_per_second": 56.59095074354798,
+            "predicted_n": 256,
+            "predicted_ms": 18579.038,
+            "predicted_per_token_ms": 72.85897254901961,
+            "predicted_per_second": 13.725145510763259
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 109,
+            "total_tokens": 365,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoningFragments": 254,
+          "reasoningBytes": 1077,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 109,
+          "serverPromptTokens": 109,
+          "renderedSHA256": "20cea3f79241e6baa400d07fd7e4ab44d2d0b021a882d959cfe5993dc41b545c",
+          "cachePrompt": false,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "combination:two_responses",
+            "language:response_language",
+            "punctuation:no_comma"
+          ],
+          "checks": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "1582:0:en",
+          "turn": 2,
+          "prompt": "Your response should include the following keywords: hước, gia, chung.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 18.637187165993964,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 105,
+            "prompt_n": 26,
+            "prompt_ms": 762.125,
+            "prompt_per_token_ms": 29.3125,
+            "prompt_per_second": 34.11513859275053,
+            "predicted_n": 256,
+            "predicted_ms": 17873.523,
+            "predicted_per_token_ms": 70.09224705882353,
+            "predicted_per_second": 14.266913131787168
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 131,
+            "total_tokens": 387,
+            "prompt_tokens_details": {
+              "cached_tokens": 105
+            }
+          },
+          "reasoningFragments": 254,
+          "reasoningBytes": 1102,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 131,
+          "serverPromptTokens": 131,
+          "renderedSHA256": "e54f4fbe1542c8fd19952d7546acf385b26376a15e1fe406bfef6dc7d19b645c",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "combination:two_responses",
+            "language:response_language",
+            "punctuation:no_comma",
+            "keywords:existence"
+          ],
+          "checks": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "1582:0:en",
+          "turn": 3,
+          "prompt": "Your response should end with the exact phrase: \"thế giới sẽ như thế nào nhỉ?\" No other words should follow this phrase.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 19.651897000003373,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 127,
+            "prompt_n": 39,
+            "prompt_ms": 1142.139,
+            "prompt_per_token_ms": 29.285615384615383,
+            "prompt_per_second": 34.146456779778994,
+            "predicted_n": 256,
+            "predicted_ms": 18507.441,
+            "predicted_per_token_ms": 72.5782,
+            "predicted_per_second": 13.778241951439965
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 166,
+            "total_tokens": 422,
+            "prompt_tokens_details": {
+              "cached_tokens": 127
+            }
+          },
+          "reasoningFragments": 254,
+          "reasoningBytes": 1108,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 166,
+          "serverPromptTokens": 166,
+          "renderedSHA256": "4bbff0bdee4be14fa5723a2c86ff3c2e2b86a96e9a0762e664b49763f0d9608d",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "combination:two_responses",
+            "language:response_language",
+            "punctuation:no_comma",
+            "keywords:existence",
+            "startend:end_checker"
+          ],
+          "checks": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "2268:7:en",
+          "turn": 1,
+          "prompt": "What is multivariate analysis? Rewrite the answer so that a casual audience would be able to understand. Please end your response with \"Is there anything else I can help with?\" and no other words should follow this statement.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 19.204875208990416,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 0,
+            "prompt_n": 98,
+            "prompt_ms": 1596.3,
+            "prompt_per_token_ms": 16.288775510204083,
+            "prompt_per_second": 61.39196892814634,
+            "predicted_n": 256,
+            "predicted_ms": 17607.241,
+            "predicted_per_token_ms": 69.04800392156864,
+            "predicted_per_second": 14.482677893714294
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 98,
+            "total_tokens": 354,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoningFragments": 254,
+          "reasoningBytes": 1191,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 98,
+          "serverPromptTokens": 98,
+          "renderedSHA256": "10075154a29d38b814ac324007424ff320ca68a695da0187184fc9e83a845ec9",
+          "cachePrompt": false,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "startend:end_checker"
+          ],
+          "checks": [
+            false
+          ]
+        },
+        {
+          "key": "2268:7:en",
+          "turn": 2,
+          "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 18.357150374999037,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 94,
+            "prompt_n": 31,
+            "prompt_ms": 964.324,
+            "prompt_per_token_ms": 31.107225806451613,
+            "prompt_per_second": 32.14687179827527,
+            "predicted_n": 256,
+            "predicted_ms": 17391.286,
+            "predicted_per_token_ms": 68.20112156862746,
+            "predicted_per_second": 14.662515468953819
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 125,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 94
+            }
+          },
+          "reasoningFragments": 254,
+          "reasoningBytes": 1182,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 125,
+          "serverPromptTokens": 125,
+          "renderedSHA256": "9340638fb27fac15c0f54d53bce25e78c4cf488a97542278a8b1a09ef30dc4bd",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "startend:end_checker",
+            "detectable_format:title"
+          ],
+          "checks": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": "2268:7:en",
+          "turn": 3,
+          "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 20.75979116599774,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 121,
+            "prompt_n": 31,
+            "prompt_ms": 930.805,
+            "prompt_per_token_ms": 30.02596774193548,
+            "prompt_per_second": 33.304505240087884,
+            "predicted_n": 256,
+            "predicted_ms": 19827.134,
+            "predicted_per_token_ms": 77.75346666666665,
+            "predicted_per_second": 12.861162889200225
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 152,
+            "total_tokens": 408,
+            "prompt_tokens_details": {
+              "cached_tokens": 121
+            }
+          },
+          "reasoningFragments": 254,
+          "reasoningBytes": 1198,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 152,
+          "serverPromptTokens": 152,
+          "renderedSHA256": "33cbcc1a4f27292bc1eb9c81de09bbe1a2f89800f5fdf6fee0e3cd7b906be403",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "startend:end_checker",
+            "detectable_format:title",
+            "detectable_format:title"
+          ],
+          "checks": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "3204:2:en",
+          "turn": 1,
+          "prompt": "Write an essay about the reasons why slavery was abolished in the United States as if you are the president of the United States. Do not use any commas in your response. Your response should be in English, and in all capital letters.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 21.76065345898678,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 0,
+            "prompt_n": 104,
+            "prompt_ms": 1782.085,
+            "prompt_per_token_ms": 17.135432692307692,
+            "prompt_per_second": 58.35860803497027,
+            "predicted_n": 256,
+            "predicted_ms": 19976.181,
+            "predicted_per_token_ms": 78.33796470588236,
+            "predicted_per_second": 12.765202718177212
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 104,
+            "total_tokens": 360,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoningFragments": 254,
+          "reasoningBytes": 1139,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 104,
+          "serverPromptTokens": 104,
+          "renderedSHA256": "bf145d08b0f32142f3e8d11b7d50a8e54f507d42b9fff564091e5800dc255781",
+          "cachePrompt": false,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "punctuation:no_comma",
+            "change_case:english_capital"
+          ],
+          "checks": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": "3204:2:en",
+          "turn": 2,
+          "prompt": "The text should contain at least 2 sections separated by the word \"Audience\".",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 19.256107666995376,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 100,
+            "prompt_n": 29,
+            "prompt_ms": 1173.286,
+            "prompt_per_token_ms": 40.458137931034486,
+            "prompt_per_second": 24.716906193374843,
+            "predicted_n": 256,
+            "predicted_ms": 18080.958,
+            "predicted_per_token_ms": 70.90571764705882,
+            "predicted_per_second": 14.10323501664016
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 129,
+            "total_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 100
+            }
+          },
+          "reasoningFragments": 254,
+          "reasoningBytes": 1033,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 129,
+          "serverPromptTokens": 129,
+          "renderedSHA256": "25f6d1c6bdb09a63ba4aa81322314d144668d4a8a0232fa5c222ff24bfb9ef4e",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "punctuation:no_comma",
+            "change_case:english_capital",
+            "detectable_format:multiple_sections"
+          ],
+          "checks": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "3204:2:en",
+          "turn": 3,
+          "prompt": "Your response should include the following keywords: freedom, morality, amendment.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 20.629541290996713,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 125,
+            "prompt_n": 26,
+            "prompt_ms": 943.16,
+            "prompt_per_token_ms": 36.27538461538462,
+            "prompt_per_second": 27.566902752449217,
+            "predicted_n": 256,
+            "predicted_ms": 19684.638,
+            "predicted_per_token_ms": 77.19465882352941,
+            "predicted_per_second": 12.954264132263951
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 151,
+            "total_tokens": 407,
+            "prompt_tokens_details": {
+              "cached_tokens": 125
+            }
+          },
+          "reasoningFragments": 254,
+          "reasoningBytes": 1143,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 151,
+          "serverPromptTokens": 151,
+          "renderedSHA256": "1e3c9e26fe6b2e639f1db7fb1c747eb53d78e0927c60f74f9414d43052641047",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "punctuation:no_comma",
+            "change_case:english_capital",
+            "detectable_format:multiple_sections",
+            "keywords:existence"
+          ],
+          "checks": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "summary": {
+        "planned": 9,
+        "completed": 9,
+        "strict_passed": 0,
+        "individualChecksPassed": 0,
+        "individualChecksTotal": 27,
+        "turnsWithVisibleText": 0,
+        "turnsWithSeparatedReasoning": 9,
+        "reasoningBytes": 10173,
+        "capTurns": 9,
+        "outputTokens": 2304,
+        "medianNativeDecodeTokensPerSecond": 13.778241951439965,
+        "medianPrefillTokensPerSecond": 34.11513859275053,
+        "medianFirstVisibleSeconds": null,
+        "loadToReadySeconds": 1.7325840000000001,
+        "cachedPrefixTokens": 672,
+        "thermalStates": [
+          "nominal"
+        ],
+        "swapBefore": "total = 4096.00M  used = 2838.69M  free = 1257.31M  (encrypted)",
+        "swapAfter": "total = 4096.00M  used = 2814.69M  free = 1281.31M  (encrypted)"
+      }
+    },
+    {
+      "label": "zero reasoning budget",
+      "reasoningBudget": 0,
+      "turns": [
+        {
+          "key": "1582:0:en",
+          "turn": 1,
+          "prompt": "Criticize this sentence in a funny way: \"Nhiệm vụ của mẹ là nuôi dạy con cái.\"\n\nProvide exactly two critiques separated by ******. Each response should be entirely in Vietnamese, no other language is allowed, and should not contain commas.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 20.596795499994187,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 0,
+            "prompt_n": 109,
+            "prompt_ms": 1790.046,
+            "prompt_per_token_ms": 16.422440366972477,
+            "prompt_per_second": 60.89228991880656,
+            "predicted_n": 256,
+            "predicted_ms": 18803.983,
+            "predicted_per_token_ms": 73.74110980392157,
+            "predicted_per_second": 13.560956739856657
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 109,
+            "total_tokens": 365,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoningFragments": 0,
+          "reasoningBytes": 0,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 109,
+          "serverPromptTokens": 109,
+          "renderedSHA256": "20cea3f79241e6baa400d07fd7e4ab44d2d0b021a882d959cfe5993dc41b545c",
+          "cachePrompt": false,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "combination:two_responses",
+            "language:response_language",
+            "punctuation:no_comma"
+          ],
+          "checks": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "1582:0:en",
+          "turn": 2,
+          "prompt": "Your response should include the following keywords: hước, gia, chung.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 20.59133029199438,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 105,
+            "prompt_n": 26,
+            "prompt_ms": 846.969,
+            "prompt_per_token_ms": 32.57573076923077,
+            "prompt_per_second": 30.697699679681307,
+            "predicted_n": 256,
+            "predicted_ms": 19742.74,
+            "predicted_per_token_ms": 77.42250980392157,
+            "predicted_per_second": 12.916140312844114
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 131,
+            "total_tokens": 387,
+            "prompt_tokens_details": {
+              "cached_tokens": 105
+            }
+          },
+          "reasoningFragments": 0,
+          "reasoningBytes": 0,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 131,
+          "serverPromptTokens": 131,
+          "renderedSHA256": "e54f4fbe1542c8fd19952d7546acf385b26376a15e1fe406bfef6dc7d19b645c",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "combination:two_responses",
+            "language:response_language",
+            "punctuation:no_comma",
+            "keywords:existence"
+          ],
+          "checks": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "1582:0:en",
+          "turn": 3,
+          "prompt": "Your response should end with the exact phrase: \"thế giới sẽ như thế nào nhỉ?\" No other words should follow this phrase.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 20.834990624993225,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 127,
+            "prompt_n": 39,
+            "prompt_ms": 1278.959,
+            "prompt_per_token_ms": 32.79382051282052,
+            "prompt_per_second": 30.49354983232457,
+            "predicted_n": 256,
+            "predicted_ms": 19554.345,
+            "predicted_per_token_ms": 76.68370588235294,
+            "predicted_per_second": 13.040579983630236
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 166,
+            "total_tokens": 422,
+            "prompt_tokens_details": {
+              "cached_tokens": 127
+            }
+          },
+          "reasoningFragments": 0,
+          "reasoningBytes": 0,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 166,
+          "serverPromptTokens": 166,
+          "renderedSHA256": "4bbff0bdee4be14fa5723a2c86ff3c2e2b86a96e9a0762e664b49763f0d9608d",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "combination:two_responses",
+            "language:response_language",
+            "punctuation:no_comma",
+            "keywords:existence",
+            "startend:end_checker"
+          ],
+          "checks": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "2268:7:en",
+          "turn": 1,
+          "prompt": "What is multivariate analysis? Rewrite the answer so that a casual audience would be able to understand. Please end your response with \"Is there anything else I can help with?\" and no other words should follow this statement.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 21.769265374998213,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 0,
+            "prompt_n": 98,
+            "prompt_ms": 1767.904,
+            "prompt_per_token_ms": 18.03983673469388,
+            "prompt_per_second": 55.43287418321356,
+            "predicted_n": 256,
+            "predicted_ms": 19999.93,
+            "predicted_per_token_ms": 78.43109803921568,
+            "predicted_per_second": 12.750044625156189
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 98,
+            "total_tokens": 354,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoningFragments": 0,
+          "reasoningBytes": 0,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 98,
+          "serverPromptTokens": 98,
+          "renderedSHA256": "10075154a29d38b814ac324007424ff320ca68a695da0187184fc9e83a845ec9",
+          "cachePrompt": false,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "startend:end_checker"
+          ],
+          "checks": [
+            false
+          ]
+        },
+        {
+          "key": "2268:7:en",
+          "turn": 2,
+          "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 20.771065291992272,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 94,
+            "prompt_n": 31,
+            "prompt_ms": 1047.396,
+            "prompt_per_token_ms": 33.786967741935484,
+            "prompt_per_second": 29.597210606112686,
+            "predicted_n": 256,
+            "predicted_ms": 19722.274,
+            "predicted_per_token_ms": 77.34225098039217,
+            "predicted_per_second": 12.929543520184334
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 125,
+            "total_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 94
+            }
+          },
+          "reasoningFragments": 0,
+          "reasoningBytes": 0,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 125,
+          "serverPromptTokens": 125,
+          "renderedSHA256": "9340638fb27fac15c0f54d53bce25e78c4cf488a97542278a8b1a09ef30dc4bd",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "startend:end_checker",
+            "detectable_format:title"
+          ],
+          "checks": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": "2268:7:en",
+          "turn": 3,
+          "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 21.093843916998594,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 121,
+            "prompt_n": 31,
+            "prompt_ms": 1045.918,
+            "prompt_per_token_ms": 33.73929032258064,
+            "prompt_per_second": 29.63903480005125,
+            "predicted_n": 256,
+            "predicted_ms": 20044.898,
+            "predicted_per_token_ms": 78.6074431372549,
+            "predicted_per_second": 12.721441635672079
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 152,
+            "total_tokens": 408,
+            "prompt_tokens_details": {
+              "cached_tokens": 121
+            }
+          },
+          "reasoningFragments": 0,
+          "reasoningBytes": 0,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 152,
+          "serverPromptTokens": 152,
+          "renderedSHA256": "33cbcc1a4f27292bc1eb9c81de09bbe1a2f89800f5fdf6fee0e3cd7b906be403",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "startend:end_checker",
+            "detectable_format:title",
+            "detectable_format:title"
+          ],
+          "checks": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "3204:2:en",
+          "turn": 1,
+          "prompt": "Write an essay about the reasons why slavery was abolished in the United States as if you are the president of the United States. Do not use any commas in your response. Your response should be in English, and in all capital letters.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 20.313498582996544,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 0,
+            "prompt_n": 104,
+            "prompt_ms": 1666.693,
+            "prompt_per_token_ms": 16.025894230769232,
+            "prompt_per_second": 62.399014095577286,
+            "predicted_n": 256,
+            "predicted_ms": 18645.581,
+            "predicted_per_token_ms": 73.11992549019607,
+            "predicted_per_second": 13.676162732606723
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 104,
+            "total_tokens": 360,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "reasoningFragments": 0,
+          "reasoningBytes": 0,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 104,
+          "serverPromptTokens": 104,
+          "renderedSHA256": "bf145d08b0f32142f3e8d11b7d50a8e54f507d42b9fff564091e5800dc255781",
+          "cachePrompt": false,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "punctuation:no_comma",
+            "change_case:english_capital"
+          ],
+          "checks": [
+            false,
+            false
+          ]
+        },
+        {
+          "key": "3204:2:en",
+          "turn": 2,
+          "prompt": "The text should contain at least 2 sections separated by the word \"Audience\".",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 20.18950616600341,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 100,
+            "prompt_n": 29,
+            "prompt_ms": 1034.965,
+            "prompt_per_token_ms": 35.688448275862065,
+            "prompt_per_second": 28.020271216901055,
+            "predicted_n": 256,
+            "predicted_ms": 19153.107,
+            "predicted_per_token_ms": 75.11022352941177,
+            "predicted_per_second": 13.313766795121023
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 129,
+            "total_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 100
+            }
+          },
+          "reasoningFragments": 0,
+          "reasoningBytes": 0,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 129,
+          "serverPromptTokens": 129,
+          "renderedSHA256": "25f6d1c6bdb09a63ba4aa81322314d144668d4a8a0232fa5c222ff24bfb9ef4e",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "punctuation:no_comma",
+            "change_case:english_capital",
+            "detectable_format:multiple_sections"
+          ],
+          "checks": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "key": "3204:2:en",
+          "turn": 3,
+          "prompt": "Your response should include the following keywords: freedom, morality, amendment.",
+          "reply": "",
+          "completed": true,
+          "thermalBefore": 0,
+          "firstTextSeconds": null,
+          "elapsedSeconds": 21.138015250005992,
+          "finishReason": "length",
+          "timing": {
+            "cache_n": 125,
+            "prompt_n": 26,
+            "prompt_ms": 869.518,
+            "prompt_per_token_ms": 33.443,
+            "prompt_per_second": 29.901623658164638,
+            "predicted_n": 256,
+            "predicted_ms": 20266.527,
+            "predicted_per_token_ms": 79.47657647058823,
+            "predicted_per_second": 12.5823235525258
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 151,
+            "total_tokens": 407,
+            "prompt_tokens_details": {
+              "cached_tokens": 125
+            }
+          },
+          "reasoningFragments": 0,
+          "reasoningBytes": 0,
+          "timingSource": "stream",
+          "truncated": false,
+          "renderedTokens": 151,
+          "serverPromptTokens": 151,
+          "renderedSHA256": "1e3c9e26fe6b2e639f1db7fb1c747eb53d78e0927c60f74f9414d43052641047",
+          "cachePrompt": true,
+          "outputCapReached": true,
+          "thermalAfter": 0,
+          "instructionIds": [
+            "punctuation:no_comma",
+            "change_case:english_capital",
+            "detectable_format:multiple_sections",
+            "keywords:existence"
+          ],
+          "checks": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "summary": {
+        "planned": 9,
+        "completed": 9,
+        "strict_passed": 0,
+        "individualChecksPassed": 0,
+        "individualChecksTotal": 27,
+        "turnsWithVisibleText": 0,
+        "turnsWithSeparatedReasoning": 0,
+        "reasoningBytes": 0,
+        "capTurns": 9,
+        "outputTokens": 2304,
+        "medianNativeDecodeTokensPerSecond": 12.929543520184334,
+        "medianPrefillTokensPerSecond": 30.49354983232457,
+        "medianFirstVisibleSeconds": null,
+        "loadToReadySeconds": 1.6634229999999999,
+        "cachedPrefixTokens": 672,
+        "thermalStates": [
+          "nominal"
+        ],
+        "swapBefore": "total = 4096.00M  used = 2854.69M  free = 1241.31M  (encrypted)",
+        "swapAfter": "total = 4096.00M  used = 2838.69M  free = 1257.31M  (encrypted)"
+      }
+    }
+  ],
+  "firstCaptureNote": "An initial minimum-effort scratch capture was overwritten during the budget-zero launch. The published raw rows are from the independent repeat and from the completed budget-zero run.",
+  "firstMinimumEffortTerminalSummary": {
+    "completed": 9,
+    "strict_passed": 0
+  }
+}
