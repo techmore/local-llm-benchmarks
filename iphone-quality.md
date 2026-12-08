@@ -58,3 +58,14 @@ On the iPhone 14 Pro, the production performance profile sets `TF_QWEN4_GPU_WARM
 ## Independent snapshot follow-up
 
 The paired prefix test stopped on control stage three after the reply was saved. A separate candidate-only run will wait for a nominal start and use the same four prompts, ten-token cap, native settings, thermal cutoff and final recovery observation. It runs in a new process and retains its own receipt. Compare only the stages that the iPhone completed in both runs. Verify the restore counts and sampled token IDs for the overlapping stages. The fourth stage has no matched iPhone control timing from this comparison. This short prefix test is separate from the 256-token Multi-IF quality pilot and the longer story workload.
+
+
+## Prefix reuse with speculative expert routing disabled during multirow prefill
+
+The proposed eight-row prefill test was superseded before any iPhone launch. It remains unrun.
+
+Compare one new physical iPhone 14 Pro run with the previous four-stage prefix-only run. Both use a 16-row prefill chunk. Disable speculative next-layer expert routing only during multirow prefill in the new run. Keep routing for single-row decoding at the reference setting. Keep the 48-position Q8 system-prefix snapshot, original NVFP4 experts, on-demand weights with prepacking off, 2,048-token context, 256 MiB expert cache, greedy decoding and ten-token output cap fixed. Wait for iOS to report nominal before opening the model. Record preflight time, starting thermal state, battery level and charging state.
+
+Use the same four prompts in order: repeat the sentence, continue the conversation to recall the color, then start a fresh chat for the digit and another for the Vietnamese greeting. Compare all sampled token IDs for each returned reply to the corresponding prior physical reply, including the fourth-stage IDs `[55, 258, 176277, 0, 59720, 233, 248046]`. Record prefill seconds, forwarded and generated token counts, and prefix restore counts. Compare each stage separately, with a denominator of four planned stages.
+
+Observe each stage through recovery and retain 30 seconds of observation after the fourth reply. A stage exceeding 30 seconds in serious or critical thermal state ends the run. Report a reply that finished before a recovery cutoff separately from whether its thermal stage passed. Retain unmeasured stages and incomplete thermal coverage. One observation per arm and stage permits a descriptive comparison only. [Prior physical prefix-only receipt](iphone14-system-prefix-followup.json)
