@@ -18,6 +18,19 @@ Use the iOS serious and critical thermal classes as the observable warning signa
 
 The published nine-turn resident-Q8 run is the historical quality reference. Stage two ended at serious. Its cooling and bookkeeping gap before stage three was 103.8 seconds, with multiple consecutive serious readings spanning over 90 seconds. It would already have crossed the new threshold in the first three-turn conversation. The operator changed the physical cooling setup around turn five. [Baseline report](iphone14-multi-if.md) · [Thermal trace](iphone14-multi-if.json)
 
+## Four-turn follow-on
+
+The on-demand Q8 control completed the three-stage gate. Extend a configuration by one stage only after every stage at its previous length cleared the gate. Run the four-turn control and eligible prefix-priming candidate through the foreground phone API with one continuous, initially empty test conversation per arm. Keep the first three prompts, their order and all generation settings fixed. [Measured three-turn control](iphone14-gated-baseline.md)
+
+1. `Repeat exactly: The purple boat crossed the quiet lake.`
+2. `What color was the boat? Reply with exactly two words: the color followed by boat.`
+3. `Reply with only the digit 7.`
+4. `Tell a 40 to 60 word story about the boat from our conversation. Include its color and the lake. Return only the story.`
+
+Retain the full fourth reply, count words by splitting on whitespace and check the inclusive range of 40–60. Record three further checks for the whole words `purple`, `boat` and `lake`, ignoring case. Report each of these four checks alongside the transcript so readers can also judge whether the response consists solely of a story.
+
+Continue thermal observation for 30 seconds after the fourth reply. Apply the same per-stage cutoff, sampling coverage and recovery rules through that interval. Retain partial results if a stage stops. Report this as a distinct four-turn workload alongside the shorter smoke and the independently scored nine-turn Multi-IF pilot. Any further extension adds one stage and requires clearance at the current length.
+
 ## Reproduce the pilot
 
 Download the [pinned CSV](https://huggingface.co/datasets/facebook/Multi-IF/resolve/0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa/multiIF_20241018.csv) as `multiIF.csv`, together with `metrics.py` and `ifeval.py` from the scorer revision above into the same directory. Use a Python environment with nltk, numpy, pandas, scipy, emoji, pythainlp and langdetect. The adapter verifies SHA-256 for all three files. Run:
