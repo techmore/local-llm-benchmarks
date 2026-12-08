@@ -15,6 +15,20 @@ On the same 71-token input, 4-bit resident weights reduced observed peak app mem
 
 Prompt: “Return exactly the single digit 7.” The app reset the conversational state and used a four-token cap. Both runs began and ended at serious thermal state. The first Q8 fragment was Markdown punctuation. The different reply lengths make this pair unsuitable for a decode-speed ranking. Load plus first text is the sum of engine timings and excludes application launch and network overhead.
 
+## A16 Metal kernel experiment
+
+A specialized 32-thread Metal kernel unpacks two 4-bit values per byte and reuses each input across four output columns. This comparison uses a second matched app binary with the same checkpoint and memory settings. Each mode ran the same 71-token prompt once. Thermal state was serious throughout. Both answers contained the correct number. The Q4 answer was the exact requested string.
+
+| 71-token digit prompt | Q8 control | Q4 specialized |
+|---|---:|---:|
+| Load, s | 18.72 | 17.01 |
+| First visible text after submit, s | 25.61 | 21.32 |
+| Load plus first visible text, s | 44.33 | 38.33 |
+| Prefill, tokens/s | 2.77 | 3.33 |
+| Peak app footprint, GiB | 2.98 | 1.92 |
+
+Within the specialized build, Q4 reached first text 16.7% sooner. Across builds, the initial Q4 path took 44.38 seconds and the specialized Q4 path took 21.32 seconds. Those two trials occurred at different times. One trial per setting gives an initial observation only. Both binaries used on-phone packing. The one- versus three-token replies give too little data for sustained decode comparisons.
+
 ## Longer workload and accuracy
 
 The planned experiment began with two repetitions of an 18-word transcript and two scored questions on the same binary. Q8 copied both transcripts exactly at 1.80 and 1.50 generated tokens per second (generated tokens divided by decode time). Q8 answered the arithmetic question incorrectly and returned the right job ordering inside a Markdown fence. The ordering passed the content check and failed strict JSON. The Q4 process loaded successfully, then terminated with signal 9 before returning its first full transcript. Its two scheduled accuracy questions were never reached. There is no paired accuracy percentage or long-reply Q4 decode rate from this block. Signal 9 alone does not identify the cause.

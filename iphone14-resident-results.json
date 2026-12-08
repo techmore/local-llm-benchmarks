@@ -496,5 +496,106 @@
         ]
       }
     ]
-  }
+  },
+  "optimizedFirstFragmentPair": {
+    "binarySHA256": "f0eda9faf136006101ccdc7279d1720ed39eb26530025e80d4eab141bf0e74b7",
+    "checkpointReceiptSHA256": "5ae2d346ec105fae720c6bb2817aba46ac7327a7d1a2570ee74851f33b50a912",
+    "runs": [
+      {
+        "mode": "q8",
+        "prompt": "Return exactly the single digit 7.",
+        "maxGeneratedTokens": 4,
+        "deadlineSeconds": 180,
+        "tg32": 7,
+        "start": {
+          "availableBeforeLoadBytes": 4283677024,
+          "cacheMiB": 256,
+          "contextLimit": 2048,
+          "count": 1,
+          "loadSeconds": 18.72499999999991,
+          "maxGeneratedTokens": 96,
+          "priming": false,
+          "temperature": 0
+        },
+        "firstFragment": {
+          "firstTokenSeconds": 25.606113208333227,
+          "fragment": "**",
+          "id": "first-token",
+          "thermalState": 2
+        },
+        "result": {
+          "contextTokens": 75,
+          "decodeSeconds": 4.447785999999724,
+          "errorName": "",
+          "firstTokenSeconds": 25.606113208333227,
+          "generatedTokens": 3,
+          "id": "first-token",
+          "maxGeneratedTokens": 4,
+          "peakFootprintBytes": 3203338192,
+          "prefillSeconds": 25.596174999999675,
+          "promptTokens": 71,
+          "rc": 0,
+          "reply": "**7**",
+          "resetBefore": true,
+          "thermalState": 2,
+          "thermalStateBefore": 2,
+          "turnSeconds": 30.05300295833331
+        },
+        "end": {
+          "completed": 1,
+          "contextFullTurns": []
+        },
+        "launchStatus": 0,
+        "residentModeVerified": true
+      },
+      {
+        "mode": "q4",
+        "prompt": "Return exactly the single digit 7.",
+        "maxGeneratedTokens": 4,
+        "deadlineSeconds": 180,
+        "tg32": 7,
+        "start": {
+          "availableBeforeLoadBytes": 4283398496,
+          "cacheMiB": 256,
+          "contextLimit": 2048,
+          "count": 1,
+          "loadSeconds": 17.00505699999985,
+          "maxGeneratedTokens": 96,
+          "priming": false,
+          "temperature": 0
+        },
+        "firstFragment": {
+          "firstTokenSeconds": 21.323399583333412,
+          "fragment": "7",
+          "id": "first-token",
+          "thermalState": 2
+        },
+        "result": {
+          "contextTokens": 73,
+          "decodeSeconds": 0.9584209999998166,
+          "errorName": "",
+          "firstTokenSeconds": 21.323399583333412,
+          "generatedTokens": 1,
+          "id": "first-token",
+          "maxGeneratedTokens": 4,
+          "peakFootprintBytes": 2064927880,
+          "prefillSeconds": 21.320083000000068,
+          "promptTokens": 71,
+          "rc": 0,
+          "reply": "7",
+          "resetBefore": true,
+          "thermalState": 2,
+          "thermalStateBefore": 2,
+          "turnSeconds": 22.281717666666736
+        },
+        "end": {
+          "completed": 1,
+          "contextFullTurns": []
+        },
+        "launchStatus": 0,
+        "residentModeVerified": true
+      }
+    ]
+  },
+  "optimizedEngine": "8e50136"
 }
