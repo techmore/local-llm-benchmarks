@@ -1,0 +1,2608 @@
+{
+  "mac-capabilities": [
+    {
+      "case": "arithmetic",
+      "seed": 17,
+      "prompt": "A till has 53 credits. A clerk pays for 8 items at 5 credits each, then deposits 15 credits. Return only the final integer.",
+      "expected": 28,
+      "answer": "53 \u2212 (8 \u00d7 5) + 15 = 53 \u2212 40 + 15 = **28**",
+      "passed": false,
+      "seconds": 2.223,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 57,
+        "total_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 1137.599,
+        "prompt_per_token_ms": 19.957877192982455,
+        "prompt_per_second": 50.10552927701238,
+        "predicted_n": 31,
+        "predicted_ms": 1053.242,
+        "predicted_per_token_ms": 35.108066666666666,
+        "predicted_per_second": 28.48348242853969
+      }
+    },
+    {
+      "case": "ordering",
+      "seed": 17,
+      "prompt": "Order these four jobs. ash follows pine. fir precedes elm. elm precedes pine. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "fir",
+        "elm",
+        "pine",
+        "ash"
+      ],
+      "answer": "{\"jobs\": [\"fir\", \"elm\", \"pine\", \"ash\"]}",
+      "passed": false,
+      "seconds": 1.092,
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 56,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 56,
+        "prompt_ms": 542.578,
+        "prompt_per_token_ms": 9.688892857142857,
+        "prompt_per_second": 103.21096690245459,
+        "predicted_n": 16,
+        "predicted_ms": 495.206,
+        "predicted_per_token_ms": 33.013733333333334,
+        "predicted_per_second": 30.290424590978297
+      }
+    },
+    {
+      "case": "structured_filter",
+      "seed": 17,
+      "prompt": "Records [[\"fir\", 1], [\"elm\", 4], [\"pine\", 7], [\"ash\", 7]]. Select quantities strictly above 5. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "ash",
+        "pine"
+      ],
+      "answer": "Looking at the records, I need to find entries where the quantity is strictly above 5:\n\n- [\"fir\", 1] \u2192 1 is not above 5 \u274c\n- [\"elm\", 4] \u2192 4 is not above 5 \u274c\n- [\"pine\", 7] \u2192 7 is above 5 \u2705\n- [\"ash\", 7] \u2192 7 is above 5 \u2705\n\nQualifying names: \"pine\", \"",
+      "passed": false,
+      "seconds": 3.734,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 68,
+        "total_tokens": 164,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 68,
+        "prompt_ms": 545.811,
+        "prompt_per_token_ms": 8.026632352941178,
+        "prompt_per_second": 124.58525020565726,
+        "predicted_n": 96,
+        "predicted_ms": 3176.77,
+        "predicted_per_token_ms": 33.439684210526316,
+        "predicted_per_second": 29.904588623035345
+      }
+    },
+    {
+      "case": "code_trace",
+      "seed": 17,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [10, 7, 8, 3, 6]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": -24,
+      "answer": "Let's trace through the loop step by step.\n\nInitial: `s = 1`\n\n**n = 10:**\n- `n % 2` \u2192 `10 % 2 = 0` \u2192 falsy, so use `s - n`\n- `s = 1 - 10 = -9`\n\n**n = 7:**\n- `n % 2` \u2192 `7 % 2 = 1",
+      "passed": false,
+      "seconds": 3.888,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 84,
+        "total_tokens": 180,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 84,
+        "prompt_ms": 592.132,
+        "prompt_per_token_ms": 7.049190476190476,
+        "prompt_per_second": 141.86026088777504,
+        "predicted_n": 96,
+        "predicted_ms": 3283.21,
+        "predicted_per_token_ms": 34.560105263157894,
+        "predicted_per_second": 28.93509705440712
+      }
+    },
+    {
+      "case": "arithmetic",
+      "seed": 29,
+      "prompt": "A till has 55 credits. A clerk pays for 3 items at 5 credits each, then deposits 19 credits. Return only the final integer.",
+      "expected": 59,
+      "answer": "55 - 15 + 19 = **59**",
+      "passed": false,
+      "seconds": 1.085,
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 57,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 527.658,
+        "prompt_per_token_ms": 9.257157894736842,
+        "prompt_per_second": 108.02451587960384,
+        "predicted_n": 16,
+        "predicted_ms": 540.156,
+        "predicted_per_token_ms": 36.0104,
+        "predicted_per_second": 27.769755403994402
+      }
+    },
+    {
+      "case": "ordering",
+      "seed": 29,
+      "prompt": "Order these four jobs. pine follows ash. yew precedes fir. fir precedes ash. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "yew",
+        "fir",
+        "ash",
+        "pine"
+      ],
+      "answer": "{\"order\": [\"yew\", \"fir\", \"ash\", \"pine\"]}",
+      "passed": false,
+      "seconds": 1.105,
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 57,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 541.368,
+        "prompt_per_token_ms": 9.497684210526316,
+        "prompt_per_second": 105.28882386842221,
+        "predicted_n": 17,
+        "predicted_ms": 537.011,
+        "predicted_per_token_ms": 33.5631875,
+        "predicted_per_second": 29.794547970153314
+      }
+    },
+    {
+      "case": "structured_filter",
+      "seed": 29,
+      "prompt": "Records [[\"yew\", 6], [\"fir\", 7], [\"ash\", 7], [\"pine\", 1]]. Select quantities strictly above 3. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "ash",
+        "fir",
+        "yew"
+      ],
+      "answer": "```json\n[\"ash\", \"fir\", \"yew\"]\n```",
+      "passed": false,
+      "seconds": 1.026,
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 69,
+        "total_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 525.415,
+        "prompt_per_token_ms": 7.614710144927535,
+        "prompt_per_second": 131.32476233072904,
+        "predicted_n": 16,
+        "predicted_ms": 491.693,
+        "predicted_per_token_ms": 32.77953333333333,
+        "predicted_per_second": 30.50684065056855
+      }
+    },
+    {
+      "case": "code_trace",
+      "seed": 29,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [3, 9, 5, 8, 4]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": 66,
+      "answer": "## Step-by-step trace\n\n| `n` | `n % 2` (truthy?) | Operation | `s` |\n|-----|-------------------|-----------|-----|\n| 3   | 1 \u2192 **True**      | `(1 + 3) * 2` | **8** |\n| 9   | 1 \u2192 **True**      | `(8 + 9) * 2` | **34",
+      "passed": false,
+      "seconds": 3.672,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 83,
+        "total_tokens": 179,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 83,
+        "prompt_ms": 571.662,
+        "prompt_per_token_ms": 6.887493975903615,
+        "prompt_per_second": 145.19068960329705,
+        "predicted_n": 96,
+        "predicted_ms": 3086.162,
+        "predicted_per_token_ms": 32.48591578947368,
+        "predicted_per_second": 30.782570714045473
+      }
+    },
+    {
+      "case": "arithmetic",
+      "seed": 43,
+      "prompt": "A till has 22 credits. A clerk pays for 6 items at 4 credits each, then deposits 17 credits. Return only the final integer.",
+      "expected": 15,
+      "answer": "**13**\n\nStarting with 22 credits, the clerk pays 6 \u00d7 4 = 24 credits (but only 22 are available, so the till goes to 22 \u2212 24 = \u22122), then deposits 17 credits: \u22122 + 17 = **15**.\n\nWait \u2014 let me redo this carefully.\n\n22 \u2212 24 = \u22122, then \u22122 + 17 =",
+      "passed": false,
+      "seconds": 3.636,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 57,
+        "total_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 503.293,
+        "prompt_per_token_ms": 8.829701754385965,
+        "prompt_per_second": 113.25410844180229,
+        "predicted_n": 96,
+        "predicted_ms": 3107.779,
+        "predicted_per_token_ms": 32.713463157894736,
+        "predicted_per_second": 30.5684541918843
+      }
+    },
+    {
+      "case": "ordering",
+      "seed": 43,
+      "prompt": "Order these four jobs. pine follows oak. fir precedes ash. ash precedes oak. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "fir",
+        "ash",
+        "oak",
+        "pine"
+      ],
+      "answer": "{\"order\": [\"fir\", \"ash\", \"oak\", \"pine\"]}",
+      "passed": false,
+      "seconds": 1.096,
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 56,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 56,
+        "prompt_ms": 540.187,
+        "prompt_per_token_ms": 9.646196428571429,
+        "prompt_per_second": 103.66780392715856,
+        "predicted_n": 17,
+        "predicted_ms": 522.22,
+        "predicted_per_token_ms": 32.63875,
+        "predicted_per_second": 30.638428248630845
+      }
+    },
+    {
+      "case": "structured_filter",
+      "seed": 43,
+      "prompt": "Records [[\"fir\", 8], [\"ash\", 1], [\"oak\", 7], [\"pine\", 6]]. Select quantities strictly above 6. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "fir",
+        "oak"
+      ],
+      "answer": "{\"fir\", \"oak\"}",
+      "passed": false,
+      "seconds": 1.066,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 69,
+        "total_tokens": 77,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 712.283,
+        "prompt_per_token_ms": 10.322942028985507,
+        "prompt_per_second": 96.8716086162382,
+        "predicted_n": 8,
+        "predicted_ms": 329.06,
+        "predicted_per_token_ms": 47.00857142857143,
+        "predicted_per_second": 21.2727162219656
+      }
+    },
+    {
+      "case": "code_trace",
+      "seed": 43,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [8, 4, 2, 11, 9]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": 10,
+      "answer": "## Step-by-step trace\n\n| `n` | `n % 2` (truthy?) | Operation | `s` |\n|-----|-------------------|-----------|-----|\n| 8   | 0 (falsy)         | `s - n` \u2192 `1 - 8` | **-7** |\n| 4   | 0 (falsy)         | `s - n` \u2192 `-7 - 4`",
+      "passed": false,
+      "seconds": 4.271,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 84,
+        "total_tokens": 180,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 84,
+        "prompt_ms": 688.553,
+        "prompt_per_token_ms": 8.197059523809523,
+        "prompt_per_second": 121.99496625532093,
+        "predicted_n": 96,
+        "predicted_ms": 3570.309,
+        "predicted_per_token_ms": 37.5822,
+        "predicted_per_second": 26.608341182793982
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 1,
+      "prompt": "Keep the balances of three accounts across turns. Initial balances are {\"amber\": 30, \"cobalt\": 50, \"jade\": 70}. Move 7 from amber to jade. Return only the current integer balance of jade.",
+      "expected": 77,
+      "answer": "**77**",
+      "passed": false,
+      "seconds": 0.839,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 74,
+        "total_tokens": 79,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 74,
+        "prompt_ms": 660.554,
+        "prompt_per_token_ms": 8.926405405405404,
+        "prompt_per_second": 112.02717718763341,
+        "predicted_n": 5,
+        "predicted_ms": 166.106,
+        "predicted_per_token_ms": 41.5265,
+        "predicted_per_second": 24.08100851263651
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 2,
+      "prompt": "Move 4 from jade to cobalt. Return only the current integer balance of cobalt.",
+      "expected": 54,
+      "answer": "**58**",
+      "passed": false,
+      "seconds": 1.126,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 109,
+        "total_tokens": 114,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 109,
+        "prompt_ms": 978.212,
+        "prompt_per_token_ms": 8.974422018348625,
+        "prompt_per_second": 111.42778865930903,
+        "predicted_n": 5,
+        "predicted_ms": 144.383,
+        "predicted_per_token_ms": 36.09575,
+        "predicted_per_second": 27.704092587077422
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 3,
+      "prompt": "Move 5 from amber to jade. Return only the current integer balance of cobalt.",
+      "expected": 54,
+      "answer": "**58**",
+      "passed": false,
+      "seconds": 1.372,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 143,
+        "total_tokens": 148,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 143,
+        "prompt_ms": 1206.216,
+        "prompt_per_token_ms": 8.435076923076922,
+        "prompt_per_second": 118.5525643831619,
+        "predicted_n": 5,
+        "predicted_ms": 163.027,
+        "predicted_per_token_ms": 40.75675,
+        "predicted_per_second": 24.53581308617591
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 4,
+      "prompt": "Move 2 from amber to cobalt. Return only the current integer balance of jade.",
+      "expected": 78,
+      "answer": "**82**",
+      "passed": false,
+      "seconds": 1.502,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 177,
+        "total_tokens": 182,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 177,
+        "prompt_ms": 1342.805,
+        "prompt_per_token_ms": 7.586468926553673,
+        "prompt_per_second": 131.81362893346392,
+        "predicted_n": 5,
+        "predicted_ms": 156.57,
+        "predicted_per_token_ms": 39.1425,
+        "predicted_per_second": 25.547678354729516
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 5,
+      "prompt": "Move 3 from cobalt to amber. Return only the current integer balance of cobalt.",
+      "expected": 53,
+      "answer": "**55**",
+      "passed": false,
+      "seconds": 1.566,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 212,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 212,
+        "prompt_ms": 1393.878,
+        "prompt_per_token_ms": 6.574896226415094,
+        "prompt_per_second": 152.09365525533798,
+        "predicted_n": 5,
+        "predicted_ms": 169.396,
+        "predicted_per_token_ms": 42.349,
+        "predicted_per_second": 23.613308460648422
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 6,
+      "prompt": "Move 6 from amber to jade. Return only the current integer balance of jade.",
+      "expected": 84,
+      "answer": "**88**",
+      "passed": false,
+      "seconds": 1.648,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 245,
+        "total_tokens": 250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 245,
+        "prompt_ms": 1494.912,
+        "prompt_per_token_ms": 6.101681632653062,
+        "prompt_per_second": 163.88924565459374,
+        "predicted_n": 5,
+        "predicted_ms": 150.752,
+        "predicted_per_token_ms": 37.688,
+        "predicted_per_second": 26.533644661430692
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 7,
+      "prompt": "Move 7 from amber to jade. Return only the current integer balance of amber.",
+      "expected": 6,
+      "answer": "**11**",
+      "passed": false,
+      "seconds": 1.733,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 278,
+        "total_tokens": 283,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 278,
+        "prompt_ms": 1560.797,
+        "prompt_per_token_ms": 5.614377697841727,
+        "prompt_per_second": 178.11413015273607,
+        "predicted_n": 5,
+        "predicted_ms": 168.969,
+        "predicted_per_token_ms": 42.24225,
+        "predicted_per_second": 23.67298143446431
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 8,
+      "prompt": "Move 1 from cobalt to jade. Return only the current integer balance of amber.",
+      "expected": 6,
+      "answer": "**11**",
+      "passed": false,
+      "seconds": 1.8,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 312,
+        "total_tokens": 317,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 312,
+        "prompt_ms": 1644.824,
+        "prompt_per_token_ms": 5.271871794871795,
+        "prompt_per_second": 189.68594816223498,
+        "predicted_n": 5,
+        "predicted_ms": 152.1,
+        "predicted_per_token_ms": 38.025,
+        "predicted_per_second": 26.298487836949377
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 9,
+      "prompt": "Move 1 from jade to cobalt. Return only the current integer balance of jade.",
+      "expected": 91,
+      "answer": "**95**",
+      "passed": false,
+      "seconds": 1.912,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 346,
+        "total_tokens": 351,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 346,
+        "prompt_ms": 1754.915,
+        "prompt_per_token_ms": 5.072008670520231,
+        "prompt_per_second": 197.16054623728215,
+        "predicted_n": 5,
+        "predicted_ms": 153.789,
+        "predicted_per_token_ms": 38.44725,
+        "predicted_per_second": 26.00966258965206
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 10,
+      "prompt": "Move 1 from jade to amber. Return only the current integer balance of jade.",
+      "expected": 90,
+      "answer": "**95**",
+      "passed": false,
+      "seconds": 1.922,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 379,
+        "total_tokens": 384,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 379,
+        "prompt_ms": 1760.047,
+        "prompt_per_token_ms": 4.643923482849604,
+        "prompt_per_second": 215.3351586633766,
+        "predicted_n": 5,
+        "predicted_ms": 158.183,
+        "predicted_per_token_ms": 39.54575,
+        "predicted_per_second": 25.287167394726364
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 11,
+      "prompt": "Move 1 from cobalt to amber. Return only the current integer balance of amber.",
+      "expected": 8,
+      "answer": "**13**",
+      "passed": false,
+      "seconds": 2.045,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 413,
+        "total_tokens": 418,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 413,
+        "prompt_ms": 1888.841,
+        "prompt_per_token_ms": 4.573464891041162,
+        "prompt_per_second": 218.65260231009387,
+        "predicted_n": 5,
+        "predicted_ms": 151.485,
+        "predicted_per_token_ms": 37.87125,
+        "predicted_per_second": 26.405254645674486
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 12,
+      "prompt": "Move 1 from cobalt to jade. Return only the current integer balance of amber.",
+      "expected": 8,
+      "answer": "**13**",
+      "passed": false,
+      "seconds": 2.199,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 447,
+        "total_tokens": 452,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 447,
+        "prompt_ms": 2017.21,
+        "prompt_per_token_ms": 4.512774049217002,
+        "prompt_per_second": 221.5931905949306,
+        "predicted_n": 5,
+        "predicted_ms": 175.739,
+        "predicted_per_token_ms": 43.93475,
+        "predicted_per_second": 22.761026294675627
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 13,
+      "prompt": "Move 6 from jade to cobalt. Return only the current integer balance of amber.",
+      "expected": 8,
+      "answer": "**13**",
+      "passed": false,
+      "seconds": 2.578,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 481,
+        "total_tokens": 486,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 481,
+        "prompt_ms": 2422.439,
+        "prompt_per_token_ms": 5.036255717255717,
+        "prompt_per_second": 198.56021142328044,
+        "predicted_n": 5,
+        "predicted_ms": 148.887,
+        "predicted_per_token_ms": 37.22175,
+        "predicted_per_second": 26.866012479262796
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 14,
+      "prompt": "Move 3 from cobalt to amber. Return only the current integer balance of cobalt.",
+      "expected": 54,
+      "answer": "**51**",
+      "passed": false,
+      "seconds": 2.337,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 516,
+        "total_tokens": 521,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 516,
+        "prompt_ms": 2156.728,
+        "prompt_per_token_ms": 4.179705426356589,
+        "prompt_per_second": 239.25131031822278,
+        "predicted_n": 5,
+        "predicted_ms": 175.809,
+        "predicted_per_token_ms": 43.95225,
+        "predicted_per_second": 22.751963778873666
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 15,
+      "prompt": "Move 1 from cobalt to amber. Return only the current integer balance of jade.",
+      "expected": 85,
+      "answer": "**90**",
+      "passed": false,
+      "seconds": 2.384,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 550,
+        "total_tokens": 555,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 550,
+        "prompt_ms": 2231.342,
+        "prompt_per_token_ms": 4.056985454545455,
+        "prompt_per_second": 246.4884361070602,
+        "predicted_n": 5,
+        "predicted_ms": 148.606,
+        "predicted_per_token_ms": 37.1515,
+        "predicted_per_second": 26.9168135876075
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 16,
+      "prompt": "Move 1 from cobalt to amber. Return only the current integer balance of jade.",
+      "expected": 85,
+      "answer": "**90**",
+      "passed": false,
+      "seconds": 2.497,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 584,
+        "total_tokens": 589,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 584,
+        "prompt_ms": 2345.335,
+        "prompt_per_token_ms": 4.015984589041096,
+        "prompt_per_second": 249.00493959285134,
+        "predicted_n": 5,
+        "predicted_ms": 147.718,
+        "predicted_per_token_ms": 36.9295,
+        "predicted_per_second": 27.078622781245347
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 17,
+      "prompt": "Move 5 from cobalt to jade. Return only the current integer balance of cobalt.",
+      "expected": 47,
+      "answer": "**40**",
+      "passed": false,
+      "seconds": 2.826,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 619,
+        "total_tokens": 624,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 619,
+        "prompt_ms": 2679.139,
+        "prompt_per_token_ms": 4.328172859450727,
+        "prompt_per_second": 231.04437657023394,
+        "predicted_n": 5,
+        "predicted_ms": 142.975,
+        "predicted_per_token_ms": 35.74375,
+        "predicted_per_second": 27.976919041790524
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 18,
+      "prompt": "Move 4 from amber to cobalt. Return only the current integer balance of cobalt.",
+      "expected": 51,
+      "answer": "**44**",
+      "passed": false,
+      "seconds": 2.932,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 654,
+        "total_tokens": 659,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 654,
+        "prompt_ms": 2780.555,
+        "prompt_per_token_ms": 4.251613149847095,
+        "prompt_per_second": 235.2048421987697,
+        "predicted_n": 5,
+        "predicted_ms": 147.347,
+        "predicted_per_token_ms": 36.83675,
+        "predicted_per_second": 27.14680312459704
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 19,
+      "prompt": "Move 4 from jade to amber. Return only the current integer balance of amber.",
+      "expected": 13,
+      "answer": "**14**",
+      "passed": false,
+      "seconds": 2.934,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 687,
+        "total_tokens": 692,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 687,
+        "prompt_ms": 2773.628,
+        "prompt_per_token_ms": 4.037304221251819,
+        "prompt_per_second": 247.69002908825553,
+        "predicted_n": 5,
+        "predicted_ms": 155.709,
+        "predicted_per_token_ms": 38.92725,
+        "predicted_per_second": 25.688945404568777
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 20,
+      "prompt": "Move 7 from cobalt to jade. Return only the current integer balance of amber.",
+      "expected": 13,
+      "answer": "**14**",
+      "passed": false,
+      "seconds": 3.024,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 721,
+        "total_tokens": 726,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 721,
+        "prompt_ms": 2868.637,
+        "prompt_per_token_ms": 3.9786920943134536,
+        "prompt_per_second": 251.33887626771877,
+        "predicted_n": 5,
+        "predicted_ms": 151.757,
+        "predicted_per_token_ms": 37.93925,
+        "predicted_per_second": 26.357927476162548
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 21,
+      "prompt": "Move 3 from cobalt to amber. Return only the current integer balance of jade.",
+      "expected": 93,
+      "answer": "**90**",
+      "passed": false,
+      "seconds": 3.143,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 755,
+        "total_tokens": 760,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 755,
+        "prompt_ms": 2985.296,
+        "prompt_per_token_ms": 3.9540344370860923,
+        "prompt_per_second": 252.9062444729099,
+        "predicted_n": 5,
+        "predicted_ms": 152.038,
+        "predicted_per_token_ms": 38.0095,
+        "predicted_per_second": 26.309212170641548
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 22,
+      "prompt": "Move 2 from amber to cobalt. Return only the current integer balance of cobalt.",
+      "expected": 43,
+      "answer": "**36**",
+      "passed": false,
+      "seconds": 3.398,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 790,
+        "total_tokens": 795,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 790,
+        "prompt_ms": 3249.688,
+        "prompt_per_token_ms": 4.11352911392405,
+        "prompt_per_second": 243.10026070195045,
+        "predicted_n": 5,
+        "predicted_ms": 142.543,
+        "predicted_per_token_ms": 35.63575,
+        "predicted_per_second": 28.06170769522179
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 23,
+      "prompt": "Move 6 from cobalt to jade. Return only the current integer balance of cobalt.",
+      "expected": 37,
+      "answer": "**30**",
+      "passed": false,
+      "seconds": 3.466,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 825,
+        "total_tokens": 830,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 825,
+        "prompt_ms": 3325.727,
+        "prompt_per_token_ms": 4.031184242424242,
+        "prompt_per_second": 248.06606194675632,
+        "predicted_n": 5,
+        "predicted_ms": 135.598,
+        "predicted_per_token_ms": 33.8995,
+        "predicted_per_second": 29.4989601616543
+      }
+    },
+    {
+      "case": "state_tracking",
+      "turn": 24,
+      "prompt": "Move 3 from jade to cobalt. Return only the current integer balance of jade.",
+      "expected": 96,
+      "answer": "**93**",
+      "passed": false,
+      "seconds": 3.077,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 859,
+        "total_tokens": 864,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 859,
+        "prompt_ms": 2931.761,
+        "prompt_per_token_ms": 3.4129930151338765,
+        "prompt_per_second": 292.99796265793833,
+        "predicted_n": 5,
+        "predicted_ms": 139.149,
+        "predicted_per_token_ms": 34.78725,
+        "predicted_per_second": 28.746164183716736
+      }
+    }
+  ],
+  "mac-constrained": [
+    {
+      "case": "arithmetic",
+      "constrained": true,
+      "seed": 17,
+      "prompt": "A till has 53 credits. A clerk pays for 8 items at 5 credits each, then deposits 15 credits. Return only the final integer.",
+      "expected": 28,
+      "answer": "53",
+      "passed": false,
+      "seconds": 0.731,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 57,
+        "total_tokens": 60,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 597.95,
+        "prompt_per_token_ms": 10.490350877192983,
+        "prompt_per_second": 95.32569612843882,
+        "predicted_n": 3,
+        "predicted_ms": 101.578,
+        "predicted_per_token_ms": 50.789,
+        "predicted_per_second": 19.68930280178779
+      }
+    },
+    {
+      "case": "ordering",
+      "constrained": true,
+      "seed": 17,
+      "prompt": "Order these four jobs. ash follows pine. fir precedes elm. elm precedes pine. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "fir",
+        "elm",
+        "pine",
+        "ash"
+      ],
+      "answer": "[\"fir\", \"elm\", \"pine\", \"ash\"]",
+      "passed": true,
+      "seconds": 1.157,
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 56,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 56,
+        "prompt_ms": 631.182,
+        "prompt_per_token_ms": 11.271107142857144,
+        "prompt_per_second": 88.72242871311286,
+        "predicted_n": 13,
+        "predicted_ms": 515.059,
+        "predicted_per_token_ms": 42.92158333333333,
+        "predicted_per_second": 23.29830174795509
+      }
+    },
+    {
+      "case": "structured_filter",
+      "constrained": true,
+      "seed": 17,
+      "prompt": "Records [[\"fir\", 1], [\"elm\", 4], [\"pine\", 7], [\"ash\", 7]]. Select quantities strictly above 5. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "ash",
+        "pine"
+      ],
+      "answer": "[\"pine\"]",
+      "passed": false,
+      "seconds": 0.811,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 68,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 68,
+        "prompt_ms": 693.033,
+        "prompt_per_token_ms": 10.191661764705882,
+        "prompt_per_second": 98.11942577049001,
+        "predicted_n": 4,
+        "predicted_ms": 105.995,
+        "predicted_per_token_ms": 35.33166666666667,
+        "predicted_per_second": 28.303221850087265
+      }
+    },
+    {
+      "case": "code_trace",
+      "constrained": true,
+      "seed": 17,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [10, 7, 8, 3, 6]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": -24,
+      "answer": "16",
+      "passed": false,
+      "seconds": 0.834,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 84,
+        "prompt_ms": 726.799,
+        "prompt_per_token_ms": 8.652369047619047,
+        "prompt_per_second": 115.57528284986634,
+        "predicted_n": 3,
+        "predicted_ms": 97.195,
+        "predicted_per_token_ms": 48.5975,
+        "predicted_per_second": 20.577190184680283
+      }
+    },
+    {
+      "case": "arithmetic",
+      "constrained": true,
+      "seed": 29,
+      "prompt": "A till has 55 credits. A clerk pays for 3 items at 5 credits each, then deposits 19 credits. Return only the final integer.",
+      "expected": 59,
+      "answer": "55",
+      "passed": false,
+      "seconds": 0.778,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 57,
+        "total_tokens": 60,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 636.427,
+        "prompt_per_token_ms": 11.16538596491228,
+        "prompt_per_second": 89.5625107042913,
+        "predicted_n": 3,
+        "predicted_ms": 109.585,
+        "predicted_per_token_ms": 54.7925,
+        "predicted_per_second": 18.25067299356664
+      }
+    },
+    {
+      "case": "ordering",
+      "constrained": true,
+      "seed": 29,
+      "prompt": "Order these four jobs. pine follows ash. yew precedes fir. fir precedes ash. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "yew",
+        "fir",
+        "ash",
+        "pine"
+      ],
+      "answer": "[\"yew\", \"fir\", \"ash\", \"pine\"]",
+      "passed": true,
+      "seconds": 1.18,
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 57,
+        "total_tokens": 71,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 640.83,
+        "prompt_per_token_ms": 11.24263157894737,
+        "prompt_per_second": 88.94714666916343,
+        "predicted_n": 14,
+        "predicted_ms": 506.149,
+        "predicted_per_token_ms": 38.93453846153846,
+        "predicted_per_second": 25.684136489452708
+      }
+    },
+    {
+      "case": "structured_filter",
+      "constrained": true,
+      "seed": 29,
+      "prompt": "Records [[\"yew\", 6], [\"fir\", 7], [\"ash\", 7], [\"pine\", 1]]. Select quantities strictly above 3. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "ash",
+        "fir",
+        "yew"
+      ],
+      "answer": "[\"ash\", \"fir\", \"yew\"]",
+      "passed": true,
+      "seconds": 1.151,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 69,
+        "total_tokens": 80,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 721.121,
+        "prompt_per_token_ms": 10.451028985507246,
+        "prompt_per_second": 95.68435810356375,
+        "predicted_n": 11,
+        "predicted_ms": 400.684,
+        "predicted_per_token_ms": 40.068400000000004,
+        "predicted_per_second": 24.957322977708117
+      }
+    },
+    {
+      "case": "code_trace",
+      "constrained": true,
+      "seed": 29,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [3, 9, 5, 8, 4]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": 66,
+      "answer": "10",
+      "passed": false,
+      "seconds": 0.856,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 83,
+        "total_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 83,
+        "prompt_ms": 751.853,
+        "prompt_per_token_ms": 9.058469879518071,
+        "prompt_per_second": 110.39392008810235,
+        "predicted_n": 3,
+        "predicted_ms": 80.61,
+        "predicted_per_token_ms": 40.305,
+        "predicted_per_second": 24.810817516437165
+      }
+    },
+    {
+      "case": "arithmetic",
+      "constrained": true,
+      "seed": 43,
+      "prompt": "A till has 22 credits. A clerk pays for 6 items at 4 credits each, then deposits 17 credits. Return only the final integer.",
+      "expected": 15,
+      "answer": "22",
+      "passed": false,
+      "seconds": 0.719,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 57,
+        "total_tokens": 60,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 613.935,
+        "prompt_per_token_ms": 10.770789473684209,
+        "prompt_per_second": 92.84370495247869,
+        "predicted_n": 3,
+        "predicted_ms": 99.623,
+        "predicted_per_token_ms": 49.8115,
+        "predicted_per_second": 20.07568533370808
+      }
+    },
+    {
+      "case": "ordering",
+      "constrained": true,
+      "seed": 43,
+      "prompt": "Order these four jobs. pine follows oak. fir precedes ash. ash precedes oak. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "fir",
+        "ash",
+        "oak",
+        "pine"
+      ],
+      "answer": "[\"fir\", \"ash\", \"oak\", \"pine\"]",
+      "passed": true,
+      "seconds": 1.075,
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 56,
+        "total_tokens": 70,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 56,
+        "prompt_ms": 590.398,
+        "prompt_per_token_ms": 10.542821428571429,
+        "prompt_per_second": 94.85126982137473,
+        "predicted_n": 14,
+        "predicted_ms": 473.426,
+        "predicted_per_token_ms": 36.41738461538461,
+        "predicted_per_second": 27.45941287550747
+      }
+    },
+    {
+      "case": "structured_filter",
+      "constrained": true,
+      "seed": 43,
+      "prompt": "Records [[\"fir\", 8], [\"ash\", 1], [\"oak\", 7], [\"pine\", 6]]. Select quantities strictly above 6. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "fir",
+        "oak"
+      ],
+      "answer": "[\"fir\", \"oak\"]",
+      "passed": true,
+      "seconds": 0.98,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 69,
+        "total_tokens": 77,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 686.526,
+        "prompt_per_token_ms": 9.949652173913043,
+        "prompt_per_second": 100.50602599173229,
+        "predicted_n": 8,
+        "predicted_ms": 289.864,
+        "predicted_per_token_ms": 41.409142857142854,
+        "predicted_per_second": 24.149256202908955
+      }
+    },
+    {
+      "case": "code_trace",
+      "constrained": true,
+      "seed": 43,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [8, 4, 2, 11, 9]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": 10,
+      "answer": "-10",
+      "passed": false,
+      "seconds": 0.936,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 84,
+        "total_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 84,
+        "prompt_ms": 789.566,
+        "prompt_per_token_ms": 9.39959523809524,
+        "prompt_per_second": 106.38755974801346,
+        "predicted_n": 4,
+        "predicted_ms": 132.155,
+        "predicted_per_token_ms": 44.05166666666667,
+        "predicted_per_second": 22.700616700087018
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 1,
+      "prompt": "Keep the balances of three accounts across turns. Initial balances are {\"amber\": 30, \"cobalt\": 50, \"jade\": 70}. Move 7 from amber to jade. Return only the current integer balance of jade.",
+      "expected": 77,
+      "answer": "77",
+      "passed": true,
+      "seconds": 0.788,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 74,
+        "total_tokens": 77,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 74,
+        "prompt_ms": 678.574,
+        "prompt_per_token_ms": 9.169918918918919,
+        "prompt_per_second": 109.05221832843581,
+        "predicted_n": 3,
+        "predicted_ms": 96.456,
+        "predicted_per_token_ms": 48.228,
+        "predicted_per_second": 20.73484282989135
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 2,
+      "prompt": "Move 4 from jade to cobalt. Return only the current integer balance of cobalt.",
+      "expected": 54,
+      "answer": "54",
+      "passed": true,
+      "seconds": 1.284,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 107,
+        "total_tokens": 110,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 107,
+        "prompt_ms": 1183.319,
+        "prompt_per_token_ms": 11.059056074766355,
+        "prompt_per_second": 90.4236304834115,
+        "predicted_n": 3,
+        "predicted_ms": 98.901,
+        "predicted_per_token_ms": 49.4505,
+        "predicted_per_second": 20.22224244446467
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 3,
+      "prompt": "Move 5 from amber to jade. Return only the current integer balance of cobalt.",
+      "expected": 54,
+      "answer": "54",
+      "passed": true,
+      "seconds": 1.596,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 139,
+        "total_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 139,
+        "prompt_ms": 1497.164,
+        "prompt_per_token_ms": 10.770964028776978,
+        "prompt_per_second": 92.84220032007181,
+        "predicted_n": 3,
+        "predicted_ms": 96.105,
+        "predicted_per_token_ms": 48.0525,
+        "predicted_per_second": 20.810571770459394
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 4,
+      "prompt": "Move 2 from amber to cobalt. Return only the current integer balance of jade.",
+      "expected": 78,
+      "answer": "82",
+      "passed": false,
+      "seconds": 1.374,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 171,
+        "total_tokens": 174,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 171,
+        "prompt_ms": 1295.774,
+        "prompt_per_token_ms": 7.577625730994152,
+        "prompt_per_second": 131.96745728807647,
+        "predicted_n": 3,
+        "predicted_ms": 75.942,
+        "predicted_per_token_ms": 37.971,
+        "predicted_per_second": 26.33588791446104
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 5,
+      "prompt": "Move 3 from cobalt to amber. Return only the current integer balance of cobalt.",
+      "expected": 53,
+      "answer": "51",
+      "passed": false,
+      "seconds": 1.386,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 204,
+        "total_tokens": 207,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 204,
+        "prompt_ms": 1308.605,
+        "prompt_per_token_ms": 6.414730392156863,
+        "prompt_per_second": 155.89119711448453,
+        "predicted_n": 3,
+        "predicted_ms": 74.685,
+        "predicted_per_token_ms": 37.3425,
+        "predicted_per_second": 26.779139050679518
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 6,
+      "prompt": "Move 6 from amber to jade. Return only the current integer balance of jade.",
+      "expected": 84,
+      "answer": "88",
+      "passed": false,
+      "seconds": 1.437,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 235,
+        "total_tokens": 238,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 235,
+        "prompt_ms": 1360.356,
+        "prompt_per_token_ms": 5.7887489361702125,
+        "prompt_per_second": 172.74889808256074,
+        "predicted_n": 3,
+        "predicted_ms": 74.498,
+        "predicted_per_token_ms": 37.249,
+        "predicted_per_second": 26.846358291497758
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 7,
+      "prompt": "Move 7 from amber to jade. Return only the current integer balance of amber.",
+      "expected": 6,
+      "answer": "11",
+      "passed": false,
+      "seconds": 1.513,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 266,
+        "total_tokens": 269,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 266,
+        "prompt_ms": 1434.893,
+        "prompt_per_token_ms": 5.394334586466165,
+        "prompt_per_second": 185.37967639398894,
+        "predicted_n": 3,
+        "predicted_ms": 75.882,
+        "predicted_per_token_ms": 37.941,
+        "predicted_per_second": 26.356711736643735
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 8,
+      "prompt": "Move 1 from cobalt to jade. Return only the current integer balance of amber.",
+      "expected": 6,
+      "answer": "11",
+      "passed": false,
+      "seconds": 1.566,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 298,
+        "total_tokens": 301,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 298,
+        "prompt_ms": 1491.823,
+        "prompt_per_token_ms": 5.00611744966443,
+        "prompt_per_second": 199.75560103309843,
+        "predicted_n": 3,
+        "predicted_ms": 72.101,
+        "predicted_per_token_ms": 36.0505,
+        "predicted_per_second": 27.73886631253381
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 9,
+      "prompt": "Move 1 from jade to cobalt. Return only the current integer balance of jade.",
+      "expected": 91,
+      "answer": "95",
+      "passed": false,
+      "seconds": 1.648,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 330,
+        "total_tokens": 333,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 330,
+        "prompt_ms": 1570.42,
+        "prompt_per_token_ms": 4.758848484848485,
+        "prompt_per_second": 210.1348683791597,
+        "predicted_n": 3,
+        "predicted_ms": 74.19,
+        "predicted_per_token_ms": 37.095,
+        "predicted_per_second": 26.95781102574471
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 10,
+      "prompt": "Move 1 from jade to amber. Return only the current integer balance of jade.",
+      "expected": 90,
+      "answer": "95",
+      "passed": false,
+      "seconds": 1.699,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 361,
+        "total_tokens": 364,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 361,
+        "prompt_ms": 1624.093,
+        "prompt_per_token_ms": 4.498872576177286,
+        "prompt_per_second": 222.27791142502304,
+        "predicted_n": 3,
+        "predicted_ms": 71.998,
+        "predicted_per_token_ms": 35.999,
+        "predicted_per_second": 27.778549404150112
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 11,
+      "prompt": "Move 1 from cobalt to amber. Return only the current integer balance of amber.",
+      "expected": 8,
+      "answer": "13",
+      "passed": false,
+      "seconds": 1.795,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 393,
+        "total_tokens": 396,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 393,
+        "prompt_ms": 1716.024,
+        "prompt_per_token_ms": 4.3664732824427475,
+        "prompt_per_second": 229.0177759751612,
+        "predicted_n": 3,
+        "predicted_ms": 75.882,
+        "predicted_per_token_ms": 37.941,
+        "predicted_per_second": 26.356711736643735
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 12,
+      "prompt": "Move 1 from cobalt to jade. Return only the current integer balance of amber.",
+      "expected": 8,
+      "answer": "13",
+      "passed": false,
+      "seconds": 1.877,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 425,
+        "total_tokens": 428,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 425,
+        "prompt_ms": 1797.287,
+        "prompt_per_token_ms": 4.228910588235294,
+        "prompt_per_second": 236.46752021240903,
+        "predicted_n": 3,
+        "predicted_ms": 76.765,
+        "predicted_per_token_ms": 38.3825,
+        "predicted_per_second": 26.053540024750863
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 13,
+      "prompt": "Move 6 from jade to cobalt. Return only the current integer balance of amber.",
+      "expected": 8,
+      "answer": "13",
+      "passed": false,
+      "seconds": 1.946,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 457,
+        "total_tokens": 460,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 457,
+        "prompt_ms": 1868.133,
+        "prompt_per_token_ms": 4.0878183807439825,
+        "prompt_per_second": 244.62926354815207,
+        "predicted_n": 3,
+        "predicted_ms": 72.961,
+        "predicted_per_token_ms": 36.4805,
+        "predicted_per_second": 27.411904990337305
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 14,
+      "prompt": "Move 3 from cobalt to amber. Return only the current integer balance of cobalt.",
+      "expected": 54,
+      "answer": "42",
+      "passed": false,
+      "seconds": 2.054,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 490,
+        "total_tokens": 493,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 490,
+        "prompt_ms": 1976.332,
+        "prompt_per_token_ms": 4.033330612244898,
+        "prompt_per_second": 247.93405156623479,
+        "predicted_n": 3,
+        "predicted_ms": 74.555,
+        "predicted_per_token_ms": 37.2775,
+        "predicted_per_second": 26.82583327744618
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 15,
+      "prompt": "Move 1 from cobalt to amber. Return only the current integer balance of jade.",
+      "expected": 85,
+      "answer": "90",
+      "passed": false,
+      "seconds": 2.232,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 522,
+        "total_tokens": 525,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 522,
+        "prompt_ms": 2153.57,
+        "prompt_per_token_ms": 4.125613026819924,
+        "prompt_per_second": 242.38822048969848,
+        "predicted_n": 3,
+        "predicted_ms": 75.288,
+        "predicted_per_token_ms": 37.644,
+        "predicted_per_second": 26.564658378493252
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 16,
+      "prompt": "Move 1 from cobalt to amber. Return only the current integer balance of jade.",
+      "expected": 85,
+      "answer": "90",
+      "passed": false,
+      "seconds": 2.195,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 554,
+        "total_tokens": 557,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 554,
+        "prompt_ms": 2120.256,
+        "prompt_per_token_ms": 3.827176895306859,
+        "prompt_per_second": 261.2892028132452,
+        "predicted_n": 3,
+        "predicted_ms": 71.494,
+        "predicted_per_token_ms": 35.747,
+        "predicted_per_second": 27.974375472067585
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 17,
+      "prompt": "Move 5 from cobalt to jade. Return only the current integer balance of cobalt.",
+      "expected": 47,
+      "answer": "35",
+      "passed": false,
+      "seconds": 2.279,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 587,
+        "total_tokens": 590,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 587,
+        "prompt_ms": 2201.605,
+        "prompt_per_token_ms": 3.750604770017036,
+        "prompt_per_second": 266.62366773331274,
+        "predicted_n": 3,
+        "predicted_ms": 73.964,
+        "predicted_per_token_ms": 36.982,
+        "predicted_per_second": 27.04018171002109
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 18,
+      "prompt": "Move 4 from amber to cobalt. Return only the current integer balance of cobalt.",
+      "expected": 51,
+      "answer": "39",
+      "passed": false,
+      "seconds": 2.591,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 620,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 620,
+        "prompt_ms": 2514.75,
+        "prompt_per_token_ms": 4.056048387096774,
+        "prompt_per_second": 246.54538224475596,
+        "predicted_n": 3,
+        "predicted_ms": 72.195,
+        "predicted_per_token_ms": 36.0975,
+        "predicted_per_second": 27.70274949788767
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 19,
+      "prompt": "Move 4 from jade to amber. Return only the current integer balance of amber.",
+      "expected": 13,
+      "answer": "18",
+      "passed": false,
+      "seconds": 2.626,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 651,
+        "total_tokens": 654,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 651,
+        "prompt_ms": 2545.155,
+        "prompt_per_token_ms": 3.9096082949308757,
+        "prompt_per_second": 255.78009983674863,
+        "predicted_n": 3,
+        "predicted_ms": 76.194,
+        "predicted_per_token_ms": 38.097,
+        "predicted_per_second": 26.248785993647793
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 20,
+      "prompt": "Move 7 from cobalt to jade. Return only the current integer balance of amber.",
+      "expected": 13,
+      "answer": "18",
+      "passed": false,
+      "seconds": 2.693,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 683,
+        "total_tokens": 686,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 683,
+        "prompt_ms": 2611.892,
+        "prompt_per_token_ms": 3.8241464128843337,
+        "prompt_per_second": 261.4962640109162,
+        "predicted_n": 3,
+        "predicted_ms": 76.74,
+        "predicted_per_token_ms": 38.37,
+        "predicted_per_second": 26.062027625749284
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 21,
+      "prompt": "Move 3 from cobalt to amber. Return only the current integer balance of jade.",
+      "expected": 93,
+      "answer": "94",
+      "passed": false,
+      "seconds": 2.781,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 715,
+        "total_tokens": 718,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 715,
+        "prompt_ms": 2702.102,
+        "prompt_per_token_ms": 3.779163636363636,
+        "prompt_per_second": 264.60881195454505,
+        "predicted_n": 3,
+        "predicted_ms": 73.948,
+        "predicted_per_token_ms": 36.974,
+        "predicted_per_second": 27.04603234705469
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 22,
+      "prompt": "Move 2 from amber to cobalt. Return only the current integer balance of cobalt.",
+      "expected": 43,
+      "answer": "30",
+      "passed": false,
+      "seconds": 2.863,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 748,
+        "total_tokens": 751,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 748,
+        "prompt_ms": 2784.365,
+        "prompt_per_token_ms": 3.722413101604278,
+        "prompt_per_second": 268.6429401317715,
+        "predicted_n": 3,
+        "predicted_ms": 73.465,
+        "predicted_per_token_ms": 36.7325,
+        "predicted_per_second": 27.22384809092765
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 23,
+      "prompt": "Move 6 from cobalt to jade. Return only the current integer balance of cobalt.",
+      "expected": 37,
+      "answer": "24",
+      "passed": false,
+      "seconds": 2.948,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 781,
+        "total_tokens": 784,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 781,
+        "prompt_ms": 2864.231,
+        "prompt_per_token_ms": 3.667389244558259,
+        "prompt_per_second": 272.6735378536158,
+        "predicted_n": 3,
+        "predicted_ms": 79.253,
+        "predicted_per_token_ms": 39.6265,
+        "predicted_per_second": 25.235637767655483
+      }
+    },
+    {
+      "case": "state_tracking",
+      "constrained": true,
+      "turn": 24,
+      "prompt": "Move 3 from jade to cobalt. Return only the current integer balance of jade.",
+      "expected": 96,
+      "answer": "95",
+      "passed": false,
+      "seconds": 3.024,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 813,
+        "total_tokens": 816,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 813,
+        "prompt_ms": 2941.127,
+        "prompt_per_token_ms": 3.617622386223862,
+        "prompt_per_second": 276.42464946260395,
+        "predicted_n": 3,
+        "predicted_ms": 76.746,
+        "predicted_per_token_ms": 38.373,
+        "predicted_per_second": 26.059990097203766
+      }
+    }
+  ],
+  "mac-heldout-control": [
+    {
+      "case": "arithmetic",
+      "constrained": false,
+      "seed": 73,
+      "prompt": "A till has 37 credits. A clerk pays for 3 items at 7 credits each, then deposits 17 credits. Return only the final integer.",
+      "expected": 33,
+      "answer": "37 - 21 + 17 = **33**",
+      "passed": false,
+      "seconds": 1.148,
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 57,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 567.573,
+        "prompt_per_token_ms": 9.95742105263158,
+        "prompt_per_second": 100.42761019287387,
+        "predicted_n": 16,
+        "predicted_ms": 534.107,
+        "predicted_per_token_ms": 35.60713333333333,
+        "predicted_per_second": 28.08426026994591
+      }
+    },
+    {
+      "case": "ordering",
+      "constrained": false,
+      "seed": 73,
+      "prompt": "Order these four jobs. pine follows oak. yew precedes elm. elm precedes oak. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "yew",
+        "elm",
+        "oak",
+        "pine"
+      ],
+      "answer": "{\"jobs\": [\"yew\", \"elm\", \"oak\", \"pine\"]}",
+      "passed": false,
+      "seconds": 1.207,
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 57,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 572.132,
+        "prompt_per_token_ms": 10.037403508771929,
+        "prompt_per_second": 99.62735872141396,
+        "predicted_n": 18,
+        "predicted_ms": 606.087,
+        "predicted_per_token_ms": 35.65217647058824,
+        "predicted_per_second": 28.048778475697382
+      }
+    },
+    {
+      "case": "structured_filter",
+      "constrained": false,
+      "seed": 73,
+      "prompt": "Records [[\"yew\", 2], [\"elm\", 8], [\"oak\", 7], [\"pine\", 4]]. Select quantities strictly above 6. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "elm",
+        "oak"
+      ],
+      "answer": "{\"elm\", \"oak\"}",
+      "passed": false,
+      "seconds": 0.875,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 70,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 70,
+        "prompt_ms": 596.876,
+        "prompt_per_token_ms": 8.5268,
+        "prompt_per_second": 117.27729042548202,
+        "predicted_n": 8,
+        "predicted_ms": 248.985,
+        "predicted_per_token_ms": 35.56928571428572,
+        "predicted_per_second": 28.11414342229451
+      }
+    },
+    {
+      "case": "code_trace",
+      "constrained": false,
+      "seed": 73,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [3, 2, 6, 5, 10]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": 0,
+      "answer": "Let's trace through the loop step by step.\n\nInitial: `s = 1`\n\n**n = 3** (odd, so `n % 2` is truthy):\n`s = (1 + 3) * 2 = 8`\n\n**n = 2** (even, so `n % 2` is falsy):\n`s = 8 - 2 = 6`\n\n**n = 6**",
+      "passed": false,
+      "seconds": 4.021,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 84,
+        "total_tokens": 180,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 84,
+        "prompt_ms": 659.425,
+        "prompt_per_token_ms": 7.850297619047619,
+        "prompt_per_second": 127.38370550100467,
+        "predicted_n": 96,
+        "predicted_ms": 3337.201,
+        "predicted_per_token_ms": 35.12843157894737,
+        "predicted_per_second": 28.4669697749701
+      }
+    },
+    {
+      "case": "arithmetic",
+      "constrained": false,
+      "seed": 89,
+      "prompt": "A till has 25 credits. A clerk pays for 6 items at 4 credits each, then deposits 15 credits. Return only the final integer.",
+      "expected": 16,
+      "answer": "25 - (6 \u00d7 4) + 15 = 25 - 24 + 15 = **16**",
+      "passed": false,
+      "seconds": 1.602,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 57,
+        "total_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 530.669,
+        "prompt_per_token_ms": 9.30998245614035,
+        "prompt_per_second": 107.41158801437432,
+        "predicted_n": 31,
+        "predicted_ms": 1053.069,
+        "predicted_per_token_ms": 35.1023,
+        "predicted_per_second": 28.48816174438712
+      }
+    },
+    {
+      "case": "ordering",
+      "constrained": false,
+      "seed": 89,
+      "prompt": "Order these four jobs. yew follows oak. ash precedes elm. elm precedes oak. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "ash",
+        "elm",
+        "oak",
+        "yew"
+      ],
+      "answer": "```json\n[\"ash\", \"elm\", \"oak\", \"yew\"]\n```",
+      "passed": false,
+      "seconds": 1.23,
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 57,
+        "total_tokens": 77,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 539.146,
+        "prompt_per_token_ms": 9.458701754385965,
+        "prompt_per_second": 105.72275413338873,
+        "predicted_n": 20,
+        "predicted_ms": 672.605,
+        "predicted_per_token_ms": 35.400263157894734,
+        "predicted_per_second": 28.24837757673523
+      }
+    },
+    {
+      "case": "structured_filter",
+      "constrained": false,
+      "seed": 89,
+      "prompt": "Records [[\"ash\", 4], [\"elm\", 5], [\"oak\", 6], [\"yew\", 2]]. Select quantities strictly above 4. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "elm",
+        "oak"
+      ],
+      "answer": "Looking at the records, I need to find entries with quantities **strictly above 4** (i.e., > 4, not \u2265 4):\n\n- ash: 4 \u2192 \u274c (not strictly above 4)\n- elm: 5 \u2192 \u2705\n- oak: 6 \u2192 \u2705\n- yew: 2 \u2192 \u274c\n\nSorted alphabetically:\n\n```json\n[\"elm\", \"oak\"]\n```",
+      "passed": false,
+      "seconds": 3.841,
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 70,
+        "total_tokens": 163,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 70,
+        "prompt_ms": 561.891,
+        "prompt_per_token_ms": 8.027014285714285,
+        "prompt_per_second": 124.57932232408065,
+        "predicted_n": 93,
+        "predicted_ms": 3266.408,
+        "predicted_per_token_ms": 35.5044347826087,
+        "predicted_per_second": 28.165495553525464
+      }
+    },
+    {
+      "case": "code_trace",
+      "constrained": false,
+      "seed": 89,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [9, 2, 5, 3, 6]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": 92,
+      "answer": "I'll trace through the loop step by step.\n\nInitial: s = 1\n\nn = 9: 9 % 2 = 1 (truthy), so s = (1 + 9) * 2 = 20\nn = 2: 2 % 2 = 0 (falsy), so s = 20 - 2 = 18\nn = 5: 5 % 2 = 1",
+      "passed": false,
+      "seconds": 4.005,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 83,
+        "total_tokens": 179,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 83,
+        "prompt_ms": 634.806,
+        "prompt_per_token_ms": 7.6482650602409645,
+        "prompt_per_second": 130.74860666093264,
+        "predicted_n": 96,
+        "predicted_ms": 3357.658,
+        "predicted_per_token_ms": 35.34376842105263,
+        "predicted_per_second": 28.29353078842455
+      }
+    }
+  ],
+  "mac-heldout-candidate": [
+    {
+      "case": "arithmetic",
+      "constrained": true,
+      "seed": 73,
+      "prompt": "A till has 37 credits. A clerk pays for 3 items at 7 credits each, then deposits 17 credits. Return only the final integer.",
+      "expected": 33,
+      "answer": "37",
+      "passed": false,
+      "seconds": 0.66,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 57,
+        "total_tokens": 60,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 535.194,
+        "prompt_per_token_ms": 9.38936842105263,
+        "prompt_per_second": 106.50343613717644,
+        "predicted_n": 3,
+        "predicted_ms": 98.096,
+        "predicted_per_token_ms": 49.048,
+        "predicted_per_second": 20.38819115968031
+      }
+    },
+    {
+      "case": "ordering",
+      "constrained": true,
+      "seed": 73,
+      "prompt": "Order these four jobs. pine follows oak. yew precedes elm. elm precedes oak. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "yew",
+        "elm",
+        "oak",
+        "pine"
+      ],
+      "answer": "[\"yew\", \"elm\", \"oak\", \"pine\"]",
+      "passed": true,
+      "seconds": 1.097,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 57,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 571.563,
+        "prompt_per_token_ms": 10.02742105263158,
+        "prompt_per_second": 99.72653933162225,
+        "predicted_n": 15,
+        "predicted_ms": 496.616,
+        "predicted_per_token_ms": 35.47257142857143,
+        "predicted_per_second": 28.190795302608052
+      }
+    },
+    {
+      "case": "structured_filter",
+      "constrained": true,
+      "seed": 73,
+      "prompt": "Records [[\"yew\", 2], [\"elm\", 8], [\"oak\", 7], [\"pine\", 4]]. Select quantities strictly above 6. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "elm",
+        "oak"
+      ],
+      "answer": "[\"elm\", \"oak\"]",
+      "passed": true,
+      "seconds": 0.893,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 70,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 70,
+        "prompt_ms": 611.777,
+        "prompt_per_token_ms": 8.739671428571429,
+        "prompt_per_second": 114.42077750552897,
+        "predicted_n": 8,
+        "predicted_ms": 247.669,
+        "predicted_per_token_ms": 35.38128571428572,
+        "predicted_per_second": 28.26352914575502
+      }
+    },
+    {
+      "case": "code_trace",
+      "constrained": true,
+      "seed": 73,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [3, 2, 6, 5, 10]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": 0,
+      "answer": "34",
+      "passed": false,
+      "seconds": 0.756,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 84,
+        "prompt_ms": 649.683,
+        "prompt_per_token_ms": 7.734321428571429,
+        "prompt_per_second": 129.29382483457317,
+        "predicted_n": 3,
+        "predicted_ms": 75.411,
+        "predicted_per_token_ms": 37.7055,
+        "predicted_per_second": 26.521329779475142
+      }
+    },
+    {
+      "case": "arithmetic",
+      "constrained": true,
+      "seed": 89,
+      "prompt": "A till has 25 credits. A clerk pays for 6 items at 4 credits each, then deposits 15 credits. Return only the final integer.",
+      "expected": 16,
+      "answer": "25",
+      "passed": false,
+      "seconds": 0.657,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 57,
+        "total_tokens": 60,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 543.433,
+        "prompt_per_token_ms": 9.533912280701754,
+        "prompt_per_second": 104.88873513386194,
+        "predicted_n": 3,
+        "predicted_ms": 86.957,
+        "predicted_per_token_ms": 43.4785,
+        "predicted_per_second": 22.99987350069575
+      }
+    },
+    {
+      "case": "ordering",
+      "constrained": true,
+      "seed": 89,
+      "prompt": "Order these four jobs. yew follows oak. ash precedes elm. elm precedes oak. Return only a JSON array of the job names from first to last.",
+      "expected": [
+        "ash",
+        "elm",
+        "oak",
+        "yew"
+      ],
+      "answer": "[\"ash\", \"elm\", \"oak\", \"yew\"]",
+      "passed": true,
+      "seconds": 1.07,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 57,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 561.079,
+        "prompt_per_token_ms": 9.843491228070175,
+        "prompt_per_second": 101.58997217860588,
+        "predicted_n": 15,
+        "predicted_ms": 486.326,
+        "predicted_per_token_ms": 34.73757142857143,
+        "predicted_per_second": 28.787274379737045
+      }
+    },
+    {
+      "case": "structured_filter",
+      "constrained": true,
+      "seed": 89,
+      "prompt": "Records [[\"ash\", 4], [\"elm\", 5], [\"oak\", 6], [\"yew\", 2]]. Select quantities strictly above 4. Return only a JSON array of the qualifying names sorted alphabetically.",
+      "expected": [
+        "elm",
+        "oak"
+      ],
+      "answer": "[\"elm\", \"oak\"]",
+      "passed": true,
+      "seconds": 0.878,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 70,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 70,
+        "prompt_ms": 605.853,
+        "prompt_per_token_ms": 8.655042857142856,
+        "prompt_per_second": 115.53957808247216,
+        "predicted_n": 8,
+        "predicted_ms": 249.21,
+        "predicted_per_token_ms": 35.60142857142857,
+        "predicted_per_second": 28.088760483126684
+      }
+    },
+    {
+      "case": "code_trace",
+      "constrained": true,
+      "seed": 89,
+      "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [9, 2, 5, 3, 6]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+      "expected": 92,
+      "answer": "10",
+      "passed": false,
+      "seconds": 0.743,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 83,
+        "total_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 83,
+        "prompt_ms": 641.463,
+        "prompt_per_token_ms": 7.728469879518072,
+        "prompt_per_second": 129.39171861822115,
+        "predicted_n": 3,
+        "predicted_ms": 74.269,
+        "predicted_per_token_ms": 37.1345,
+        "predicted_per_second": 26.92913597867212
+      }
+    }
+  ]
+}

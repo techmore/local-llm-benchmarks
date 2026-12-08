@@ -43,7 +43,7 @@ The [15-minute sustained generation benchmark](sustained-mac.md) reports five-mi
 
 The default launch profile uses no speculative decoding and the default microbatch. MTP depth 1 slightly increased short-prompt generation speed in the initial comparison while increasing long-prompt latency. Depth 2 was slower. A 256-token microbatch increased short-prompt generation speed in its run and slowed long-prompt prefill. Neither change improved both prompt workloads.
 
-Answer quality was outside the scope of these performance runs.
+Separate quality runs tested [synthetic tasks and a 24-turn ledger](mac-capabilities.md) and [eight sampled GSM8K problems](mac-gsm8k.md).
 
 ## Reproduce
 
