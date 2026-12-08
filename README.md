@@ -21,6 +21,8 @@ Downloads were paused for the initial baseline and MTP comparison. The later con
 | Qwen 4 · llama.cpp · final baseline | short | 52 | 128 | 0.42 | 123.8 | 26.4 |
 | Qwen 4 · llama.cpp · final baseline | long | 3804 | 128 | 13.27 | 286.7 | 25.1 |
 
+The [15-minute sustained generation benchmark](sustained-mac.md) reports five-minute throughput windows, time to first token, resident memory and swap.
+
 ## Tuning results
 
 - Qwen 4 · llama.cpp · MTP depth 1, short prompt. +4.0% generation throughput relative to its baseline. The generated text matched in 3/3 runs.
