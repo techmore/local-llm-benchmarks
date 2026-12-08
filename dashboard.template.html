@@ -3,7 +3,7 @@
 :root{color-scheme:light;--ink:#192c2a;--muted:#506762;--green:#056a53;--line:#c9d4ca;--paper:#f7f8f2}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Inter",system-ui,sans-serif}header,main,footer{max-width:1020px;margin:auto;padding:24px clamp(16px,4vw,48px)}header{padding-top:48px;border-bottom:1px solid var(--line)}h1{font:normal clamp(2.5rem,7vw,4.6rem)/1.1 Georgia,serif;letter-spacing:-.05em;margin:.18em 0}h2{font:normal 1.9rem/1.2 Georgia,serif;margin:10px 0 20px}h3{font-size:1.04rem;margin:2px 0 5px}p{margin:4px 0 12px}a{color:var(--green);text-underline-offset:3px}.meta,.sub,time{color:var(--muted);font-size:.87rem}.meta{font-weight:650;letter-spacing:.08em;text-transform:uppercase}.filters{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 22px}label{display:grid;gap:4px;color:var(--muted);font-size:.86rem}select{max-width:100%;padding:8px 28px 8px 10px;font:inherit;color:var(--ink);border:1px solid #96aaa3;background:white;border-radius:4px}.plot{background:white;border:1px solid var(--line);border-radius:7px;padding:18px;margin-bottom:32px}.row{display:grid;grid-template-columns:minmax(140px,1.35fr) 2fr minmax(75px,.65fr);align-items:center;gap:12px;margin:13px 0}.track{height:12px;background:#ebf0eb;border-radius:2px}.bar{height:100%;background:var(--green);border-radius:2px}.num{font:600 .95rem ui-monospace,monospace}.row small{display:block;font-size:.76rem;color:var(--muted)}article{padding:18px 0;display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:20px;border-top:1px solid var(--line)}footer{border-top:1px solid var(--line);font-size:.9rem}.plot h3{margin-bottom:3px}.plot .sub{margin-bottom:16px}.sources{font-size:.87rem}input:focus,select:focus,a:focus-visible{outline:3px solid #c38316} @media(max-width:580px){header{padding-top:26px}.row{grid-template-columns:minmax(98px,1.35fr) 1fr minmax(55px,.6fr);gap:8px;font-size:.85rem}article{display:block}article time{display:block;margin-bottom:6px}.filters label{max-width:100%}}
 </style><header><div class="meta">Local inference · Qwen4-35B-A3B</div><h1>Benchmark notebook</h1><p>Measured on iPhone 14 Pro and M1 Pro. Follow the changes, timings and answers behind each experiment.</p></header>
 <main><h2>Measurements</h2><div class="filters"><label>Device<select id="device"></select></label><label>Workload<select id="workload"></select></label><label>Metric<select id="metric"></select></label></div>
-<section class="plot" aria-live="polite"><h3 id="plotTitle"></h3><p class="sub" id="caption"></p><div id="bars"></div></section><h2>Experiment log</h2><p class="sub">Newest publication first. Select a source for conditions, raw samples and failed runs.</p><div id="journal"></div></main><footer><a href="https://github.com/techmore/local-llm-benchmarks">Benchmark repository</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/research.md">Research register</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/progress.jsonl">Machine-readable log</a></footer>
+<section class="plot" aria-live="polite"><h3 id="plotTitle"></h3><p class="sub" id="caption"></p><div id="trend"></div><div id="bars"></div></section><h2>Experiment log</h2><p class="sub">Newest publication first. Select a source for conditions, raw samples and failed runs.</p><div id="journal"></div></main><footer><a href="https://github.com/techmore/local-llm-benchmarks">Benchmark repository</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/research.md">Research register</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/progress.jsonl">Machine-readable log</a></footer>
 <script type="application/json" id="evidence">DATA_PLACEHOLDER</script><script>
 const {events,metrics}=JSON.parse(document.querySelector('#evidence').textContent);
 const el=id=>document.getElementById(id);
@@ -21,11 +21,29 @@ function renderLog(){
  date.dateTime=e.published_at;const links=node('div',undefined,'sources');links.append(source(e.report,'Report'),' · ',source(e.raw,'Raw data'));
  text.append(node('h3',e.title),node('p',e.change),node('p',e.decision),links);entry.append(date,text);journal.append(entry)}
 }
+function drawTimeline(rs,metric,max){
+ const box=el('trend');box.replaceChildren();
+ const stamp=r=>new Date(r.e.published_at).getTime();
+ const xs=rs.map(stamp),lo=Math.min(...xs),hi=Math.max(...xs);
+ if(lo===hi)return;
+ const svgNS='http://www.w3.org/2000/svg',svg=document.createElementNS(svgNS,'svg');
+ svg.setAttribute('viewBox','0 0 640 152');svg.setAttribute('role','img');svg.setAttribute('aria-label','Publication timeline for '+metrics[metric]);
+ svg.style.cssText='width:100%;max-height:180px;display:block;margin-bottom:16px';
+ const shape=(tag,attrs,txt)=>{const n=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt)n.textContent=txt;svg.append(n);return n};
+ const x=t=>54+(t-lo)/(hi-lo)*520,y=v=>110-v/max*85;
+ for(const v of [0,max/2,max]){shape('line',{x1:54,x2:580,y1:y(v),y2:y(v),stroke:'#dce6df'});shape('text',{x:46,y:y(v)+4,'text-anchor':'end',fill:'#506762','font-size':12},v.toFixed(1))}
+ const labels=unique(rs.map(r=>r.r.label)),palette=['#00694e','#9b4618','#514987','#316789'];
+ labels.forEach((label,i)=>{const points=rs.filter(o=>o.r.label===label).sort((a,b)=>stamp(a)-stamp(b));const color=palette[i%palette.length];
+ if(points.length>1)shape('polyline',{points:points.map(o=>x(stamp(o))+','+y(o.r.metrics[metric])).join(' '),fill:'none',stroke:color,'stroke-width':2});
+ for(const o of points){const pt=shape('circle',{cx:x(stamp(o)),cy:y(o.r.metrics[metric]),r:5,fill:color});const title=document.createElementNS(svgNS,'title');title.textContent=label+' · '+o.e.title+' · '+o.r.metrics[metric].toFixed(2);pt.append(title)}});
+ for(const [t,align] of [[lo,'start'],[hi,'end']])shape('text',{x:x(t),y:140,'text-anchor':align,fill:'#506762','font-size':12},fmt.format(new Date(t)));
+ box.append(svg,node('p',labels.join(' / ')+' · Lines connect the same configuration label across publications. Exact values below.','sub'));
+}
 function renderBars(){
  const metric=el('metric').value,group=el('workload').value,rs=records().filter(({r})=>r.workload===group&&metric in r.metrics);
  const max=metric==='hit'||metric==='strict'||metric==='content'?100:Math.max(...rs.map(({r})=>r.metrics[metric]),1e-9);
  el('plotTitle').textContent=metrics[metric];el('caption').textContent=group+' · Publication order · Bars start at zero. Sample counts refer to each configuration.';
- const bars=el('bars');bars.replaceChildren();
+ drawTimeline(rs,metric,max);const bars=el('bars');bars.replaceChildren();
  for(const {e,r} of rs){const val=r.metrics[metric],row=node('div',undefined,'row'),name=node('div',r.label),track=node('div',undefined,'track'),bar=node('div',undefined,'bar'),num=node('div',val.toLocaleString('en-US',{maximumFractionDigits:2}),'num');
  name.append(node('small',e.title),node('small',fmt.format(new Date(e.published_at))));bar.style.width=(val/max*100)+'%';track.append(bar);num.append(node('small','n = '+r.n));row.append(name,track,num);bars.append(row)}
 }
