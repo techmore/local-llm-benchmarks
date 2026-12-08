@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 METRICS = {"first":"First text (s)", "prefill":"Prefill (tok/s)", "decode":"Decode (tok/s)",
+           "prefill_s":"Prefill time (s)", "fresh_tokens":"Prompt tokens processed", "generated_tokens":"Generated tokens",
            "load":"Model load (s)", "memory":"Peak footprint (GiB)", "strict":"Strict accuracy (%)",
            "content":"Content accuracy (%)", "hit":"Cache hits (%)", "reads":"Expert reads (GiB)"}
 
