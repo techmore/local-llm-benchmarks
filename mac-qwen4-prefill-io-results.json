@@ -1,0 +1,823 @@
+{
+  "identity": {
+    "checkpoint": {
+      "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "revision": "7d83fac3c8f038eebf69d6373e332853fb5001a7",
+      "totalBytes": 46920402677,
+      "verifiedFileCount": 26,
+      "manifestSHA256": "47c96bd1aeb17a2f0cf25cf12696bc6e4c35d3ef3b1ee3ac1629b2a9256f6790"
+    },
+    "binarySHA256": "784a1cf45482915555a6f3dc91f09214eef2c8263ff0a07a5385ce99d3d3e422",
+    "engineCommit": "3f5e322817422962a4a80422e80a411bec566cbe",
+    "hardware": "Apple M1 Pro",
+    "physicalBytes": 34359738368,
+    "macOS": "27.2.1",
+    "macOSBuild": "26B131",
+    "prompt": "Return exactly the single digit 7.",
+    "maximumGeneratedTokens": 4,
+    "temperature": 0
+  },
+  "cases": [
+    {
+      "requestedChunkRows": 16,
+      "status": 0,
+      "prefill": {
+        "rows": "71",
+        "kept": "71",
+        "chunk_rows": "16",
+        "wall_ns": "4778064000",
+        "expert_settled_calls": "17735",
+        "expert_settled_bytes": "16098656256",
+        "expert_misses": "6572",
+        "expert_demand_read_ns": "1358663000",
+        "expert_join_ns": "15000"
+      },
+      "cache": {
+        "slots": "151",
+        "slab_mb": "254.8",
+        "expert_kb": "1728.0",
+        "requested_mb": "256",
+        "split_runs": "4",
+        "readers": "8",
+        "policy": "lfu",
+        "nocache": "1",
+        "thread_qos": "1",
+        "forecast_min": "20",
+        "forecast_src": "mixer",
+        "ahead_join": "0",
+        "ahead_hostk": "0",
+        "ahead_qos": "0"
+      },
+      "memoryConfig": {
+        "streams": "1",
+        "capacity": "2048",
+        "window": "16",
+        "rows": "16",
+        "weights_mb": "2631.9",
+        "scratch_mb": "36.3",
+        "state_per_stream_mb": "230.9",
+        "kv_mb": "46.3",
+        "frame_mb": "61.55",
+        "logits_mb": "0.47",
+        "device_mb": "2899.6"
+      },
+      "residentQ8": {
+        "matrices": "425",
+        "q8_mb": "2317.8",
+        "placed_mb": "2631.9"
+      },
+      "wholeSessionCache": {
+        "demands": "320",
+        "keys": "23680",
+        "unique": "9962",
+        "misses": "7131",
+        "hit_rate": "0.2842",
+        "evictions": "9740",
+        "held": "151/151",
+        "read_mb": "16691.1",
+        "reads": "19321",
+        "forecasts": "312",
+        "forecast_reads": "2760",
+        "forecast_cancelled": "0",
+        "forecast_used": "2494",
+        "forecast_late": "0",
+        "forecast_wasted": "266"
+      },
+      "chunkStarts": [
+        {
+          "offset": "0",
+          "rows": "16",
+          "total": "71"
+        },
+        {
+          "offset": "16",
+          "rows": "16",
+          "total": "71"
+        },
+        {
+          "offset": "32",
+          "rows": "16",
+          "total": "71"
+        },
+        {
+          "offset": "48",
+          "rows": "16",
+          "total": "71"
+        },
+        {
+          "offset": "64",
+          "rows": "7",
+          "total": "71"
+        }
+      ],
+      "chunkCompleted": [
+        {
+          "offset": "0",
+          "rows": "16",
+          "total": "71"
+        },
+        {
+          "offset": "16",
+          "rows": "16",
+          "total": "71"
+        },
+        {
+          "offset": "32",
+          "rows": "16",
+          "total": "71"
+        },
+        {
+          "offset": "48",
+          "rows": "16",
+          "total": "71"
+        },
+        {
+          "offset": "64",
+          "rows": "7",
+          "total": "71"
+        }
+      ],
+      "settings": {
+        "TF_QWEN4_LAZY_MAPS": "1",
+        "TF_QWEN4_NOCACHE": "1",
+        "TF_QWEN4_CHECK_CONTEXT": "2048",
+        "TF_QWEN4_EXPERT_CACHE_MB": "256",
+        "TF_QWEN4_PREFILL_IO": "1",
+        "TF_QWEN4_PREFILL_CHUNK_LOG": "1",
+        "TF_QWEN4_MEM_REPORT": "1",
+        "TF_QWEN4_ROUTED": "1",
+        "TF_QWEN4_RESIDENT_Q8": "1",
+        "TF_QWEN4_GPU_WARM": "1",
+        "TF_QWEN4_GPU_WARM_GAP_US": "1000",
+        "TF_QWEN4_EXPERT_SPLIT": "1",
+        "TF_QWEN4_EXPERT_FORECAST": "2",
+        "TF_QWEN4_EXPERT_FORECAST_SRC": "1",
+        "TF_QWEN4_TG32": "3",
+        "TF_QWEN4_MOE_SERIAL": "3",
+        "TF_QWEN4_MOE_SERIAL_T": "1",
+        "TF_QWEN4_SYSTEM": "You are running entirely on this iPhone through the TensorFold engine. You work offline and need no internet connection. The app reads your answers aloud when the user asks by voice."
+      },
+      "tokenLookup": {
+        "table": "token",
+        "row_source": "pread",
+        "row_calls": "71",
+        "row_bytes": "290816",
+        "row_ns": "4623000",
+        "meta_views": "0",
+        "meta_row_bytes": "0",
+        "meta_view_ns": "0",
+        "convert_ns": "155000"
+      },
+      "pleLookup": {
+        "table": "ple",
+        "row_source": "pread",
+        "row_calls": "1136",
+        "row_bytes": "145408",
+        "row_ns": "90303000",
+        "meta_views": "2272",
+        "meta_row_bytes": "4544",
+        "meta_view_ns": "536000",
+        "convert_ns": "1959000"
+      },
+      "chatStats": {
+        "rc": "0",
+        "prompt_tokens": "71",
+        "prefill_s": "4.78",
+        "generated": "3",
+        "decode": "6.60",
+        "context": "75",
+        "ids_hash": "7db932a5b8eefc7f]"
+      },
+      "swapBefore": "total = 5120.00M  used = 4140.62M  free = 979.38M  (encrypted)",
+      "swapAfter": "total = 5120.00M  used = 4140.62M  free = 979.38M  (encrypted)",
+      "outputIds": [
+        332,
+        22,
+        332,
+        248046
+      ],
+      "reply": "**7**",
+      "peakFootprintBytes": 3227700032,
+      "maxResidentSetBytes": 2906144768,
+      "profileValid": true,
+      "traceSHA256": "b1859aae0579d6c680203fe1f5fe62880c182e9eb8f7ebb92a7acd7012a5ea71",
+      "replayStatus": 0,
+      "replay": {
+        "batches": 320,
+        "distinct_keys": 4502,
+        "unique_demands": 9962,
+        "slots": {
+          "151": {
+            "lru_loads": 9962,
+            "optimal_loads": 9160
+          },
+          "227": {
+            "lru_loads": 9962,
+            "optimal_loads": 8701
+          },
+          "303": {
+            "lru_loads": 9962,
+            "optimal_loads": 8314
+          }
+        }
+      },
+      "routingTrace": "mac-qwen4-prefill-rows-16.trace.gz"
+    },
+    {
+      "requestedChunkRows": 8,
+      "status": 0,
+      "prefill": {
+        "rows": "71",
+        "kept": "71",
+        "chunk_rows": "8",
+        "wall_ns": "4963300000",
+        "expert_settled_calls": "22240",
+        "expert_settled_bytes": "19871170560",
+        "expert_misses": "8375",
+        "expert_demand_read_ns": "1669502000",
+        "expert_join_ns": "412000"
+      },
+      "cache": {
+        "slots": "151",
+        "slab_mb": "254.8",
+        "expert_kb": "1728.0",
+        "requested_mb": "256",
+        "split_runs": "4",
+        "readers": "8",
+        "policy": "lfu",
+        "nocache": "1",
+        "thread_qos": "1",
+        "forecast_min": "20",
+        "forecast_src": "mixer",
+        "ahead_join": "0",
+        "ahead_hostk": "0",
+        "ahead_qos": "0"
+      },
+      "memoryConfig": {
+        "streams": "1",
+        "capacity": "2048",
+        "window": "16",
+        "rows": "16",
+        "weights_mb": "2631.9",
+        "scratch_mb": "36.3",
+        "state_per_stream_mb": "230.9",
+        "kv_mb": "46.3",
+        "frame_mb": "61.55",
+        "logits_mb": "0.47",
+        "device_mb": "2899.6"
+      },
+      "residentQ8": {
+        "matrices": "425",
+        "q8_mb": "2317.8",
+        "placed_mb": "2631.9"
+      },
+      "wholeSessionCache": {
+        "demands": "480",
+        "keys": "23680",
+        "unique": "12391",
+        "misses": "8953",
+        "hit_rate": "0.2775",
+        "evictions": "11891",
+        "held": "151/151",
+        "read_mb": "20320.9",
+        "reads": "23862",
+        "forecasts": "468",
+        "forecast_reads": "3089",
+        "forecast_cancelled": "0",
+        "forecast_used": "2709",
+        "forecast_late": "0",
+        "forecast_wasted": "380"
+      },
+      "chunkStarts": [
+        {
+          "offset": "0",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "8",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "16",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "24",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "32",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "40",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "48",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "56",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "64",
+          "rows": "7",
+          "total": "71"
+        }
+      ],
+      "chunkCompleted": [
+        {
+          "offset": "0",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "8",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "16",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "24",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "32",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "40",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "48",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "56",
+          "rows": "8",
+          "total": "71"
+        },
+        {
+          "offset": "64",
+          "rows": "7",
+          "total": "71"
+        }
+      ],
+      "settings": {
+        "TF_QWEN4_LAZY_MAPS": "1",
+        "TF_QWEN4_NOCACHE": "1",
+        "TF_QWEN4_CHECK_CONTEXT": "2048",
+        "TF_QWEN4_EXPERT_CACHE_MB": "256",
+        "TF_QWEN4_PREFILL_IO": "1",
+        "TF_QWEN4_PREFILL_CHUNK_LOG": "1",
+        "TF_QWEN4_MEM_REPORT": "1",
+        "TF_QWEN4_ROUTED": "1",
+        "TF_QWEN4_RESIDENT_Q8": "1",
+        "TF_QWEN4_GPU_WARM": "1",
+        "TF_QWEN4_GPU_WARM_GAP_US": "1000",
+        "TF_QWEN4_EXPERT_SPLIT": "1",
+        "TF_QWEN4_EXPERT_FORECAST": "2",
+        "TF_QWEN4_EXPERT_FORECAST_SRC": "1",
+        "TF_QWEN4_TG32": "3",
+        "TF_QWEN4_MOE_SERIAL": "3",
+        "TF_QWEN4_MOE_SERIAL_T": "1",
+        "TF_QWEN4_SYSTEM": "You are running entirely on this iPhone through the TensorFold engine. You work offline and need no internet connection. The app reads your answers aloud when the user asks by voice.",
+        "TF_QWEN4_PREFILL_ROWS": "8"
+      },
+      "tokenLookup": {
+        "table": "token",
+        "row_source": "pread",
+        "row_calls": "71",
+        "row_bytes": "290816",
+        "row_ns": "183000",
+        "meta_views": "0",
+        "meta_row_bytes": "0",
+        "meta_view_ns": "0",
+        "convert_ns": "70000"
+      },
+      "pleLookup": {
+        "table": "ple",
+        "row_source": "pread",
+        "row_calls": "1136",
+        "row_bytes": "145408",
+        "row_ns": "1383000",
+        "meta_views": "2272",
+        "meta_row_bytes": "4544",
+        "meta_view_ns": "329000",
+        "convert_ns": "1902000"
+      },
+      "chatStats": {
+        "rc": "0",
+        "prompt_tokens": "71",
+        "prefill_s": "4.96",
+        "generated": "3",
+        "decode": "6.12",
+        "context": "75",
+        "ids_hash": "7db932a5b8eefc7f]"
+      },
+      "swapBefore": "total = 5120.00M  used = 4140.62M  free = 979.38M  (encrypted)",
+      "swapAfter": "total = 5120.00M  used = 4140.62M  free = 979.38M  (encrypted)",
+      "outputIds": [
+        332,
+        22,
+        332,
+        248046
+      ],
+      "reply": "**7**",
+      "peakFootprintBytes": 3226176320,
+      "maxResidentSetBytes": 2904604672,
+      "profileValid": true,
+      "traceSHA256": "e4ee9ca7c05aa04bc5a272fa05325374a9635cf532c216a3f270e0cb832e99aa",
+      "replayStatus": 0,
+      "replay": {
+        "batches": 480,
+        "distinct_keys": 4502,
+        "unique_demands": 12391,
+        "slots": {
+          "151": {
+            "lru_loads": 12391,
+            "optimal_loads": 11059
+          },
+          "227": {
+            "lru_loads": 12391,
+            "optimal_loads": 10296
+          },
+          "303": {
+            "lru_loads": 12391,
+            "optimal_loads": 9592
+          }
+        }
+      },
+      "routingTrace": "mac-qwen4-prefill-rows-8.trace.gz"
+    },
+    {
+      "requestedChunkRows": 4,
+      "status": 0,
+      "prefill": {
+        "rows": "71",
+        "kept": "71",
+        "chunk_rows": "4",
+        "wall_ns": "6673857000",
+        "expert_settled_calls": "27025",
+        "expert_settled_bytes": "23976345600",
+        "expert_misses": "10460",
+        "expert_demand_read_ns": "2162909000",
+        "expert_join_ns": "254000"
+      },
+      "cache": {
+        "slots": "151",
+        "slab_mb": "254.8",
+        "expert_kb": "1728.0",
+        "requested_mb": "256",
+        "split_runs": "4",
+        "readers": "8",
+        "policy": "lfu",
+        "nocache": "1",
+        "thread_qos": "1",
+        "forecast_min": "20",
+        "forecast_src": "mixer",
+        "ahead_join": "0",
+        "ahead_hostk": "0",
+        "ahead_qos": "0"
+      },
+      "memoryConfig": {
+        "streams": "1",
+        "capacity": "2048",
+        "window": "16",
+        "rows": "16",
+        "weights_mb": "2631.9",
+        "scratch_mb": "36.3",
+        "state_per_stream_mb": "230.9",
+        "kv_mb": "46.3",
+        "frame_mb": "61.55",
+        "logits_mb": "0.47",
+        "device_mb": "2899.6"
+      },
+      "residentQ8": {
+        "matrices": "425",
+        "q8_mb": "2317.8",
+        "placed_mb": "2631.9"
+      },
+      "wholeSessionCache": {
+        "demands": "840",
+        "keys": "23680",
+        "unique": "15414",
+        "misses": "11014",
+        "hit_rate": "0.2855",
+        "evictions": "14187",
+        "held": "151/151",
+        "read_mb": "24195.4",
+        "reads": "28601",
+        "forecasts": "819",
+        "forecast_reads": "3324",
+        "forecast_cancelled": "0",
+        "forecast_used": "2816",
+        "forecast_late": "0",
+        "forecast_wasted": "508"
+      },
+      "chunkStarts": [
+        {
+          "offset": "0",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "4",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "8",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "12",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "16",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "20",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "24",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "28",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "32",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "36",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "40",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "44",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "48",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "52",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "56",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "60",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "64",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "68",
+          "rows": "3",
+          "total": "71"
+        }
+      ],
+      "chunkCompleted": [
+        {
+          "offset": "0",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "4",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "8",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "12",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "16",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "20",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "24",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "28",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "32",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "36",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "40",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "44",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "48",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "52",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "56",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "60",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "64",
+          "rows": "4",
+          "total": "71"
+        },
+        {
+          "offset": "68",
+          "rows": "3",
+          "total": "71"
+        }
+      ],
+      "settings": {
+        "TF_QWEN4_LAZY_MAPS": "1",
+        "TF_QWEN4_NOCACHE": "1",
+        "TF_QWEN4_CHECK_CONTEXT": "2048",
+        "TF_QWEN4_EXPERT_CACHE_MB": "256",
+        "TF_QWEN4_PREFILL_IO": "1",
+        "TF_QWEN4_PREFILL_CHUNK_LOG": "1",
+        "TF_QWEN4_MEM_REPORT": "1",
+        "TF_QWEN4_ROUTED": "1",
+        "TF_QWEN4_RESIDENT_Q8": "1",
+        "TF_QWEN4_GPU_WARM": "1",
+        "TF_QWEN4_GPU_WARM_GAP_US": "1000",
+        "TF_QWEN4_EXPERT_SPLIT": "1",
+        "TF_QWEN4_EXPERT_FORECAST": "2",
+        "TF_QWEN4_EXPERT_FORECAST_SRC": "1",
+        "TF_QWEN4_TG32": "3",
+        "TF_QWEN4_MOE_SERIAL": "3",
+        "TF_QWEN4_MOE_SERIAL_T": "1",
+        "TF_QWEN4_SYSTEM": "You are running entirely on this iPhone through the TensorFold engine. You work offline and need no internet connection. The app reads your answers aloud when the user asks by voice.",
+        "TF_QWEN4_PREFILL_ROWS": "4"
+      },
+      "tokenLookup": {
+        "table": "token",
+        "row_source": "pread",
+        "row_calls": "71",
+        "row_bytes": "290816",
+        "row_ns": "241000",
+        "meta_views": "0",
+        "meta_row_bytes": "0",
+        "meta_view_ns": "0",
+        "convert_ns": "78000"
+      },
+      "pleLookup": {
+        "table": "ple",
+        "row_source": "pread",
+        "row_calls": "1136",
+        "row_bytes": "145408",
+        "row_ns": "1485000",
+        "meta_views": "2272",
+        "meta_row_bytes": "4544",
+        "meta_view_ns": "353000",
+        "convert_ns": "1950000"
+      },
+      "chatStats": {
+        "rc": "0",
+        "prompt_tokens": "71",
+        "prefill_s": "6.67",
+        "generated": "3",
+        "decode": "6.44",
+        "context": "75",
+        "ids_hash": "7db932a5b8eefc7f]"
+      },
+      "swapBefore": "total = 5120.00M  used = 4140.62M  free = 979.38M  (encrypted)",
+      "swapAfter": "total = 5120.00M  used = 4140.62M  free = 979.38M  (encrypted)",
+      "outputIds": [
+        332,
+        22,
+        332,
+        248046
+      ],
+      "reply": "**7**",
+      "peakFootprintBytes": 3227257736,
+      "maxResidentSetBytes": 2905636864,
+      "profileValid": true,
+      "traceSHA256": "0b5ca39f7ee709453172aa5691c83fc1caee6c699ebcd6353b5dfee99ab2be7a",
+      "replayStatus": 0,
+      "replay": {
+        "batches": 840,
+        "distinct_keys": 4502,
+        "unique_demands": 15414,
+        "slots": {
+          "151": {
+            "lru_loads": 15414,
+            "optimal_loads": 12799
+          },
+          "227": {
+            "lru_loads": 15414,
+            "optimal_loads": 11376
+          },
+          "303": {
+            "lru_loads": 15414,
+            "optimal_loads": 10041
+          }
+        }
+      },
+      "routingTrace": "mac-qwen4-prefill-rows-4.trace.gz"
+    }
+  ],
+  "identicalOutputIds": true,
+  "identicalPerLayerRoutingOrder": true,
+  "excludedDiagnostics": [
+    {
+      "status": 1,
+      "stage": "open",
+      "reason": "The Mac base arrived without the manifest-declared tokenizer alias. A read-only symlink view resolved the issue."
+    },
+    {
+      "status": 0,
+      "stage": "prefill",
+      "reason": "A pilot used bare engine defaults instead of the phone's explicit resident Q8 and mixer forecast settings. It is excluded from matched results."
+    }
+  ]
+}
