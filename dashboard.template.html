@@ -8,14 +8,15 @@
 .prefix-plot th:first-child{width:24%}.prefix-plot td small,.prefix-stage{display:block;color:var(--muted);font-size:.76rem}
 .prefix-meter{height:6px;margin:4px 0;background:#edf0ed}.prefix-fill{display:block;height:100%;background:#677675}
 .prefix-fill.reuse{background:var(--green)}.prefix-plot caption{text-align:left;color:var(--muted);font-size:.85rem}
+.checkpoint-list th:first-child{width:36%}.checkpoint-list td,.checkpoint-list th{font-size:.875rem}.checkpoint-list h3{font-size:1.15rem}.checkpoint-list caption{padding-bottom:.5rem}
 </style><header><div class="meta">Local inference</div><h1>Benchmark notebook</h1><p>Instruction following and generation speed on iPhone 14 Pro and M1 Pro.</p></header>
 <main><nav aria-label="Notebook views"><a href="#overview">Quality vs speed</a><a href="#iterations">Iterations</a><a href="#changes">Change log</a></nav>
-<section id="overview"><p>Each numbered checkpoint is a nine-turn Multi-IF pilot. Move right for more replies that met every instruction, or up for faster generation.</p><div class="devices" id="comparison"></div></section>
+<section id="overview"><p>Compare iPhone optimization runs in the first table. Each numbered point in the quality plots represents a nine-turn Multi-IF pilot.</p><div class="devices" id="comparison"></div></section>
 <section id="iterations" hidden><div class="devices" id="charts"></div></section>
 <section id="changes" hidden><h2>Change log</h2><div id="logs"></div></section></main>
 <template id="device-chart"><section class="device-panel"><h2></h2><div class="filters"><label>Workload<select data-ref="workload"></select></label><label>Metric<select data-ref="metric"></select></label></div><div class="plot" aria-live="polite"><h3 data-ref="plotTitle"></h3><p class="sub" data-ref="caption"></p><div data-ref="trend"></div><div data-ref="bars"></div></div></section></template><footer><a href="https://github.com/techmore/local-llm-benchmarks">Benchmark repository</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/research.md">Research register</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/progress.jsonl">Machine-readable log</a></footer>
 <script type="application/json" id="evidence">DATA_PLACEHOLDER</script><script>
-const {events,metrics,prefixTrial}=JSON.parse(document.querySelector('#evidence').textContent);
+const {events,metrics,prefixTrial,prefixPlus}=JSON.parse(document.querySelector('#evidence').textContent);
 
 const unique=items=>Array.from(new Set(items));
 const node=(tag,text,cls)=>{const a=document.createElement(tag);if(text!==undefined)a.textContent=text;if(cls)a.className=cls;return a};
@@ -92,61 +93,128 @@ function prefixPlot(panel) {
  const heading = node('h3','System-prefix reuse on iPhone');
  heading.id = 'prefix-heading';
  box.append(heading);
+ const picker = node('select'), pickerLabel = node('label','Comparison');
+ options(picker,[['previous','Control vs. prefix only'],['plus','Prefix only vs. prefix plus']]);
+ picker.value = prefixPlus ? 'plus' : 'previous';
+ pickerLabel.append(picker);
+ box.append(pickerLabel);
+ const display = node('div');
+ box.append(display);
+ function draw() {
+  display.replaceChildren();
+  const plus = picker.value === 'plus';
+  const trial = plus ? prefixPlus : prefixTrial;
+  const arms = plus ? [['snapshot','Prefix only'],['plus','Prefix plus']] : [['control','Control'],['snapshot','Prefix reuse']];
+  const plotArms = trial?.arms ?? (plus && prefixTrial?.arms.snapshot ? {snapshot:prefixTrial.arms.snapshot} : {});
+  const table = document.createElement('table');
+  table.createCaption().textContent = plus
+   ? 'Native prefill in seconds. The earlier prefix-only run and the new trial both used 16-row chunks. Prefix plus disabled speculative next-layer expert routing during multirow prefill.'
+   : 'Native prefill time in seconds. Shorter bars indicate less time processing the prompt.';
+  const head = table.createTHead().insertRow();
+  for (const label of ['Stage',...arms.map(([,label])=>label)]) {
+   const th = node('th',label);
+   th.scope = 'col';
+   head.append(th);
+  }
+  const body = table.createTBody();
+  const maximum = Math.max(0,...Object.values(plotArms).flatMap(arm =>
+   Object.values(arm.stages).map(stage => stage.seconds).filter(Number.isFinite)));
+  const stages = [['Capture','Repeat sentence'],['Continued','Recall color'],['Fresh','Return digit'],['Fresh','Vietnamese greeting']];
+  stages.forEach(([name,prompt], index) => {
+   const row = body.insertRow(), label = node('th',(index+1)+' · '+name);
+   label.scope = 'row';
+   label.append(node('small',prompt,'prefix-stage'));
+   row.append(label);
+   for (const [arm] of arms) {
+    const cell = row.insertCell(), stage = plotArms[arm]?.stages[index+1];
+    if (Number.isFinite(stage?.seconds)) {
+     const track = node('div',undefined,'prefix-meter');
+     track.setAttribute('aria-hidden','true');
+     const bar = node('span',undefined,'prefix-fill'+(arm === arms[1][0] ? ' reuse' : ''));
+     bar.style.width = (maximum ? stage.seconds*100/maximum : 0)+'%';
+     track.append(bar);
+     const value = node('span',stage.seconds.toFixed(2)+' s');
+     value.title = stage.seconds+' seconds';
+     cell.append(value,track);
+    } else {
+     cell.append(node('span','Unmeasured'));
+    }
+    if (stage) cell.append(node('small','Thermal gate: '+(stage.verdict || 'unreported')));
+    if (arm === 'plus' && typeof stage?.ids_equal === 'boolean') {
+     cell.append(node('small',stage.ids_equal ? 'Token IDs matched' : 'Token IDs differed'));
+    }
+   }
+  });
+  display.append(table);
+  const status = node('p',undefined,'sub');
+  if (trial) {
+   status.textContent = arms.map(([name,label]) => {
+    const arm = trial.arms[name];
+    const outcome = arm?.clean === true ? 'clean' : arm?.clean === false ? 'did not clear the gate' : arm ? 'incomplete' : 'unmeasured';
+    return label+' '+outcome;
+   }).join(' · ')+'.';
+   if (trial.reason) status.append(' '+trial.reason);
+   const report = plus ? 'iphone14-prefix-plus' : 'iphone14-system-prefix';
+   display.append(status,source(report+'.md','Trial report'),' · ',source(report+'.json','Stage data'));
+  } else if (plus) {
+   display.append(node('p','Prefix-plus measurements are pending.','sub'),source('iphone14-system-prefix.md','Prefix-only measurements'));
+  } else {
+   status.textContent = 'No paired iPhone timings published. The earlier control preflight ended before the model opened.';
+   display.append(status,source('iphone14-system-prefix-preflight.md','Preflight report'));
+  }
+ }
+ picker.addEventListener('change',draw);
+ draw();
+ panel.append(box);
+}
+function iphoneCheckpoints(panel) {
+ const box = node('section',undefined,'prefix-plot checkpoint-list');
+ box.id = 'iphone-checkpoints';
+ const heading = node('h3','iPhone optimization checkpoints');
+ heading.id = 'iphone-checkpoints-title';
+ box.setAttribute('aria-labelledby',heading.id);
+ box.append(heading);
  const table = document.createElement('table');
- table.createCaption().textContent = 'Native prefill time in seconds. Shorter bars indicate less time processing the prompt.';
+ table.createCaption().textContent = 'Stage 3 starts a fresh chat and asks for one digit. Thermal gates and saved replies cover all four planned stages.';
  const head = table.createTHead().insertRow();
- const arms = [['control','Control'],['snapshot','Prefix reuse']];
- for (const label of ['Stage',...arms.map(([,label])=>label)]) {
-  const th = node('th',label);
+ for (const title of ['Configuration','Stage 3 prefill','Clean stages','Replies saved']) {
+  const th = node('th',title);
   th.scope = 'col';
   head.append(th);
  }
  const body = table.createTBody();
- const maximum = Math.max(0,...Object.values(prefixTrial?.arms ?? {}).flatMap(arm =>
-  Object.values(arm.stages).map(stage => stage.seconds).filter(Number.isFinite)));
- const stages = [['Capture','Repeat sentence'],['Continued','Recall color'],['Fresh','Return digit'],['Fresh','Vietnamese greeting']];
- stages.forEach(([name,prompt], index) => {
-  const row = body.insertRow(), label = node('th',(index+1)+' · '+name);
-  label.scope = 'row';
-  label.append(node('small',prompt,'prefix-stage'));
-  row.append(label);
-  for (const [arm] of arms) {
-   const cell = row.insertCell(), stage = prefixTrial?.arms[arm]?.stages[index+1];
-   if (Number.isFinite(stage?.seconds)) {
-    const track = node('div',undefined,'prefix-meter');
-    track.setAttribute('aria-hidden','true');
-    const bar = node('span',undefined,'prefix-fill'+(arm === 'snapshot' ? ' reuse' : ''));
-    bar.style.width = (maximum ? stage.seconds*100/maximum : 0)+'%';
-    track.append(bar);
-    cell.append(node('span',stage.seconds.toFixed(2)+' s'),track);
-   } else {
-    cell.append(node('span','Unmeasured'));
-   }
-   if (stage) cell.append(node('small','Thermal gate: '+(stage.verdict || 'unreported')));
-  }
- });
- box.append(table);
- const status = node('p',undefined,'sub');
- if (prefixTrial) {
-  status.textContent = arms.map(([name,label]) => {
-   const arm = prefixTrial.arms[name];
-   const outcome = arm?.clean === true ? 'clean' : arm?.clean === false ? 'did not clear the gate' : arm ? 'incomplete' : 'unmeasured';
-   return label+' '+outcome;
-  }).join(' · ')+'.';
-  if (prefixTrial.reason) status.append(' '+prefixTrial.reason);
-  box.append(status,source('iphone14-system-prefix.md','Trial report'),' · ',source('iphone14-system-prefix.json','Stage data'));
- } else {
-  status.textContent = 'No paired iPhone timings published. The earlier control preflight ended before the model opened.';
-  box.append(status,source('iphone14-system-prefix-preflight.md','Preflight report'));
+ const entries = [
+  ['Uncached Q8',prefixTrial?.arms.control,'iphone14-system-prefix.md'],
+  ['Q8 prefix reuse',prefixTrial?.arms.snapshot,'iphone14-system-prefix.md'],
+  ['Prefix reuse + forecast disabled',prefixPlus?.arms.plus,prefixPlus ? 'iphone14-prefix-plus.md' : 'iphone-quality.md']
+ ];
+ for (const [label,arm,report] of entries) {
+  const tr = body.insertRow(), th = node('th');
+  th.scope = 'row';
+  th.append(source(report,label));
+  tr.append(th);
+  const stages = Object.values(arm?.stages ?? {}), fresh = arm?.stages[3]?.seconds;
+  const first = tr.insertCell();
+  first.textContent = Number.isFinite(fresh) ? fresh.toFixed(2)+' s' : 'Unmeasured';
+  if (Number.isFinite(fresh)) first.title = fresh+' seconds';
+  tr.insertCell().textContent = arm ? stages.filter(s => s.verdict === 'clean').length+'/4' : 'Pending';
+  tr.insertCell().textContent = arm ? stages.filter(s => s.answered).length+'/4' : 'Pending';
  }
+ box.append(table);
+ const link = node('a','Link to these checkpoints');
+ link.href = '#iphone-checkpoints';
+ box.append(link);
  panel.append(box);
 }
+
 function comparison(device) {
  const panel = node('section', undefined, 'device-panel');
  panel.dataset.device = device;
  panel.id = device === devices[0] ? 'iphone' : 'm1-pro';
  panel.append(node('h2', device));
  document.querySelector('#comparison').append(panel);
+ if (device === devices[0]) iphoneCheckpoints(panel);
+ panel.append(node('h3','Multi-IF · nine-turn quality vs speed'));
  const svg = mark(panel, 'svg', {class:'scatter',viewBox:'0 0 470 268',role:'group','aria-label':device+' checkpoint plot'});
  const x = score => 60 + 380 * score / 100, y = speed => 210 - 165 * speed / ceiling;
  for (let i = 0; i <= 5; i++) {
@@ -188,6 +256,9 @@ function navigate() {
   const active = link.hash === '#'+view;
   document.querySelector(link.hash).hidden = !active;
   if (active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+ }
+ if (id === 'iphone' || id === 'iphone-checkpoints') {
+  requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }
 window.addEventListener('hashchange',navigate);

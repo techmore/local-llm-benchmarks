@@ -13,6 +13,19 @@ METRICS = {"first":"First text (s)", "prefill":"Prefill (tok/s)", "decode":"Deco
            "cooling_s":"Estimated between-turn cooling wait (s)",
            "content":"Content accuracy (%)", "hit":"Cache hits (%)", "reads":"Expert reads (GiB)"}
 
+def prefix_arm(arm):
+    stages = {}
+    for row in arm["stages"]:
+        turn = row["turn"]
+        if type(turn) != int or not 1 <= turn <= 4 or turn in stages:
+            raise ValueError("Invalid prefix-trial stage")
+        measured = row.get("prefillSeconds") if row.get("answered") is True else None
+        if measured is not None and (type(measured) not in (int, float) or not math.isfinite(measured) or measured < 0):
+            raise ValueError("Invalid prefix-trial prefill time")
+        stages[turn] = {"seconds": measured, "answered": row.get("answered") is True, "verdict": row.get("verdict")}
+    return {"clean": arm.get("clean"), "stages": stages}
+
+
 def prefix_trial(root):
     """Embed only iPhone prefill measurements and the matching thermal decisions."""
     path = root / "iphone14-system-prefix.json"
@@ -25,17 +38,27 @@ def prefix_trial(root):
     for name, arm in trial["arms"].items():
         if name not in ("control", "snapshot"):
             raise ValueError("Unexpected prefix-trial arm")
-        stages = {}
-        for row in arm["stages"]:
-            turn = row["turn"]
-            if type(turn) != int or not 1 <= turn <= 4 or turn in stages:
-                raise ValueError("Invalid prefix-trial stage")
-            measured = row.get("prefillSeconds") if row.get("answered") is True else None
-            if measured is not None and (type(measured) not in (int, float) or not math.isfinite(measured) or measured < 0):
-                raise ValueError("Invalid prefix-trial prefill time")
-            stages[turn] = {"seconds": measured, "verdict": row.get("verdict")}
-        arms[name] = {"clean": arm.get("clean"), "stages": stages}
+        arms[name] = prefix_arm(arm)
     return {"status": trial["status"], "reason": trial.get("stop_reason"), "arms": arms}
+
+
+def prefix_plus_trial(root):
+    path = root / "iphone14-prefix-plus.json"
+    if not path.is_file():
+        return None
+    candidate = json.loads(path.read_text())
+    if candidate["device"] != "iPhone 14 Pro" or candidate["reference"] != "iphone14-system-prefix-followup.json":
+        raise ValueError("Unexpected prefix-plus device or comparison reference")
+    reference = json.loads((root / candidate["reference"]).read_text())
+    arm = prefix_arm(candidate["arm"])
+    for match in candidate["comparison"]:
+        stage = arm["stages"].get(match["turn"])
+        if stage is None or stage["seconds"] is None or type(match["sampled_ids_equal"]) is not bool:
+            raise ValueError("Invalid prefix-plus parity comparison")
+        stage["ids_equal"] = match["sampled_ids_equal"]
+    return {"status": candidate["status"], "reason": candidate.get("stop_reason"),
+            "arms": {"snapshot": prefix_arm(reference["arm"]), "plus": arm}}
+
 
 
 def build():
@@ -54,7 +77,7 @@ def build():
                 if metric not in METRICS or not math.isfinite(value) or value < 0:
                     raise ValueError(f"Invalid {metric} observation")
     events.sort(key=lambda e:datetime.fromisoformat(e["published_at"]))
-    embedded = json.dumps({"events":events,"metrics":METRICS,"prefixTrial":prefix_trial(ROOT)},ensure_ascii=False).replace("<","\\u003c")
+    embedded = json.dumps({"events":events,"metrics":METRICS,"prefixTrial":prefix_trial(ROOT),"prefixPlus":prefix_plus_trial(ROOT)},ensure_ascii=False).replace("<","\\u003c")
     (ROOT/"docs/index.html").write_text((ROOT/"dashboard.template.html").read_text().replace("DATA_PLACEHOLDER",embedded))
 if __name__ == "__main__":
     build()
