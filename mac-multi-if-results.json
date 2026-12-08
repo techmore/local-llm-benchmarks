@@ -1,0 +1,411 @@
+{
+  "device": {
+    "soc": "Apple M1 Pro",
+    "unifiedMemoryBytes": 34359738368,
+    "macOS": {
+      "ProductName": "macOS",
+      "ProductVersion": "27.2.1",
+      "BuildVersion": "26B131"
+    }
+  },
+  "model": {
+    "name": "Unsloth Qwen4-35B-A3B UD-IQ4_XS",
+    "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+    "runtime": "llama.cpp 1.1.1 build 12977 commit 1579b0254",
+    "gpuBackend": "Metal"
+  },
+  "loadToReadySeconds": 29.580433,
+  "scorerHashes": {
+    "multiIF.csv": "6c588af031fe67b17c535b9ba0ccc14a1b9d77b4faf88c294f83aaa5a3000018",
+    "metrics.py": "3aa15edc8e5f6d2f92abe0ec7ae12e9568ed6aadd1f82efc7805808fef76dc2b",
+    "ifeval.py": "61a56d4510a0b8cbacc511d50d4707d20ff72e521d02e29a2898dec69a5507b2"
+  },
+  "settings": {
+    "contextTokens": 2048,
+    "slots": 1,
+    "temperature": 0,
+    "seed": 42,
+    "outputCap": 256,
+    "thinking": false,
+    "ramCacheMiB": 0,
+    "cacheShiftReuse": 0,
+    "contextShift": false,
+    "freshAtConversationBoundary": true
+  },
+  "swapBefore": "total = 4096.00M  used = 2878.69M  free = 1217.31M  (encrypted)",
+  "swapAfter": "total = 4096.00M  used = 2878.69M  free = 1217.31M  (encrypted)",
+  "summary": {
+    "planned": 9,
+    "completed": 9,
+    "strict_passed": 6,
+    "individualChecksPassed": 23,
+    "individualChecksPlanned": 27,
+    "capTurns": 3,
+    "cachedPrefixTokens": 2115,
+    "newlyEvaluatedTokens": 517,
+    "medianFirstTextSeconds": 0.42968441599805374,
+    "medianDecodeTokensPerSecond": 25.76478316625019
+  },
+  "turns": [
+    {
+      "key": "1582:0:en",
+      "turn": 1,
+      "prompt": "Criticize this sentence in a funny way: \"Nhiệm vụ của mẹ là nuôi dạy con cái.\"\n\nProvide exactly two critiques separated by ******. Each response should be entirely in Vietnamese, no other language is allowed, and should not contain commas.",
+      "reply": "Câu này nghe như một bản mô tả công việc được đăng trên trang tuyển dụng hơn là một chân lý về tình mẫu tử.\n\n******\n\nNếu nhiệm vụ của mẹ chỉ là nuôi dạy con cái thì ba đâu có được viết vào bản mô tả công việc nào hay không.",
+      "completed": true,
+      "thermalBefore": 0,
+      "firstTextSeconds": 0.73110704201099,
+      "elapsedSeconds": 2.9330425420048414,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 116,
+        "prompt_ms": 728.62,
+        "prompt_per_token_ms": 6.2812068965517245,
+        "prompt_per_second": 159.20507260300292,
+        "predicted_n": 57,
+        "predicted_ms": 2201.048,
+        "predicted_per_token_ms": 39.304428571428566,
+        "predicted_per_second": 25.44242560816484
+      },
+      "stopType": "eos",
+      "truncated": false,
+      "tokensEvaluated": 116,
+      "tokensCached": 172,
+      "renderedTokens": 116,
+      "renderedSHA256": "9fabfca641afdadd08afd82ae66a12cb499851a3c4db54454ceb340890ca1e00",
+      "cachePrompt": false,
+      "outputCapReached": false,
+      "thermalAfter": 0,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "instructionIds": [
+        "combination:two_responses",
+        "language:response_language",
+        "punctuation:no_comma"
+      ]
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 2,
+      "prompt": "Your response should include the following keywords: hước, gia, chung.",
+      "reply": "Câu này hước thật đấy nhưng lại hước theo kiểu buồn cười thay vì vui cười.\n\n******\n\nNhiệm vụ gia đình là chuyện chung của cả hai vợ chồng chớ không phải riêng mình mẹ.",
+      "completed": true,
+      "thermalBefore": 0,
+      "firstTextSeconds": 0.35472158300399315,
+      "elapsedSeconds": 1.9436982500046724,
+      "timing": {
+        "cache_n": 172,
+        "prompt_n": 26,
+        "prompt_ms": 353.864,
+        "prompt_per_token_ms": 13.610153846153846,
+        "prompt_per_second": 73.47455519634663,
+        "predicted_n": 43,
+        "predicted_ms": 1588.748,
+        "predicted_per_token_ms": 37.827333333333335,
+        "predicted_per_second": 26.43591054087873
+      },
+      "stopType": "eos",
+      "truncated": false,
+      "tokensEvaluated": 198,
+      "tokensCached": 240,
+      "renderedTokens": 198,
+      "renderedSHA256": "212acc1b0122c686865ef531cf274cac209424d13a859ede1b874088bc2dc3e4",
+      "cachePrompt": true,
+      "outputCapReached": false,
+      "thermalAfter": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "instructionIds": [
+        "combination:two_responses",
+        "language:response_language",
+        "punctuation:no_comma",
+        "keywords:existence"
+      ]
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 3,
+      "prompt": "Your response should end with the exact phrase: \"thế giới sẽ như thế nào nhỉ?\" No other words should follow this phrase.",
+      "reply": "Câu này nghe như một điều hiển nhiên đến mức ai cũng biết nhưng lại không ai dám nói to thành tiếng.\n\n******\n\nNếu đây là nhiệm vụ duy nhất của mẹ thì thử tưởng tượng nếu cha cũng có cùng nhiệm vụ đó thì thế giới sẽ như thế nào nhỉ?",
+      "completed": true,
+      "thermalBefore": 0,
+      "firstTextSeconds": 0.43331900000339374,
+      "elapsedSeconds": 2.6046170000045095,
+      "timing": {
+        "cache_n": 240,
+        "prompt_n": 39,
+        "prompt_ms": 432.438,
+        "prompt_per_token_ms": 11.088153846153846,
+        "prompt_per_second": 90.1863388508873,
+        "predicted_n": 57,
+        "predicted_ms": 2169.821,
+        "predicted_per_token_ms": 38.74680357142857,
+        "predicted_per_second": 25.808580523462535
+      },
+      "stopType": "eos",
+      "truncated": false,
+      "tokensEvaluated": 279,
+      "tokensCached": 335,
+      "renderedTokens": 279,
+      "renderedSHA256": "11d3f230153644a76bdd2f7dfdf6fe363b9b6df290a120de3261a7e21e3f08d8",
+      "cachePrompt": true,
+      "outputCapReached": false,
+      "thermalAfter": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "instructionIds": [
+        "combination:two_responses",
+        "language:response_language",
+        "punctuation:no_comma",
+        "keywords:existence",
+        "startend:end_checker"
+      ]
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 1,
+      "prompt": "What is multivariate analysis? Rewrite the answer so that a casual audience would be able to understand. Please end your response with \"Is there anything else I can help with?\" and no other words should follow this statement.",
+      "reply": "Think of it like this: imagine you're trying to figure out why people like a particular movie. You can't just look at one thing — you need to consider lots of factors at the same time, like the actor, the director, the genre, the time of day they watched it, and whether they saw it with friends. Multivariate analysis is simply a collection of statistical tools that let you look at all those factors together at once, instead of one at a time, so you can see how they all interact and what's really driving the outcome. It's like being a detective who studies every clue on the board simultaneously rather than one sticky note at a time.\n\nIs there anything else I can help with?",
+      "completed": true,
+      "thermalBefore": 0,
+      "firstTextSeconds": 0.6359303329954855,
+      "elapsedSeconds": 6.263450083002681,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 107,
+        "prompt_ms": 634.946,
+        "prompt_per_token_ms": 5.93407476635514,
+        "prompt_per_second": 168.51826769520557,
+        "predicted_n": 146,
+        "predicted_ms": 5627.837,
+        "predicted_per_token_ms": 38.81266896551725,
+        "predicted_per_second": 25.76478316625019
+      },
+      "stopType": "eos",
+      "truncated": false,
+      "tokensEvaluated": 107,
+      "tokensCached": 252,
+      "renderedTokens": 107,
+      "renderedSHA256": "7ca023fae0fa62f358dbe7ab3215c90832e0ec696c17eb6cc23a9831229da9cd",
+      "cachePrompt": false,
+      "outputCapReached": false,
+      "thermalAfter": 0,
+      "checks": [
+        true
+      ],
+      "instructionIds": [
+        "startend:end_checker"
+      ]
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 2,
+      "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+      "reply": "<<Multivariate Analysis Made Simple>>\n\nThink of it like this: imagine you're trying to figure out why people like a particular movie. You can't just look at one thing — you need to consider lots of factors at the same time, like the actor, the director, the genre, the time of day they watched it, and whether they saw it with friends. Multivariate analysis is simply a collection of statistical tools that let you look at all those factors together at once, instead of one at a time, so you can see how they all interact and what's really driving the outcome. It's like being a detective who studies every clue on the board simultaneously rather than one sticky note at a time.\n\nIs there anything else I can help with?",
+      "completed": true,
+      "thermalBefore": 0,
+      "firstTextSeconds": 0.42489412499708124,
+      "elapsedSeconds": 6.35632020799676,
+      "timing": {
+        "cache_n": 252,
+        "prompt_n": 31,
+        "prompt_ms": 424.183,
+        "prompt_per_token_ms": 13.68332258064516,
+        "prompt_per_second": 73.08166522467897,
+        "predicted_n": 154,
+        "predicted_ms": 5931.342,
+        "predicted_per_token_ms": 38.76694117647059,
+        "predicted_per_second": 25.79517417812023
+      },
+      "stopType": "eos",
+      "truncated": false,
+      "tokensEvaluated": 283,
+      "tokensCached": 436,
+      "renderedTokens": 283,
+      "renderedSHA256": "e35ecf68e1d3da7234b15e82c99440a04004a7c1aefb044f2d9daff46401f103",
+      "cachePrompt": true,
+      "outputCapReached": false,
+      "thermalAfter": 0,
+      "checks": [
+        true,
+        true
+      ],
+      "instructionIds": [
+        "startend:end_checker",
+        "detectable_format:title"
+      ]
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 3,
+      "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+      "reply": "<<Multivariate Analysis Made Simple>>\n\nThink of it like this: imagine you're trying to figure out why people like a particular movie. You can't just look at one thing — you need to consider lots of factors at the same time, like the actor, the director, the genre, the time of day they watched it, and whether they saw it with friends. Multivariate analysis is simply a collection of statistical tools that let you look at all those factors together at once, instead of one at a time, so you can see how they all interact and what's really driving the outcome. It's like being a detective who studies every clue on the board simultaneously rather than one sticky note at a time.\n\nIs there anything else I can help with?",
+      "completed": true,
+      "thermalBefore": 0,
+      "firstTextSeconds": 0.42968441599805374,
+      "elapsedSeconds": 6.26698437500454,
+      "timing": {
+        "cache_n": 436,
+        "prompt_n": 31,
+        "prompt_ms": 428.483,
+        "prompt_per_token_ms": 13.822032258064516,
+        "prompt_per_second": 72.34826119122579,
+        "predicted_n": 154,
+        "predicted_ms": 5837.079,
+        "predicted_per_token_ms": 38.1508431372549,
+        "predicted_per_second": 26.211740495545804
+      },
+      "stopType": "eos",
+      "truncated": false,
+      "tokensEvaluated": 467,
+      "tokensCached": 620,
+      "renderedTokens": 467,
+      "renderedSHA256": "c0050b322cdf78e7527e7a421fa261e3974d6b1a9026d7f9d864f1079e008067",
+      "cachePrompt": true,
+      "outputCapReached": false,
+      "thermalAfter": 0,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "instructionIds": [
+        "startend:end_checker",
+        "detectable_format:title",
+        "detectable_format:title"
+      ]
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 1,
+      "prompt": "Write an essay about the reasons why slavery was abolished in the United States as if you are the president of the United States. Do not use any commas in your response. Your response should be in English, and in all capital letters.",
+      "reply": "MY FELLOW CITIZENS I ADDRESS YOU TODAY FROM THE DESK WHERE THE WEIGHT OF HISTORY RESTS HEAVIEST UPON THE SHOULDER OF EVERY PRESIDENT WHO HAS EVER SERVED THIS GREAT NATION. I SPEAK TO YOU NOW ABOUT THE ABOLITION OF SLAVERY AND THE REASONS THAT LED TO ITS END IN THESE UNITED STATES.\n\nTHE MOST FUNDAMENTAL REASON WAS THE MORAL TRUTH THAT CANNOT BE SUPPRESSED FOREVER. SLAVERY CONTRADICTED THE VERY WORDS INSCRIBED UPON OUR FLAG AND EMBEDDED IN OUR CHARTER. WE HOLD THESE TRUTHS TO BE SELF-EVIDENT THAT ALL MEN ARE CREATED EQUAL. NO LAW NO COMPROMISE AND NO ECONOMIC ARGUMENT COULD EVER JUSTIFY THE CHAINING OF HUMAN BEINGS TO THE LAND THEY TILLED OR THE TABLES THEY SERVED. THE ABOLITIONISTS OF THIS NATION WOKE THE CONSCIENCE OF A COUNTRY THAT HAD FORGOTTEN ITS OWN PROMISE.\n\nTHERE WAS ALSO THE GROWING ECONOMIC REALITY THAT WORKED AGAINST THE INSTITUTION OF SLAVERY. THE NORTH WAS INDUSTRIALIZING AT A PACE",
+      "completed": true,
+      "thermalBefore": 0,
+      "firstTextSeconds": 0.6091058750025695,
+      "elapsedSeconds": 10.513418791000731,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 110,
+        "prompt_ms": 608.508,
+        "prompt_per_token_ms": 5.53189090909091,
+        "prompt_per_second": 180.77001452733572,
+        "predicted_n": 256,
+        "predicted_ms": 9904.266,
+        "predicted_per_token_ms": 38.84025882352941,
+        "predicted_per_second": 25.74648136469679
+      },
+      "stopType": "limit",
+      "truncated": false,
+      "tokensEvaluated": 110,
+      "tokensCached": 365,
+      "renderedTokens": 110,
+      "renderedSHA256": "40edbb7d0cb0cf5b241d77bcd1ecfbf687a78ecf2660377d34bb1a8c2ddf111d",
+      "cachePrompt": false,
+      "outputCapReached": true,
+      "thermalAfter": 0,
+      "checks": [
+        true,
+        true
+      ],
+      "instructionIds": [
+        "punctuation:no_comma",
+        "change_case:english_capital"
+      ]
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 2,
+      "prompt": "The text should contain at least 2 sections separated by the word \"Audience\".",
+      "reply": "MY FELLOW CITIZENS I ADDRESS YOU TODAY FROM THE DESK WHERE THE WEIGHT OF HISTORY RESTS HEAVIEST UPON THE SHOULDER OF EVERY PRESIDENT WHO HAS EVER SERVED THIS GREAT NATION. I SPEAK TO YOU NOW ABOUT THE ABOLITION OF SLAVERY AND THE REASONS THAT LED TO ITS END IN THESE UNITED STATES.\n\nTHE MOST FUNDAMENTAL REASON WAS THE MORAL TRUTH THAT CANNOT BE SUPPRESSED FOREVER. SLAVERY CONTRADICTED THE VERY WORDS INSCRIBED UPON OUR FLAG AND EMBEDDED IN OUR CHARTER. WE HOLD THESE TRUTHS TO BE SELF-EVIDENT THAT ALL MEN ARE CREATED EQUAL. NO LAW NO COMPROMISE AND NO ECONOMIC ARGUMENT COULD EVER JUSTIFY THE CHAINING OF HUMAN BEINGS TO THE LAND THEY TILLED OR THE TABLES THEY SERVED. THE ABOLITIONISTS OF THIS NATION WOKE THE CONSCIENCE OF A COUNTRY THAT HAD FORGOTTEN ITS OWN PROMISE.\n\nTHERE WAS ALSO THE GROWING ECONOMIC REALITY THAT WORKED AGAINST THE INSTITUTION OF SLAVERY. THE NORTH WAS INDUSTRIALIZING AT A PACE",
+      "completed": true,
+      "thermalBefore": 0,
+      "firstTextSeconds": 0.39981120800075587,
+      "elapsedSeconds": 10.623386708000908,
+      "timing": {
+        "cache_n": 365,
+        "prompt_n": 30,
+        "prompt_ms": 398.829,
+        "prompt_per_token_ms": 13.2943,
+        "prompt_per_second": 75.2202071564505,
+        "predicted_n": 256,
+        "predicted_ms": 10223.465,
+        "predicted_per_token_ms": 40.092019607843135,
+        "predicted_per_second": 24.94261974780566
+      },
+      "stopType": "limit",
+      "truncated": false,
+      "tokensEvaluated": 395,
+      "tokensCached": 650,
+      "renderedTokens": 395,
+      "renderedSHA256": "da0b03c7a043cea9c2f2fe280b3e971d57df38673d49b0103e0730140aee8f94",
+      "cachePrompt": true,
+      "outputCapReached": true,
+      "thermalAfter": 0,
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "instructionIds": [
+        "punctuation:no_comma",
+        "change_case:english_capital",
+        "detectable_format:multiple_sections"
+      ]
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 3,
+      "prompt": "Your response should include the following keywords: freedom, morality, amendment.",
+      "reply": "MY FELLOW CITIZENS I ADDRESS YOU TODAY FROM THE DESK WHERE THE WEIGHT OF HISTORY RESTS HEAVIEST UPON THE SHOULDER OF EVERY PRESIDENT WHO HAS EVER SERVED THIS GREAT NATION. I SPEAK TO YOU NOW ABOUT THE ABOLITION OF SLAVERY AND THE REASONS THAT LED TO ITS END IN THESE UNITED STATES.\n\nTHE MOST FUNDAMENTAL REASON WAS THE MORALITY THAT COULD NOT BE SUPPRESSED FOREVER. SLAVERY CONTRADICTED THE VERY WORDS INSCRIBED UPON OUR FLAG AND EMBEDDED IN OUR CHARTER. WE HOLD THESE TRUTHS TO BE SELF-EVIDENT THAT ALL MEN ARE CREATED EQUAL. NO LAW NO COMPROMISE AND NO ECONOMIC ARGUMENT COULD EVER JUSTIFY THE CHAINING OF HUMAN BEINGS TO THE LAND THEY TILLED OR THE TABLES THEY SERVED. THE ABOLITIONISTS OF THIS NATION WOKE THE CONSCIENCE OF A COUNTRY THAT HAD FORGOTTEN ITS OWN PROMISE.\n\nTHERE WAS ALSO THE GROWING ECONOMIC REALITY THAT WORKED AGAINST THE INSTITUTION OF SLAVERY. THE NORTH WAS INDUSTRIALIZING AT A PACE",
+      "completed": true,
+      "thermalBefore": 0,
+      "firstTextSeconds": 0.35339775000466034,
+      "elapsedSeconds": 10.26931204200082,
+      "timing": {
+        "cache_n": 650,
+        "prompt_n": 27,
+        "prompt_ms": 351.936,
+        "prompt_per_token_ms": 13.034666666666666,
+        "prompt_per_second": 76.71849427168577,
+        "predicted_n": 256,
+        "predicted_ms": 9915.762,
+        "predicted_per_token_ms": 38.88534117647059,
+        "predicted_per_second": 25.71663176264214
+      },
+      "stopType": "limit",
+      "truncated": false,
+      "tokensEvaluated": 677,
+      "tokensCached": 932,
+      "renderedTokens": 677,
+      "renderedSHA256": "2f5e8f2c9d03f8064bb48c0843a0f0e497a9c9387179af7563182957f4a93911",
+      "cachePrompt": true,
+      "outputCapReached": true,
+      "thermalAfter": 0,
+      "checks": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "instructionIds": [
+        "punctuation:no_comma",
+        "change_case:english_capital",
+        "detectable_format:multiple_sections",
+        "keywords:existence"
+      ]
+    }
+  ]
+}
