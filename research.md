@@ -47,3 +47,5 @@ The M5 data include three timed samples after warmup at each length, 8/8 synthet
 [Measured A16 expert-cache reads and hits](iphone14-expert-cache.md)
 
 [Independent M1 Pro reference on the six prespecified phone tasks](mac-phone-fixtures.md)
+
+[Mac browser first text and final replies from the iPhone](iphone14-shared-chat.md)

@@ -1,0 +1,209 @@
+{
+  "device": "iPhone 14 Pro",
+  "processor": "A16",
+  "runtime": "TensorFold",
+  "checkpoint": "RadixArk/Qwen4-35B-A3B-NVFP4@7d83fac3c8f038eebf69d6373e332853fb5001a7",
+  "requests": [
+    "Repeat exactly: The purple boat crossed the quiet lake.",
+    "What color was the boat? Reply with exactly two words: the color followed by boat."
+  ],
+  "binarySHA256": "60ef0efb78d47aebec7c59db1b94baff2be642bc818122ca16b6f7db16f8fba5",
+  "residentFormat": "Q8",
+  "contextLimit": 2048,
+  "expertCacheMiB": 256,
+  "runs": [
+    {
+      "order": 1,
+      "profile": "control",
+      "first_submit": "queued before launch",
+      "startup": [
+        {
+          "sinceLaunch": 0.0003984166660302435,
+          "optimized": false,
+          "freeBytes": 4283726176,
+          "thermal": 0,
+          "event": "open",
+          "lowPower": false
+        },
+        {
+          "sinceLaunch": 18.71131612499994,
+          "seconds": 18.446834333333754,
+          "event": "load",
+          "cacheMiB": 256,
+          "engineSeconds": 18.445378000000346,
+          "context": 2048
+        }
+      ],
+      "turns": [
+        {
+          "promptTokens": 74,
+          "engineQueueSeconds": 1.2708333088085055e-05,
+          "decodeSeconds": 5.881515999999465,
+          "sinceLaunch": 51.288412833332586,
+          "prefillSeconds": 26.684471000000485,
+          "continued": false,
+          "firstVisibleSeconds": 45.14865845833356,
+          "generatedTokens": 8,
+          "peakBytes": 3201945624,
+          "engineReadyAtDispatch": false,
+          "primed": false,
+          "turnSeconds": 51.02910579166655,
+          "thermal": 0,
+          "firstPieceSeconds": 45.14865379166622,
+          "turn": 1,
+          "submitted_relative_to_launch_command_s": -0.066,
+          "phone_dispatch_since_open_s": 0.2553654999992432,
+          "browser_first_visible_s": 52.57,
+          "browser_final_visible_s": 52.57,
+          "browser_first_was_preview": false,
+          "reply": "The purple boat crossed the quiet lake.",
+          "matched_case_insensitive": true
+        },
+        {
+          "peakBytes": 3203895344,
+          "thermal": 0,
+          "firstVisibleSeconds": 11.147440291666499,
+          "engineQueueSeconds": 2.1333333279471844e-05,
+          "continued": true,
+          "turnSeconds": 13.141150250000464,
+          "prefillSeconds": 11.142590999999811,
+          "generatedTokens": 2,
+          "firstPieceSeconds": 11.147012208333763,
+          "primed": false,
+          "promptTokens": 30,
+          "decodeSeconds": 1.9944139999997788,
+          "sinceLaunch": 72.99039720833298,
+          "engineReadyAtDispatch": true,
+          "turn": 2,
+          "submitted_relative_to_launch_command_s": 55.631,
+          "phone_dispatch_since_open_s": 59.844865374999245,
+          "browser_first_visible_s": 18.586,
+          "browser_final_visible_s": 18.586,
+          "browser_first_was_preview": false,
+          "reply": "Purple boat",
+          "matched_case_insensitive": true
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "profile": "candidate",
+      "first_submit": "queued before launch",
+      "startup": [
+        {
+          "optimized": true,
+          "lowPower": false,
+          "freeBytes": 4283693408,
+          "thermal": 0,
+          "event": "open",
+          "sinceLaunch": 0.00043020833345508436
+        },
+        {
+          "event": "load",
+          "context": 2048,
+          "sinceLaunch": 17.48165912500008,
+          "seconds": 17.365501666666205,
+          "cacheMiB": 256,
+          "engineSeconds": 17.36062099999981
+        },
+        {
+          "seconds": 11.79593179166659,
+          "prefillSeconds": 11.789381999999932,
+          "rc": 0,
+          "promptTokens": 33,
+          "event": "prime",
+          "sinceLaunch": 29.281839208332713
+        },
+        {
+          "event": "prime",
+          "sinceLaunch": 69.44752241666629,
+          "prefillSeconds": 2.5213119999998526,
+          "rc": 0,
+          "seconds": 2.522507333333124,
+          "promptTokens": 5
+        },
+        {
+          "prefillSeconds": 2.543720000000576,
+          "promptTokens": 5,
+          "seconds": 2.5463484166666603,
+          "sinceLaunch": 85.22866545833313,
+          "event": "prime",
+          "rc": 0
+        }
+      ],
+      "turns": [
+        {
+          "continued": false,
+          "promptTokens": 18,
+          "decodeSeconds": 29.984965999999986,
+          "prefillSeconds": 7.110867999999755,
+          "peakBytes": 3223490536,
+          "firstVisibleSeconds": 36.12749512499977,
+          "engineQueueSeconds": 29.015435958333,
+          "turnSeconds": 66.11218391666625,
+          "thermal": 1,
+          "sinceLaunch": 66.38098375000027,
+          "engineReadyAtDispatch": true,
+          "primed": true,
+          "firstPieceSeconds": 36.12749104166687,
+          "generatedTokens": 54,
+          "turn": 1,
+          "submitted_relative_to_launch_command_s": -0.153,
+          "phone_dispatch_since_open_s": 0.26503591666642023,
+          "browser_first_visible_s": 38.245,
+          "browser_final_visible_s": 68.24,
+          "browser_first_was_preview": true,
+          "reply": "I'm sorry, but I need to clarify something: I'm actually Qwen, created by Alibaba Cloud, and I'm not running on an iPhone. I'm a large language model designed to assist with a wide range of tasks. How can I help you today?",
+          "matched_case_insensitive": false
+        },
+        {
+          "thermal": 1,
+          "continued": true,
+          "engineQueueSeconds": 8.658333354105707e-05,
+          "turnSeconds": 12.565394916667174,
+          "generatedTokens": 2,
+          "decodeSeconds": 3.3741589999999633,
+          "promptTokens": 25,
+          "engineReadyAtDispatch": true,
+          "sinceLaunch": 82.54233020833271,
+          "prefillSeconds": 9.189175000000432,
+          "firstVisibleSeconds": 9.201501499999722,
+          "firstPieceSeconds": 9.2014987499997,
+          "peakBytes": 3223490536,
+          "primed": true,
+          "turn": 2,
+          "submitted_relative_to_launch_command_s": 71.144,
+          "phone_dispatch_since_open_s": 69.96296341666675,
+          "browser_first_visible_s": 10.257,
+          "browser_final_visible_s": 12.728,
+          "browser_first_was_preview": true,
+          "reply": "purple boat",
+          "matched_case_insensitive": true
+        }
+      ]
+    }
+  ],
+  "unfinished": [
+    {
+      "order": 3,
+      "profile": "candidate",
+      "first_submit": "45 s after launch command",
+      "submitted": 1,
+      "dispatched": 1,
+      "completed": 0,
+      "first_visible_s": 7.738,
+      "first_was_preview": true,
+      "final_visible_s": null,
+      "preview_chars_at_stop": 111,
+      "status": "Stopped before completion during investigation of reported app exits. No matched idle control."
+    },
+    {
+      "order": 4,
+      "profile": "control",
+      "first_submit": "45 s after launch command",
+      "submitted": 0,
+      "completed": 0,
+      "status": "Unrun"
+    }
+  ]
+}
