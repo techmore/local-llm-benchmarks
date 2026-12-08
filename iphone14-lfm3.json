@@ -1,0 +1,611 @@
+{
+  "device": "iPhone 14 Pro",
+  "chip": "A16 Bionic",
+  "model": "LiquidAI/LFM3-1.7B-GGUF",
+  "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+  "quant": "Q4_K_M",
+  "model_receipt": {
+    "bytes": 1099627808,
+    "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4"
+  },
+  "runtime": "llama.cpp b13083 (866dc60a3b378e4e40460cddd2fd59deb2e79205), Metal",
+  "signed_binary_sha256": "5efc423828b03679288805b8e238defd1fcc1d6fabc0aafc2ba8f4e80ba4800d",
+  "system_instruction": "Same fixed system text as Qwen iPhone trial",
+  "context": 2048,
+  "greedy": true,
+  "thinking": false,
+  "multi_if": {
+    "name": "multi",
+    "terminal": {
+      "completed": 8,
+      "reason": "ThermalReworkInRecovery"
+    },
+    "entry": {
+      "batteryState": 2,
+      "preflightSeconds": 0.000472542000352405,
+      "batteryFraction": 0.75,
+      "lowPower": false,
+      "thermal": 0
+    },
+    "wall_including_preflight_seconds": 69.26132545800101,
+    "load_seconds": 0.19001633300104004,
+    "thermal_stages": [
+      {
+        "recoverySeconds": 2.6749999960884452e-05,
+        "id": "1582:0:en/1",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.2550677499984886,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 2.8667000151472166e-05,
+        "id": "1582:0:en/2",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.12311558300098113,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 2.7999998565064743e-05,
+        "id": "1582:0:en/3",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.24806754200108116,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 1.804100065783132e-05,
+        "id": "2268:7:en/1",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.24752820800131303,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 2.6875000912696123e-05,
+        "id": "2268:7:en/2",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.11188037499960046,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 2.4834000214468688e-05,
+        "id": "2268:7:en/3",
+        "hotSecondsUpper": 0,
+        "endingThermal": 1,
+        "maximumThermal": 1,
+        "maxSampleGapSeconds": 0.10580066699913004,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 3.0416998924920335e-05,
+        "id": "3204:2:en/1",
+        "hotSecondsUpper": 0,
+        "endingThermal": 1,
+        "maximumThermal": 1,
+        "maxSampleGapSeconds": 0.24794754199865565,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 26.397993166998276,
+        "id": "3204:2:en/2",
+        "hotSecondsUpper": 30.172020833000715,
+        "endingThermal": 2,
+        "maximumThermal": 2,
+        "maxSampleGapSeconds": 0.25503849999950035,
+        "hotSecondsLower": 30.140456875000382
+      }
+    ],
+    "turns": [
+      {
+        "generatedTokens": 98,
+        "resetBefore": false,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 105,
+        "peakFootprintBytes": 183962448,
+        "turnSeconds": 3.538575791999392,
+        "prefillSeconds": 0.5932094170002529,
+        "rc": 0,
+        "id": "1582:0:en/1",
+        "maxGeneratedTokens": 256,
+        "firstTokenSeconds": 0.5944235419992765,
+        "decodeSeconds": 2.9453663749991392,
+        "termination": "eos",
+        "renderedPromptTokens": 105
+      },
+      {
+        "generatedTokens": 101,
+        "resetBefore": false,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 27,
+        "peakFootprintBytes": 175672144,
+        "turnSeconds": 3.129971291000402,
+        "prefillSeconds": 0.12508725000043341,
+        "rc": 0,
+        "id": "1582:0:en/2",
+        "maxGeneratedTokens": 256,
+        "firstTokenSeconds": 0.12597270800142724,
+        "decodeSeconds": 3.0048840409999684,
+        "termination": "eos",
+        "renderedPromptTokens": 230
+      },
+      {
+        "generatedTokens": 109,
+        "resetBefore": false,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 40,
+        "peakFootprintBytes": 175557456,
+        "turnSeconds": 3.525498459001028,
+        "prefillSeconds": 0.29240895899965835,
+        "rc": 0,
+        "id": "1582:0:en/3",
+        "maxGeneratedTokens": 256,
+        "firstTokenSeconds": 0.29274979200090456,
+        "decodeSeconds": 3.2330895000013697,
+        "termination": "eos",
+        "renderedPromptTokens": 371
+      },
+      {
+        "generatedTokens": 153,
+        "resetBefore": true,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 96,
+        "peakFootprintBytes": 175573840,
+        "turnSeconds": 4.862171709000904,
+        "prefillSeconds": 0.36550666699986323,
+        "rc": 0,
+        "id": "2268:7:en/1",
+        "maxGeneratedTokens": 256,
+        "firstTokenSeconds": 0.36617183400085196,
+        "decodeSeconds": 4.496665042001041,
+        "termination": "eos",
+        "renderedPromptTokens": 96
+      },
+      {
+        "generatedTokens": 162,
+        "resetBefore": false,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 31,
+        "peakFootprintBytes": 175639376,
+        "turnSeconds": 4.899279041001137,
+        "prefillSeconds": 0.11325812500035681,
+        "rc": 0,
+        "id": "2268:7:en/2",
+        "maxGeneratedTokens": 256,
+        "firstTokenSeconds": 0.11419266600023548,
+        "decodeSeconds": 4.78602091600078,
+        "termination": "eos",
+        "renderedPromptTokens": 280
+      },
+      {
+        "generatedTokens": 162,
+        "resetBefore": false,
+        "replayedHistory": false,
+        "thermalState": 1,
+        "completed": true,
+        "promptTokens": 31,
+        "peakFootprintBytes": 175639376,
+        "turnSeconds": 4.903199124999446,
+        "prefillSeconds": 0.10746695899979386,
+        "rc": 0,
+        "id": "2268:7:en/3",
+        "maxGeneratedTokens": 256,
+        "firstTokenSeconds": 0.10834900000008929,
+        "decodeSeconds": 4.795732165999652,
+        "termination": "eos",
+        "renderedPromptTokens": 473
+      },
+      {
+        "generatedTokens": 256,
+        "resetBefore": true,
+        "replayedHistory": false,
+        "thermalState": 1,
+        "completed": true,
+        "promptTokens": 99,
+        "peakFootprintBytes": 174295888,
+        "turnSeconds": 7.877662250000867,
+        "prefillSeconds": 0.3468699580007524,
+        "rc": 0,
+        "id": "3204:2:en/1",
+        "maxGeneratedTokens": 256,
+        "firstTokenSeconds": 0.3477485830007936,
+        "decodeSeconds": 7.530792292000115,
+        "termination": "length",
+        "renderedPromptTokens": 99
+      },
+      {
+        "generatedTokens": 256,
+        "resetBefore": false,
+        "replayedHistory": true,
+        "thermalState": 2,
+        "completed": true,
+        "promptTokens": 383,
+        "peakFootprintBytes": 173411152,
+        "turnSeconds": 8.62443379099932,
+        "prefillSeconds": 1.0369459159992402,
+        "rc": 0,
+        "id": "3204:2:en/2",
+        "maxGeneratedTokens": 256,
+        "firstTokenSeconds": 1.0378265830004239,
+        "decodeSeconds": 7.587487875000079,
+        "termination": "length",
+        "renderedPromptTokens": 383
+      }
+    ],
+    "grading": [
+      {
+        "key": "1582:0:en",
+        "turn": 1,
+        "completed": true,
+        "strict_checks": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "1582:0:en",
+        "turn": 2,
+        "completed": true,
+        "strict_checks": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "1582:0:en",
+        "turn": 3,
+        "completed": true,
+        "strict_checks": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "2268:7:en",
+        "turn": 1,
+        "completed": true,
+        "strict_checks": [
+          true
+        ]
+      },
+      {
+        "key": "2268:7:en",
+        "turn": 2,
+        "completed": true,
+        "strict_checks": [
+          true,
+          true
+        ]
+      },
+      {
+        "key": "2268:7:en",
+        "turn": 3,
+        "completed": true,
+        "strict_checks": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "key": "3204:2:en",
+        "turn": 1,
+        "completed": true,
+        "strict_checks": [
+          true,
+          true
+        ]
+      },
+      {
+        "key": "3204:2:en",
+        "turn": 2,
+        "completed": true,
+        "strict_checks": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "key": "3204:2:en",
+        "turn": 3,
+        "completed": false,
+        "strict_checks": null
+      }
+    ]
+  },
+  "capabilities": {
+    "name": "capabilities",
+    "terminal": {
+      "completed": 6,
+      "reason": "complete"
+    },
+    "entry": {
+      "batteryState": 2,
+      "preflightSeconds": 159.78130962499927,
+      "batteryFraction": 0.75,
+      "lowPower": false,
+      "thermal": 0
+    },
+    "wall_including_preflight_seconds": 199.34210129199892,
+    "load_seconds": 0.22075849999964703,
+    "thermal_stages": [
+      {
+        "recoverySeconds": 2.604099972813856e-05,
+        "id": "arithmetic-17",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.22564562499974272,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 2.5624998670537025e-05,
+        "id": "ordering-17",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.25008033300036914,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 2.2875001377542503e-05,
+        "id": "structured_filter-17",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.24632500000006985,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 2.5833000108832493e-05,
+        "id": "code_trace-17",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.25095491700085404,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 2.408299951639492e-05,
+        "id": "arithmetic-29",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.25161704199854285,
+        "hotSecondsLower": 0
+      },
+      {
+        "recoverySeconds": 30.197900999999547,
+        "id": "ordering-29",
+        "hotSecondsUpper": 0,
+        "endingThermal": 0,
+        "maximumThermal": 0,
+        "maxSampleGapSeconds": 0.2504419590004545,
+        "hotSecondsLower": 0
+      }
+    ],
+    "turns": [
+      {
+        "generatedTokens": 48,
+        "resetBefore": true,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 84,
+        "peakFootprintBytes": 140938040,
+        "turnSeconds": 1.638587125000413,
+        "prefillSeconds": 0.2591229170011502,
+        "rc": 0,
+        "id": "arithmetic-17",
+        "maxGeneratedTokens": 48,
+        "firstTokenSeconds": 0.2600235840000096,
+        "decodeSeconds": 1.3794642079992627,
+        "termination": "length",
+        "renderedPromptTokens": 84
+      },
+      {
+        "generatedTokens": 19,
+        "resetBefore": true,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 87,
+        "peakFootprintBytes": 140954424,
+        "turnSeconds": 0.8669288330002018,
+        "prefillSeconds": 0.27877233300023363,
+        "rc": 0,
+        "id": "ordering-17",
+        "maxGeneratedTokens": 48,
+        "firstTokenSeconds": 0.27977179200024693,
+        "decodeSeconds": 0.5881564999999682,
+        "termination": "eos",
+        "renderedPromptTokens": 87
+      },
+      {
+        "generatedTokens": 14,
+        "resetBefore": true,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 98,
+        "peakFootprintBytes": 141069112,
+        "turnSeconds": 0.7630244579995633,
+        "prefillSeconds": 0.34063229200000933,
+        "rc": 0,
+        "id": "structured_filter-17",
+        "maxGeneratedTokens": 48,
+        "firstTokenSeconds": 0.341702499999883,
+        "decodeSeconds": 0.422392165999554,
+        "termination": "eos",
+        "renderedPromptTokens": 98
+      },
+      {
+        "generatedTokens": 48,
+        "resetBefore": true,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 110,
+        "peakFootprintBytes": 134187832,
+        "turnSeconds": 1.7382395420008834,
+        "prefillSeconds": 0.34496595800010255,
+        "rc": 0,
+        "id": "code_trace-17",
+        "maxGeneratedTokens": 48,
+        "firstTokenSeconds": 0.34585066700128664,
+        "decodeSeconds": 1.3932735840007808,
+        "termination": "length",
+        "renderedPromptTokens": 110
+      },
+      {
+        "generatedTokens": 48,
+        "resetBefore": true,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 84,
+        "peakFootprintBytes": 131304248,
+        "turnSeconds": 1.6520390000005136,
+        "prefillSeconds": 0.2655750829999306,
+        "rc": 0,
+        "id": "arithmetic-29",
+        "maxGeneratedTokens": 48,
+        "firstTokenSeconds": 0.2665227080015029,
+        "decodeSeconds": 1.386463917000583,
+        "termination": "length",
+        "renderedPromptTokens": 84
+      },
+      {
+        "generatedTokens": 48,
+        "resetBefore": true,
+        "replayedHistory": false,
+        "thermalState": 0,
+        "completed": true,
+        "promptTokens": 86,
+        "peakFootprintBytes": 131304248,
+        "turnSeconds": 1.6506406669996068,
+        "prefillSeconds": 0.26539162500012026,
+        "rc": 0,
+        "id": "ordering-29",
+        "maxGeneratedTokens": 48,
+        "firstTokenSeconds": 0.2663339589998941,
+        "decodeSeconds": 1.3852490419994865,
+        "termination": "length",
+        "renderedPromptTokens": 86
+      }
+    ],
+    "grading": [
+      {
+        "id": "arithmetic-17",
+        "prompt": "A till has 53 credits. A clerk pays for 8 items at 5 credits each, then deposits 15 credits. Return only the final integer.",
+        "expected": 28,
+        "completed": true,
+        "reply": "We need to compute the final number of credits in the till after the clerk's actions.\n\nInitial credits: 53\n\nFirst, the clerk pays for 8 items at 5 credits each.\nCost for items = 8 * 5",
+        "exact": false,
+        "content": false,
+        "historical_qwen_exact": false,
+        "historical_qwen_content": false
+      },
+      {
+        "id": "ordering-17",
+        "prompt": "Order these four jobs. ash follows pine. fir precedes elm. elm precedes pine. Return only a JSON array of the job names from first to last.",
+        "expected": [
+          "fir",
+          "elm",
+          "pine",
+          "ash"
+        ],
+        "completed": true,
+        "reply": "[\n  \"ash\",\n  \"pine\",\n  \"fir\",\n  \"elm\"\n]",
+        "exact": false,
+        "content": false,
+        "historical_qwen_exact": false,
+        "historical_qwen_content": true
+      },
+      {
+        "id": "structured_filter-17",
+        "prompt": "Records [[\"fir\", 1], [\"elm\", 4], [\"pine\", 7], [\"ash\", 7]]. Select quantities strictly above 5. Return only a JSON array of the qualifying names sorted alphabetically.",
+        "expected": [
+          "ash",
+          "pine"
+        ],
+        "completed": true,
+        "reply": "[\n  \"elm\",\n  \"pine\",\n  \"ash\"\n]",
+        "exact": false,
+        "content": false,
+        "historical_qwen_exact": null,
+        "historical_qwen_content": null
+      },
+      {
+        "id": "code_trace-17",
+        "prompt": "What does this Python print? Return only the integer.\ns = 1\nfor n in [10, 7, 8, 3, 6]:\n    s = (s + n) * 2 if n % 2 else s - n\nprint(s)",
+        "expected": -24,
+        "completed": true,
+        "reply": "We need to compute the value of `s` after the loop.\n\nInitial `s = 1`.\n\nLoop over `n` in `[10, 7, 8, 3, 6]`.\n\nFor each `n`:\n",
+        "exact": false,
+        "content": false,
+        "historical_qwen_exact": null,
+        "historical_qwen_content": null
+      },
+      {
+        "id": "arithmetic-29",
+        "prompt": "A till has 55 credits. A clerk pays for 3 items at 5 credits each, then deposits 19 credits. Return only the final integer.",
+        "expected": 59,
+        "completed": true,
+        "reply": "55 - 3*5 + 19 = 55 - 15 + 19 = 59\n\nLet me double-check: The till starts with 55 credits. The clerk pays for 3 items at 5 credits each,",
+        "exact": false,
+        "content": false,
+        "historical_qwen_exact": null,
+        "historical_qwen_content": null
+      },
+      {
+        "id": "ordering-29",
+        "prompt": "Order these four jobs. pine follows ash. yew precedes fir. fir precedes ash. Return only a JSON array of the job names from first to last.",
+        "expected": [
+          "yew",
+          "fir",
+          "ash",
+          "pine"
+        ],
+        "completed": true,
+        "reply": "[\n  \"pine\",\n  \"ash\",\n  \"yew\",\n  \"fir\"\n]\n\nLet me verify the ordering logic:\n\n- \"pine follows ash\" → pine comes after ash → ash → pine\n- \"yew preced",
+        "exact": false,
+        "content": false,
+        "historical_qwen_exact": null,
+        "historical_qwen_content": null
+      }
+    ]
+  },
+  "setup_attempts": [
+    {
+      "phase": "app startup",
+      "terminal": "process exited before inference",
+      "cause": "iOS required a UIWindowScene lifecycle",
+      "scoreable_replies": 0
+    }
+  ]
+}

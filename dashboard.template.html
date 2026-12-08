@@ -216,6 +216,8 @@ function iphonePilotCard(box,event,id,label) {
  }
  if (event.model_reference) {
   const model = event.model_reference;
+  const decode = event.series.find(s => s.workload === 'Multi-IF · partial LFM3 iPhone pilot')?.metrics.decode;
+  if (Number.isFinite(decode)) section.append(node('p', decode.toFixed(2)+' tokens/s median decode across '+run.completed+' completed replies. '+run.strict_passed+' of those replies passed every instruction.'));
   section.append(node('p','Math and reasoning: '+model.capability_exact_passed+' exact answers across '+model.capability_planned+' planned prompts. '+model.capability_completed+' replies saved. Historical Qwen Q8 saved 2/6 replies, with 0 exact answers.'));
   section.append(node('p','Multi-IF instruction checks: '+model.individual_checks_passed+'/'+model.individual_checks_scored+' passed among scored checks.'));
   const baseline = events.find(e => e.report === 'iphone14-multi-if.md')?.series.find(s => s.workload === 'Multi-IF · sustained session')?.metrics.correct_per_min;
