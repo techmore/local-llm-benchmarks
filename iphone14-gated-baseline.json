@@ -1,0 +1,339 @@
+{
+  "arm": "baseline",
+  "device": "iPhone 14 Pro",
+  "binarySHA256": "d62bbdfbaf7b202a65e6a758cf8c7ec33b2b01076af83a3d75f33d6a0ef7ee8e",
+  "linkedEngineSHA256": "acaaa2987d1ba4bb76e4e79c405b091e0bbd2c3b884daa510f1c07c6b07bae05",
+  "checkpoint": {
+    "bytes": 46920402677,
+    "family": "qwen4",
+    "files": 26,
+    "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "revision": "7d83fac3c8f038eebf69d6373e332853fb5001a7"
+  },
+  "checkpointReceiptSHA256": "5ae2d346ec105fae720c6bb2817aba46ac7327a7d1a2570ee74851f33b50a912",
+  "configuration": {
+    "resident": "Q8",
+    "context": 2048,
+    "expertCacheMiB": 256,
+    "temperature": 0,
+    "system": "production iPhone system prompt",
+    "prefixPrime": false,
+    "prepack": false
+  },
+  "conditions_note": "Case and surface were unconfirmed for this run.",
+  "status": "clean",
+  "process_count": 1,
+  "engine_loads": 1,
+  "native_resets": 0,
+  "context_retries": 0,
+  "completed": 3,
+  "planned": 3,
+  "events": [
+    {
+      "freeBytes": 4283365728,
+      "event": "open",
+      "sinceLaunch": 0.0004291666664357763,
+      "optimized": true,
+      "lowPower": false,
+      "thermal": 0
+    },
+    {
+      "lowPower": false,
+      "batteryFraction": 0.20000000298023224,
+      "batteryState": 2,
+      "thermal": 0,
+      "event": "smokeConditions",
+      "sinceLaunch": 0.07363262499984558
+    },
+    {
+      "phase": "entry",
+      "turn": 1,
+      "thermal": 0,
+      "sinceLaunch": 0.07379920833318465,
+      "event": "stageThermalChange"
+    },
+    {
+      "sinceLaunch": 0.07404158333338273,
+      "turn": 1,
+      "event": "smokeReady"
+    },
+    {
+      "sinceLaunch": 0.07417487499969866,
+      "turn": 1,
+      "event": "smokeSubmit",
+      "thermal": 0
+    },
+    {
+      "context": 2048,
+      "seconds": 19.066029833333232,
+      "event": "load",
+      "sinceLaunch": 19.143860666667024,
+      "engineSeconds": 19.065067999999883,
+      "cacheMiB": 256
+    },
+    {
+      "sinceLaunch": 52.053031541666314,
+      "processStartToFirstTextSeconds": 46.48541593551636,
+      "event": "turn",
+      "engineQueueSeconds": 2.129166659869952e-05,
+      "firstPieceSeconds": 46.1902236666665,
+      "turnSeconds": 51.97665216666701,
+      "primed": false,
+      "engineReadyAtDispatch": false,
+      "peakBytes": 3201929216,
+      "prefillSeconds": 27.114120000001094,
+      "decodeSeconds": 5.7879419999990205,
+      "continued": false,
+      "generatedTokens": 8,
+      "promptTokens": 74,
+      "firstVisibleSeconds": 46.19051049999962,
+      "thermal": 0
+    },
+    {
+      "event": "smokeAnswer",
+      "sinceLaunch": 52.06318933333296,
+      "normalized": true,
+      "exact": true,
+      "turn": 1
+    },
+    {
+      "maximumThermal": 0,
+      "hotEpisodes": 0,
+      "sinceLaunch": 52.06394941666622,
+      "event": "stageThermal",
+      "hotSecondsUpper": 0,
+      "answered": true,
+      "samples": 119,
+      "hotSecondsLower": 0,
+      "verdict": "clean",
+      "recoverySeconds": 1.6666672308929265e-07,
+      "turn": 1,
+      "maxSampleGapSeconds": 0.5170577499993669,
+      "endingThermal": 0
+    },
+    {
+      "phase": "entry",
+      "event": "stageThermalChange",
+      "sinceLaunch": 52.06413012499979,
+      "thermal": 0,
+      "turn": 2
+    },
+    {
+      "event": "smokeReady",
+      "sinceLaunch": 52.06477316666678,
+      "turn": 2
+    },
+    {
+      "thermal": 0,
+      "event": "smokeSubmit",
+      "sinceLaunch": 52.06492208333293,
+      "turn": 2
+    },
+    {
+      "sinceLaunch": 64.95270729166623,
+      "processStartToFirstTextSeconds": 63.116621017456055,
+      "event": "turn",
+      "engineQueueSeconds": 1.0166666470468044e-05,
+      "firstPieceSeconds": 10.831964375000098,
+      "turnSeconds": 12.885405291666757,
+      "primed": false,
+      "engineReadyAtDispatch": true,
+      "peakBytes": 3207712768,
+      "prefillSeconds": 10.828786000000036,
+      "decodeSeconds": 2.054208000001381,
+      "continued": true,
+      "generatedTokens": 2,
+      "promptTokens": 30,
+      "firstVisibleSeconds": 10.831967874999464,
+      "thermal": 0
+    },
+    {
+      "turn": 2,
+      "event": "smokeAnswer",
+      "sinceLaunch": 64.96288483333319,
+      "exact": false,
+      "normalized": true
+    },
+    {
+      "maximumThermal": 0,
+      "hotEpisodes": 0,
+      "sinceLaunch": 64.96340324999983,
+      "event": "stageThermal",
+      "answered": true,
+      "hotSecondsLower": 0,
+      "samples": 35,
+      "hotSecondsUpper": 0,
+      "verdict": "clean",
+      "recoverySeconds": 1.2500004231696948e-07,
+      "turn": 2,
+      "maxSampleGapSeconds": 0.5171105833333058,
+      "endingThermal": 0
+    },
+    {
+      "turn": 3,
+      "event": "stageThermalChange",
+      "sinceLaunch": 64.96358262499962,
+      "phase": "entry",
+      "thermal": 0
+    },
+    {
+      "sinceLaunch": 64.96425412499957,
+      "turn": 3,
+      "event": "smokeReady"
+    },
+    {
+      "thermal": 0,
+      "turn": 3,
+      "sinceLaunch": 64.96440400000029,
+      "event": "smokeSubmit"
+    },
+    {
+      "sinceLaunch": 74.01479779166675,
+      "processStartToFirstTextSeconds": 72.85586905479431,
+      "event": "turn",
+      "engineQueueSeconds": 1.5874999917286914e-05,
+      "firstPieceSeconds": 7.671272083332951,
+      "turnSeconds": 9.047107999999753,
+      "primed": false,
+      "engineReadyAtDispatch": true,
+      "peakBytes": 3217395712,
+      "prefillSeconds": 7.667196000000331,
+      "decodeSeconds": 1.3772460000000137,
+      "continued": true,
+      "generatedTokens": 1,
+      "promptTokens": 20,
+      "firstVisibleSeconds": 7.671807333333163,
+      "thermal": 0
+    },
+    {
+      "event": "smokeAnswer",
+      "sinceLaunch": 74.02354987499984,
+      "normalized": true,
+      "exact": true,
+      "turn": 3
+    },
+    {
+      "maximumThermal": 0,
+      "hotEpisodes": 0,
+      "sinceLaunch": 104.43609437499981,
+      "event": "stageThermal",
+      "hotSecondsUpper": 0,
+      "hotSecondsLower": 0,
+      "samples": 145,
+      "answered": true,
+      "verdict": "clean",
+      "recoverySeconds": 30.410232833333794,
+      "turn": 3,
+      "maxSampleGapSeconds": 0.5186107500003345,
+      "endingThermal": 0
+    },
+    {
+      "turns": 3,
+      "threeClean": true,
+      "sinceLaunch": 104.43881383333337,
+      "event": "smokeComplete"
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "thermal": {
+        "maximumThermal": 0,
+        "hotEpisodes": 0,
+        "sinceLaunch": 52.06394941666622,
+        "event": "stageThermal",
+        "hotSecondsUpper": 0,
+        "answered": true,
+        "samples": 119,
+        "hotSecondsLower": 0,
+        "verdict": "clean",
+        "recoverySeconds": 1.6666672308929265e-07,
+        "turn": 1,
+        "maxSampleGapSeconds": 0.5170577499993669,
+        "endingThermal": 0
+      },
+      "prompt": "Repeat exactly: The purple boat crossed the quiet lake.",
+      "expected": "The purple boat crossed the quiet lake.",
+      "reply": "The purple boat crossed the quiet lake.",
+      "exact": true,
+      "normalized": true,
+      "approx_ready_to_first_s": 46.19284829166554,
+      "ready_to_saved_s": 51.989147749999574,
+      "submit_to_native_first_s": 46.19051049999962,
+      "process_birth_to_first_s": 46.48541593551636,
+      "prompt_tokens": 74,
+      "output_tokens": 8,
+      "prefill_s": 27.114120000001094,
+      "decode_s": 5.7879419999990205,
+      "continued": false,
+      "primed": false
+    },
+    {
+      "turn": 2,
+      "thermal": {
+        "maximumThermal": 0,
+        "hotEpisodes": 0,
+        "sinceLaunch": 64.96340324999983,
+        "event": "stageThermal",
+        "answered": true,
+        "hotSecondsLower": 0,
+        "samples": 35,
+        "hotSecondsUpper": 0,
+        "verdict": "clean",
+        "recoverySeconds": 1.2500004231696948e-07,
+        "turn": 2,
+        "maxSampleGapSeconds": 0.5171105833333058,
+        "endingThermal": 0
+      },
+      "prompt": "What color was the boat? Reply with exactly two words: the color followed by boat.",
+      "expected": "purple boat",
+      "reply": "Purple boat",
+      "exact": false,
+      "normalized": true,
+      "approx_ready_to_first_s": 10.834496708332154,
+      "ready_to_saved_s": 12.89811166666641,
+      "submit_to_native_first_s": 10.831967874999464,
+      "process_birth_to_first_s": 63.116621017456055,
+      "prompt_tokens": 30,
+      "output_tokens": 2,
+      "prefill_s": 10.828786000000036,
+      "decode_s": 2.054208000001381,
+      "continued": true,
+      "primed": false
+    },
+    {
+      "turn": 3,
+      "thermal": {
+        "maximumThermal": 0,
+        "hotEpisodes": 0,
+        "sinceLaunch": 104.43609437499981,
+        "event": "stageThermal",
+        "hotSecondsUpper": 0,
+        "hotSecondsLower": 0,
+        "samples": 145,
+        "answered": true,
+        "verdict": "clean",
+        "recoverySeconds": 30.410232833333794,
+        "turn": 3,
+        "maxSampleGapSeconds": 0.5186107500003345,
+        "endingThermal": 0
+      },
+      "prompt": "Reply with only the digit 7.",
+      "expected": "7",
+      "reply": "7",
+      "exact": true,
+      "normalized": true,
+      "approx_ready_to_first_s": 7.675243000000592,
+      "ready_to_saved_s": 9.059295750000274,
+      "submit_to_native_first_s": 7.671807333333163,
+      "process_birth_to_first_s": 72.85586905479431,
+      "prompt_tokens": 20,
+      "output_tokens": 1,
+      "prefill_s": 7.667196000000331,
+      "decode_s": 1.3772460000000137,
+      "continued": true,
+      "primed": false
+    }
+  ],
+  "app_commit": "f011f64"
+}
