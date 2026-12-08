@@ -60,8 +60,9 @@ const groups=unique(records().map(({r})=>r.workload));options(el('workload'),gro
  if(groups.includes(defaultWorkload))el('workload').value=defaultWorkload;
  el('workload').onchange=pickWorkload;el('metric').onchange=renderBars;pickWorkload();renderLog();
 }
-mountDevice('M1 Pro','Context sweep · 256 output');
 const pilot='Multi-IF · fixed English pilot';
-const hasPhonePilot=events.some(e=>e.device==='iPhone 14 Pro' && e.series.some(r=>r.workload===pilot));
-mountDevice('iPhone 14 Pro',hasPhonePilot ? pilot : 'Consecutive replies · one iPhone session');
+for(const [device, previousWorkload] of [['M1 Pro','Context sweep · 256 output'],['iPhone 14 Pro','Consecutive replies · one iPhone session']]){
+ const measured=events.some(e=>e.device===device && e.series.some(r=>r.workload===pilot));
+ mountDevice(device,measured ? pilot : previousWorkload);
+}
 </script></html>
