@@ -53,3 +53,9 @@ The M5 data include three timed samples after warmup at each length, 8/8 synthet
 [Standard multi-turn quality benchmark and pinned pilot](iphone-quality.md)
 
 [Three consecutive replies in one foreground iPhone session](iphone14-continuous.md)
+
+## Inkling 2 Mini comparison on the M1 Pro
+
+Thinking Machines describes Inkling 2 Mini as a multimodal mixture-of-experts model that accepts images and text and generates text. The fixed English Multi-IF pilot measures text instruction following across turns. An image-understanding comparison needs a separate image set and each model's vision component. Use one greedy reply per turn, the model's own chat template and the same user inputs, history policy, context limit and output cap. Report the runtime and quantization for each model. [Original model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [Fixed Multi-IF pilot](iphone-quality.md)
+
+The lotar Inkling recipe targets the RTX 5090 and RTX PRO 6000. It offers both raw inference and a serving layer that can sample and select among multiple answers. Compare the raw one-answer model first. A later consensus experiment should account for every candidate's tokens, latency and wall-clock cost. The recipe's separate prefill and decode measurements are relevant on Apple Silicon. Its NVIDIA kernel timings belong to the GPUs tested. [RTX recipe and benchmark harness](https://github.com/lotar/inkling-2-mini-rtx)
