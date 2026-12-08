@@ -2,6 +2,8 @@
 
 [Open the interactive benchmark notebook](https://techmore.github.io/local-llm-benchmarks/) · [Experiment log](progress.jsonl)
 
+The overview plots the share of nine Multi-IF replies meeting every instruction against median per-turn decode speed. Hover, focus, or tap a numbered checkpoint to inspect the configuration and evidence. The Iterations view includes prefill, first-token latency and other recorded metrics. The Change log records each experiment and its outcome.
+
 [Qwen 4 research register and prioritized device experiments](research.md)
 
 2021 MacBook Pro, Apple M1 Pro with 16 GPU cores and 32 GB of unified memory. macOS 27.2.1, connected to AC power.
