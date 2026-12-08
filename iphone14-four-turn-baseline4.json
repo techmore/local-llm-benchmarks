@@ -1,0 +1,474 @@
+{
+  "profile": "baseline4",
+  "status": "succeeded",
+  "verdict": "clean",
+  "completed": 4,
+  "planned": 4,
+  "events": [
+    {
+      "event": "open",
+      "freeBytes": 4271356112,
+      "lowPower": false,
+      "optimized": true,
+      "thermal": 0,
+      "trial_relative_s": -0.0016716249992896337
+    },
+    {
+      "batteryFraction": 0.3499999940395355,
+      "batteryState": 2,
+      "event": "smokeConditions",
+      "lowPower": false,
+      "thermal": 0,
+      "trial_relative_s": 0.0
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "entry",
+      "thermal": 0,
+      "turn": 1,
+      "trial_relative_s": 0.00039329166793322656
+    },
+    {
+      "event": "smokeReady",
+      "turn": 1,
+      "trial_relative_s": 0.001275250000617234
+    },
+    {
+      "event": "smokeSubmit",
+      "thermal": 0,
+      "turn": 1,
+      "trial_relative_s": 0.001595208334038034
+    },
+    {
+      "cacheMiB": 256,
+      "context": 2048,
+      "engineSeconds": 19.382454000000507,
+      "event": "load",
+      "seconds": 19.383879291666744,
+      "trial_relative_s": 19.394804458333965
+    },
+    {
+      "continued": false,
+      "decodeSeconds": 5.847858000000997,
+      "engineQueueSeconds": 2.1833333448739722e-05,
+      "engineReadyAtDispatch": false,
+      "event": "turn",
+      "firstPieceSeconds": 46.3180458333336,
+      "firstVisibleSeconds": 46.31804808333436,
+      "generatedTokens": 8,
+      "peakBytes": 3203502104,
+      "prefillSeconds": 26.905588999999964,
+      "primed": false,
+      "promptTokens": 74,
+      "thermal": 0,
+      "turnSeconds": 52.16493137500038,
+      "trial_relative_s": 52.171540458333766
+    },
+    {
+      "event": "smokeAnswer",
+      "exact": true,
+      "normalized": true,
+      "replySHA256": "fbc0bf56c99f83e684e09349dd7d67a8ef2938cfa5de004e70dabc32e2382e7b",
+      "turn": 1,
+      "trial_relative_s": 52.20430220833441
+    },
+    {
+      "answered": true,
+      "endingThermal": 0,
+      "event": "stageThermal",
+      "hotEpisodes": 0,
+      "hotSecondsLower": 0,
+      "hotSecondsUpper": 0,
+      "maxSampleGapSeconds": 0.5170618749998539,
+      "maximumThermal": 0,
+      "recoverySeconds": 1.2500095181167126e-07,
+      "samples": 120,
+      "turn": 1,
+      "verdict": "clean",
+      "trial_relative_s": 52.20487370833325
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "entry",
+      "thermal": 0,
+      "turn": 2,
+      "trial_relative_s": 52.2050390000004
+    },
+    {
+      "event": "smokeReady",
+      "turn": 2,
+      "trial_relative_s": 52.206038708332926
+    },
+    {
+      "event": "smokeSubmit",
+      "thermal": 0,
+      "turn": 2,
+      "trial_relative_s": 52.206179625000004
+    },
+    {
+      "continued": true,
+      "decodeSeconds": 2.7612219999991794,
+      "engineQueueSeconds": 2.4541666789446026e-05,
+      "engineReadyAtDispatch": true,
+      "event": "turn",
+      "firstPieceSeconds": 10.798084750000271,
+      "firstVisibleSeconds": 10.798092041666678,
+      "generatedTokens": 2,
+      "peakBytes": 3209973784,
+      "prefillSeconds": 10.79505700000118,
+      "primed": false,
+      "promptTokens": 30,
+      "thermal": 0,
+      "turnSeconds": 13.558466166665312,
+      "trial_relative_s": 65.7688275833334
+    },
+    {
+      "event": "smokeAnswer",
+      "exact": false,
+      "normalized": true,
+      "replySHA256": "22bffbe05428796413f413bb7b58516efa82e34149212bd6d2d8b2fe5e97189c",
+      "turn": 2,
+      "trial_relative_s": 65.77934841666683
+    },
+    {
+      "answered": true,
+      "endingThermal": 0,
+      "event": "stageThermal",
+      "hotEpisodes": 0,
+      "hotSecondsLower": 0,
+      "hotSecondsUpper": 0,
+      "maxSampleGapSeconds": 0.5168524166674615,
+      "maximumThermal": 0,
+      "recoverySeconds": 1.2500095181167126e-07,
+      "samples": 37,
+      "turn": 2,
+      "verdict": "clean",
+      "trial_relative_s": 65.7797706666679
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "entry",
+      "thermal": 0,
+      "turn": 3,
+      "trial_relative_s": 65.77994733333435
+    },
+    {
+      "event": "smokeReady",
+      "turn": 3,
+      "trial_relative_s": 65.78097787499973
+    },
+    {
+      "event": "smokeSubmit",
+      "thermal": 0,
+      "turn": 3,
+      "trial_relative_s": 65.78112087500085
+    },
+    {
+      "continued": true,
+      "decodeSeconds": 1.3965550000011717,
+      "engineQueueSeconds": 1.2124999557272531e-05,
+      "engineReadyAtDispatch": true,
+      "event": "turn",
+      "firstPieceSeconds": 7.7617182083340595,
+      "firstVisibleSeconds": 7.76172087499981,
+      "generatedTokens": 1,
+      "peakBytes": 3219083264,
+      "prefillSeconds": 7.758148999999321,
+      "primed": false,
+      "promptTokens": 20,
+      "thermal": 0,
+      "turnSeconds": 9.158160916667839,
+      "trial_relative_s": 74.94384208333395
+    },
+    {
+      "event": "smokeAnswer",
+      "exact": true,
+      "normalized": true,
+      "replySHA256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "turn": 3,
+      "trial_relative_s": 74.95423258333358
+    },
+    {
+      "answered": true,
+      "endingThermal": 0,
+      "event": "stageThermal",
+      "hotEpisodes": 0,
+      "hotSecondsLower": 0,
+      "hotSecondsUpper": 0,
+      "maxSampleGapSeconds": 0.5122837083326885,
+      "maximumThermal": 0,
+      "recoverySeconds": 1.6666672308929265e-07,
+      "samples": 27,
+      "turn": 3,
+      "verdict": "clean",
+      "trial_relative_s": 74.95474987499983
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "entry",
+      "thermal": 0,
+      "turn": 4,
+      "trial_relative_s": 74.95492204166658
+    },
+    {
+      "event": "smokeReady",
+      "turn": 4,
+      "trial_relative_s": 74.95571933333304
+    },
+    {
+      "event": "smokeSubmit",
+      "thermal": 0,
+      "turn": 4,
+      "trial_relative_s": 74.95586816666764
+    },
+    {
+      "event": "stageThermalChange",
+      "phase": "reply",
+      "thermal": 1,
+      "turn": 4,
+      "trial_relative_s": 85.71845974999997
+    },
+    {
+      "continued": true,
+      "decodeSeconds": 31.260062999999718,
+      "engineQueueSeconds": 1.3250000847619958e-05,
+      "engineReadyAtDispatch": true,
+      "event": "turn",
+      "firstPieceSeconds": 15.24786312499964,
+      "firstVisibleSeconds": 15.247866041667294,
+      "generatedTokens": 62,
+      "peakBytes": 3219083264,
+      "prefillSeconds": 15.243964000001142,
+      "primed": false,
+      "promptTokens": 42,
+      "thermal": 1,
+      "turnSeconds": 46.50776125000084,
+      "trial_relative_s": 121.46849970833318
+    },
+    {
+      "event": "smokeAnswer",
+      "hasBoat": true,
+      "hasLake": true,
+      "hasPurple": true,
+      "replySHA256": "be97188c31948ffe594db65c942651d8c5f7aa65d3db83c53552c90a353dd956",
+      "turn": 4,
+      "wordRange": true,
+      "words": 50,
+      "trial_relative_s": 121.48149395833389
+    },
+    {
+      "answered": true,
+      "endingThermal": 1,
+      "event": "stageThermal",
+      "hotEpisodes": 0,
+      "hotSecondsLower": 0,
+      "hotSecondsUpper": 0,
+      "maxSampleGapSeconds": 0.5158987083341344,
+      "maximumThermal": 1,
+      "recoverySeconds": 30.485505333332185,
+      "samples": 284,
+      "turn": 4,
+      "verdict": "clean",
+      "trial_relative_s": 151.969345708334
+    },
+    {
+      "event": "smokeComplete",
+      "fourClean": true,
+      "turns": 4,
+      "trial_relative_s": 151.97107545833387
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "ready_to_first_s": 46.32338191666713,
+      "submit_to_first_s": 46.32306195833371,
+      "ready_to_saved_s": 52.203026958333794,
+      "prefill_s": 26.905588999999964,
+      "fresh_tokens": 74,
+      "generated_tokens": 8,
+      "decode_s": 5.847858000000997,
+      "checks": {
+        "exact": true,
+        "normalized": true,
+        "replySHA256": "fbc0bf56c99f83e684e09349dd7d67a8ef2938cfa5de004e70dabc32e2382e7b"
+      },
+      "thermal": {
+        "answered": true,
+        "endingThermal": 0,
+        "hotEpisodes": 0,
+        "hotSecondsLower": 0,
+        "hotSecondsUpper": 0,
+        "maxSampleGapSeconds": 0.5170618749998539,
+        "maximumThermal": 0,
+        "recoverySeconds": 1.2500095181167126e-07,
+        "samples": 120,
+        "verdict": "clean"
+      },
+      "reply": "The purple boat crossed the quiet lake."
+    },
+    {
+      "turn": 2,
+      "ready_to_first_s": 10.802414750001844,
+      "submit_to_first_s": 10.802273833334766,
+      "ready_to_saved_s": 13.573309708333909,
+      "prefill_s": 10.79505700000118,
+      "fresh_tokens": 30,
+      "generated_tokens": 2,
+      "decode_s": 2.7612219999991794,
+      "checks": {
+        "exact": false,
+        "normalized": true,
+        "replySHA256": "22bffbe05428796413f413bb7b58516efa82e34149212bd6d2d8b2fe5e97189c"
+      },
+      "thermal": {
+        "answered": true,
+        "endingThermal": 0,
+        "hotEpisodes": 0,
+        "hotSecondsLower": 0,
+        "hotSecondsUpper": 0,
+        "maxSampleGapSeconds": 0.5168524166674615,
+        "maximumThermal": 0,
+        "recoverySeconds": 1.2500095181167126e-07,
+        "samples": 37,
+        "verdict": "clean"
+      },
+      "reply": "Purple boat"
+    },
+    {
+      "turn": 3,
+      "ready_to_first_s": 7.766424166666184,
+      "submit_to_first_s": 7.766281166665067,
+      "ready_to_saved_s": 9.173254708333843,
+      "prefill_s": 7.758148999999321,
+      "fresh_tokens": 20,
+      "generated_tokens": 1,
+      "decode_s": 1.3965550000011717,
+      "checks": {
+        "exact": true,
+        "normalized": true,
+        "replySHA256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+      },
+      "thermal": {
+        "answered": true,
+        "endingThermal": 0,
+        "hotEpisodes": 0,
+        "hotSecondsLower": 0,
+        "hotSecondsUpper": 0,
+        "maxSampleGapSeconds": 0.5122837083326885,
+        "maximumThermal": 0,
+        "recoverySeconds": 1.6666672308929265e-07,
+        "samples": 27,
+        "verdict": "clean"
+      },
+      "reply": "7"
+    },
+    {
+      "turn": 4,
+      "ready_to_first_s": 15.252885166666601,
+      "submit_to_first_s": 15.252736333331995,
+      "ready_to_saved_s": 46.52577462500085,
+      "prefill_s": 15.243964000001142,
+      "fresh_tokens": 42,
+      "generated_tokens": 62,
+      "decode_s": 31.260062999999718,
+      "checks": {
+        "hasBoat": true,
+        "hasLake": true,
+        "hasPurple": true,
+        "replySHA256": "be97188c31948ffe594db65c942651d8c5f7aa65d3db83c53552c90a353dd956",
+        "wordRange": true,
+        "words": 50
+      },
+      "thermal": {
+        "answered": true,
+        "endingThermal": 1,
+        "hotEpisodes": 0,
+        "hotSecondsLower": 0,
+        "hotSecondsUpper": 0,
+        "maxSampleGapSeconds": 0.5158987083341344,
+        "maximumThermal": 1,
+        "recoverySeconds": 30.485505333332185,
+        "samples": 284,
+        "verdict": "clean"
+      },
+      "reply": "The purple boat drifted silently across the quiet lake at dawn. Its violet hull reflected perfectly on the glassy water. A single oar rested inside. No one rowed it anywhere in particular. The boat simply existed, beautiful and unhurried, until the sun climbed high and the lake began to shimmer."
+    }
+  ],
+  "checkpoint": {
+    "bytes": 46920402677,
+    "family": "qwen4",
+    "files": 26,
+    "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "revision": "7d83fac3c8f038eebf69d6373e332853fb5001a7"
+  },
+  "binary_sha256": "5476f1a768e2721bd75334fc26d58c5f4efdb2121331d88bdeb1743db28c362a",
+  "configuration": {
+    "resident": "Q8",
+    "experts": "NVFP4",
+    "expert_cache_MiB": 256,
+    "context_tokens": 2048,
+    "temperature": 0,
+    "output_cap_tokens": 512,
+    "system_prompt": "production",
+    "prepack": false
+  },
+  "device": "iPhone 14 Pro",
+  "linked_engine_sha256": "acaaa2987d1ba4bb76e4e79c405b091e0bbd2c3b884daa510f1c07c6b07bae05",
+  "checkpoint_receipt_sha256": "5ae2d346ec105fae720c6bb2817aba46ac7327a7d1a2570ee74851f33b50a912",
+  "prior_attempts": [
+    {
+      "profile": "baseline4",
+      "status": "failed",
+      "verdict": "interrupted",
+      "completed": 0,
+      "planned": 4,
+      "events": [
+        {
+          "event": "open",
+          "freeBytes": 4272257232,
+          "lowPower": false,
+          "optimized": true,
+          "thermal": 0,
+          "trial_relative_s": -0.0009676249992480734
+        },
+        {
+          "batteryFraction": 0.25,
+          "batteryState": 2,
+          "event": "smokeConditions",
+          "lowPower": false,
+          "thermal": 0,
+          "trial_relative_s": 0.0
+        },
+        {
+          "event": "stageThermalChange",
+          "phase": "entry",
+          "thermal": 0,
+          "turn": 1,
+          "trial_relative_s": 0.00028916666633449495
+        },
+        {
+          "event": "smokeReady",
+          "turn": 1,
+          "trial_relative_s": 0.0007099583326635184
+        },
+        {
+          "event": "smokeSubmit",
+          "thermal": 0,
+          "turn": 1,
+          "trial_relative_s": 0.0009727916676638415
+        },
+        {
+          "cacheMiB": 256,
+          "context": 2048,
+          "engineSeconds": 18.20523300000059,
+          "event": "load",
+          "seconds": 18.20756683333275,
+          "trial_relative_s": 18.21795737499997
+        }
+      ],
+      "turns": [],
+      "reason": "iOS suspended app during first turn and later ended idle process following network move."
+    }
+  ]
+}
