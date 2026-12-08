@@ -26,7 +26,7 @@ header{padding-top:16px;padding-bottom:8px}header h1{font-size:clamp(1.65rem,3.6
 <section id="changes" hidden><h2>Change log</h2><div id="logs"></div></section></main>
 <template id="device-chart"><section class="device-panel"><h2></h2><div class="filters"><label>Workload<select data-ref="workload"></select></label><label>Metric<select data-ref="metric"></select></label></div><div class="plot" aria-live="polite"><h3 data-ref="plotTitle"></h3><p class="sub" data-ref="caption"></p><div data-ref="trend"></div><div data-ref="bars"></div></div></section></template><footer><a href="https://github.com/techmore/local-llm-benchmarks">Benchmark repository</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/research.md">Research register</a> · <a href="https://github.com/techmore/local-llm-benchmarks/blob/main/progress.jsonl">Machine-readable log</a></footer>
 <script type="application/json" id="evidence">DATA_PLACEHOLDER</script><script>
-const {events,metrics,prefixTrial,prefixPlus}=JSON.parse(document.querySelector('#evidence').textContent);
+const {events,metrics,prefixTrial,prefixPlus,pacedTrial}=JSON.parse(document.querySelector('#evidence').textContent);
 
 const unique=items=>Array.from(new Set(items));
 const node=(tag,text,cls)=>{const a=document.createElement(tag);if(text!==undefined)a.textContent=text;if(cls)a.className=cls;return a};
@@ -209,10 +209,12 @@ const iphoneRuns = [
   ['Q8 prefix reuse',prefixTrial?.arms.snapshot,'iphone14-system-prefix.md'],
   ['Prefix reuse + forecast disabled',prefixPlus?.arms.plus,prefixPlus ? 'iphone14-prefix-plus.md' : 'iphone-quality.md']
  ];
+if (pacedTrial) iphoneRuns.push(['Q8 prefix reuse + thermal pacing',pacedTrial.arm,'iphone14-paced-prefix.md']);
 function iphoneSpeedPlot(group) {
  const panel = node('section');
  panel.append(node('h3','Fresh-chat prefill · stage 3'));
- const svg = mark(panel,'svg',{class:'snapshot-graphic',viewBox:'0 0 440 250',role:'img','aria-labelledby':'prefill-snapshot-title prefill-snapshot-desc'});
+ const height = 49 + iphoneRuns.length*67;
+ const svg = mark(panel,'svg',{class:'snapshot-graphic',viewBox:'0 0 440 '+height,role:'img','aria-labelledby':'prefill-snapshot-title prefill-snapshot-desc'});
  mark(svg,'title',{id:'prefill-snapshot-title'},'Fresh-chat stage 3 prefill time on iPhone 14 Pro');
  const names = [];
  const maximum = Math.max(5,...iphoneRuns.map(([,arm]) => Math.ceil((arm?.stages[3]?.seconds || 0)/5)*5));
@@ -226,14 +228,32 @@ function iphoneSpeedPlot(group) {
   mark(svg,'text',{x:426,y,'text-anchor':'end',class:'value'},formatted);
   if (Number.isFinite(value)) {
    mark(svg,'rect',{x:14,y:y+8,width:412,height:8,rx:2,fill:'#e8eeea'});
-   mark(svg,'rect',{x:14,y:y+8,width:412*value/maximum,height:8,rx:2,fill:['#697b73','#086a53','#357e9a'][i]});
+   mark(svg,'rect',{x:14,y:y+8,width:412*value/maximum,height:8,rx:2,fill:['#697b73','#086a53','#357e9a','#854d89'][i]});
   }
   mark(svg,'text',{x:14,y:y+33,class:'note'},status);
  });
- mark(svg,'text',{x:14,y:236,class:'note'},'0 s');
- mark(svg,'text',{x:220,y:236,class:'note','text-anchor':'middle'},'Prefill time · lower is faster');
- mark(svg,'text',{x:426,y:236,class:'note','text-anchor':'end'},maximum+' s');
+ mark(svg,'text',{x:14,y:height-14,class:'note'},'0 s');
+ mark(svg,'text',{x:220,y:height-14,class:'note','text-anchor':'middle'},'Prefill time · lower is faster');
+ mark(svg,'text',{x:426,y:height-14,class:'note','text-anchor':'end'},maximum+' s');
  mark(svg,'desc',{id:'prefill-snapshot-desc'},names.join('. '));
+ if (pacedTrial) {
+  const match = pacedTrial.comparison.find(row=>row.turn===3);
+  const a = match?.reference_wait_inclusive_first_s, b = match?.candidate_wait_inclusive_first_s;
+  if (Number.isFinite(a) && Number.isFinite(b)) {
+   panel.append(node('p','Stage 3 time to first text including the wait: '+a.toFixed(2)+' s unpaced, '+b.toFixed(2)+' s paced.'));
+  }
+  const base = pacedTrial.reference_wall.after_nominal_s, paced = pacedTrial.candidate_wall.after_nominal_s;
+  if (Number.isFinite(base) && Number.isFinite(paced)) {
+   const note = node('p');
+   note.append(node('strong','Session after nominal start: '),base.toFixed(1)+' s unpaced, '+paced.toFixed(1)+' s paced.');
+   const measured = pacedTrial.comparison.filter(r => Number.isFinite(r.candidate_wait_inclusive_first_s));
+   if (measured.length) {
+    const worst = measured.reduce((a,b)=>a.candidate_wait_inclusive_first_s>=b.candidate_wait_inclusive_first_s?a:b);
+    note.append(' Longest paced first-text wait: '+worst.candidate_wait_inclusive_first_s.toFixed(1)+' s on stage '+worst.turn+'.');
+   }
+   panel.append(note);
+  }
+ }
  group.append(panel);
 }
 
@@ -269,6 +289,14 @@ function iphoneCheckpoints(panel) {
  const link = node('a','Link to these checkpoints');
  link.href = '#iphone-checkpoints';
  box.append(link);
+ if (pacedTrial) {
+  const format = value=> Number.isFinite(value) ? value.toFixed(1)+' s' : 'unmeasured';
+  const card=node('section',undefined,'pilot-result');
+  card.append(node('h4','Thermal pacing · four-stage trial'),node('p',pacedTrial.decision));
+  card.append(node('p','Session from initial request through terminal recovery: '+format(pacedTrial.reference_wall.including_preflight_s)+' unpaced, '+format(pacedTrial.candidate_wall.including_preflight_s)+' paced.','sub'));
+  card.append(source('iphone14-paced-prefix.md','Pacing results'),' · ',source('iphone-latency-priorities.md','Where reply time goes'));
+  box.append(card);
+ }
  iphoneQualitySummary(box);
  panel.append(box);
 }

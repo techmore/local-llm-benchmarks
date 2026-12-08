@@ -11,6 +11,7 @@ METRICS = {"first":"First text (s)", "prefill":"Prefill (tok/s)", "decode":"Deco
            "instruction_strict":"Instruction checks passed (%)", "completion":"Completion (%)",
            "completed_per_min":"Completed replies per minute", "correct_per_min":"Strictly correct replies per minute",
            "cooling_s":"Estimated between-turn cooling wait (s)",
+           "wait_inclusive_first_s":"First text including wait (s)", "ready_to_submit_s":"Wait before submission (s)",
            "content":"Content accuracy (%)", "hit":"Cache hits (%)", "reads":"Expert reads (GiB)"}
 
 def prefix_arm(arm):
@@ -61,6 +62,18 @@ def prefix_plus_trial(root):
 
 
 
+def paced_trial(root):
+    path = root / "iphone14-paced-prefix.json"
+    if not path.is_file():
+        return None
+    result = json.loads(path.read_text())
+    if result["device"] != "iPhone 14 Pro" or result["reference"] != "iphone14-system-prefix-followup.json":
+        raise ValueError("Unexpected paced-trial device or reference")
+    return {"arm": prefix_arm(result["arm"]), "comparison": result["comparison"],
+            "reference_wall": result["reference_wall"], "candidate_wall": result["candidate_wall"],
+            "decision": result["decision"]}
+
+
 def build():
     events = [json.loads(s) for s in (ROOT/"progress.jsonl").read_text().splitlines() if s.strip()]
     for event in events:
@@ -84,7 +97,7 @@ def build():
                 if metric not in METRICS or not math.isfinite(value) or value < 0:
                     raise ValueError(f"Invalid {metric} observation")
     events.sort(key=lambda e:datetime.fromisoformat(e["published_at"]))
-    embedded = json.dumps({"events":events,"metrics":METRICS,"prefixTrial":prefix_trial(ROOT),"prefixPlus":prefix_plus_trial(ROOT)},ensure_ascii=False).replace("<","\\u003c")
+    embedded = json.dumps({"events":events,"metrics":METRICS,"prefixTrial":prefix_trial(ROOT),"prefixPlus":prefix_plus_trial(ROOT),"pacedTrial":paced_trial(ROOT)},ensure_ascii=False).replace("<","\\u003c")
     (ROOT/"docs/index.html").write_text((ROOT/"dashboard.template.html").read_text().replace("DATA_PLACEHOLDER",embedded))
 if __name__ == "__main__":
     build()
