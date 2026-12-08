@@ -1,0 +1,102 @@
+{
+  "device": "iPhone 14 Pro",
+  "soc": "A16",
+  "workload": "Fresh-chat Q8 system-prefix comparison",
+  "eligible_start_state": "nominal",
+  "control_preflight_limit_s": 300,
+  "duration_s": 300.6178591666667,
+  "first_observed": "fair",
+  "last_observed": "fair",
+  "observation_count": 20,
+  "temperature_checks": [
+    {
+      "elapsed_s": 0.0,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 15.308,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 30.733,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 45.767,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 60.798,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 76.219,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 91.807,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 107.426,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 122.578,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 137.775,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 153.305,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 169.2,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 184.433,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 199.929,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 215.867,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 231.321,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 246.766,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 262.432,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 277.795,
+      "state": "fair"
+    },
+    {
+      "elapsed_s": 293.24,
+      "state": "fair"
+    }
+  ],
+  "model_opens": 0,
+  "control_replies": 0,
+  "candidate_replies": 0,
+  "result": "control_preflight_timed_out",
+  "meanings": {
+    "thermal_sample_interval": "approximately 15 seconds in private telemetry; the preflight checked once a second",
+    "candidate": "no candidate launch after the control preflight expired"
+  },
+  "restoration": "Original signed production app was restored; four saved messages, pinned checkpoint receipt/file inventory and verified Q8 sidecar size matched preflight."
+}
