@@ -1,0 +1,182 @@
+diff --git a/zig/qwen4_app_check.zig b/zig/qwen4_app_check.zig
+index ffbe86c..710963a 100644
+--- a/zig/qwen4_app_check.zig
++++ b/zig/qwen4_app_check.zig
+@@ -16,6 +16,7 @@ pub fn main(init: std.process.Init) !void {
+     const args = try init.minimal.args.toSlice(init.arena.allocator());
+     if (args.len < 2) return error.Usage;
+     const dir: [:0]const u8 = args[1];
++    if (args.len > 2 and std.mem.eql(u8, args[2], "prefix-check")) return prefixCheck(init, dir);
+     if (args.len > 2 and std.mem.eql(u8, args[2], "chat")) return chat(init, dir, if (args.len > 3) args[3] else null);
+     if (args.len > 3 and std.mem.eql(u8, args[2], "ask")) {
+         var open_stats: app.Stats = .{};
+@@ -113,3 +114,33 @@ fn chat(init: std.process.Init, dir: [:0]const u8, reference: ?[]const u8) !void
+     }
+     std.debug.print("\nREFERENCE {s}\n", .{if (all) "ALL MATCH" else "MISMATCH"});
+ }
++
++/// Match the control's complete sampled token IDs (including EOS), then exercise real cache hits.
++fn prefixCheck(init: std.process.Init, dir: [:0]const u8) !void {
++    var stats: app.Stats = .{};
++    const s = app.tf_qwen4_open(dir, 2048, &stats) orelse return error.Open;
++    defer app.tf_qwen4_close(s);
++    const eligible = s.prefix_ids;
++    if (eligible.len == 0) return error.NoSystemPrefix;
++    const prompts = [_][]const u8{
++        "Repeat exactly: The purple boat crossed the quiet lake.",
++        "What color was the boat? Reply with exactly two words: the color followed by boat.",
++        "Reply with only the digit 7.",
++        "Say hello in Vietnamese.",
++    };
++    var expected: [prompts.len][]const u32 = undefined;
++    var matches: usize = 0;
++    for (0..2) |phase| {
++        s.prefix_ids = if (phase == 0) &.{} else eligible;
++        for (prompts, 0..) |prompt, i| {
++            if (i != 1 and app.tf_qwen4_reset(s) != 0) return error.Reset;
++            try turn(s, prompt, 10);
++            if (phase == 0) expected[i] = try init.arena.allocator().dupe(u32, s.last_ids.items) else {
++                if (!std.mem.eql(u32, expected[i], s.last_ids.items)) return error.PrefixChangedTokens;
++                matches += 1;
++            }
++        }
++    }
++    if (s.prefix_hits != 2) return error.WrongPrefixHits;
++    std.debug.print("SYSTEM_PREFIX_PARITY prompts={d} exact={d} hits={d} prefix_tokens={d}\n", .{ prompts.len, matches, s.prefix_hits, eligible.len });
++}
+diff --git a/zig/qwen4_app_lib.zig b/zig/qwen4_app_lib.zig
+index 7a8a207..57209b8 100644
+--- a/zig/qwen4_app_lib.zig
++++ b/zig/qwen4_app_lib.zig
+@@ -9,6 +9,7 @@ const F = @import("qwen4").family;
+ const G = F.metal_gpu.Gpu(M);
+ const B = G.Storage;
+ const E = F.engine.Engine(G);
++const PrefixSnapshot = F.snapshot.Snapshot(B);
+ 
+ // On iOS this library is compiled against a std with the Zig 0.17 iOS Io.Threaded fix (zig/build/qwen4_app.zig).
+ 
+@@ -192,6 +193,10 @@ pub const Session = struct {
+     /// The last turn's prompt ids (fed this turn) and generated ids (the stop token included when sampled).
+     last_prompt: std.ArrayList(u32) = .empty,
+     last_ids: std.ArrayList(u32) = .empty,
++    prefix_ids: []const u32 = &.{},
++    prefix_key: [32]u8 = @splat(0),
++    prefix_snapshot: ?PrefixSnapshot = null,
++    prefix_hits: usize = 0,
+     rng: u64,
+ };
+ 
+@@ -278,6 +283,12 @@ fn openSession(dir: []const u8, context: usize, stats: *Stats) !*Session {
+     };
+     errdefer s.e.close() catch {};
+     s.slot = try s.e.lease();
++    if (std.c.getenv("TF_QWEN4_SYSTEM_PREFIX")) |v| {
++        if (std.mem.eql(u8, std.mem.span(v), "1") and s.system.len > 0) {
++            s.prefix_ids = fixedPrefix(s) catch &.{};
++            std.crypto.hash.sha2.Sha256.hash(std.mem.sliceAsBytes(s.prefix_ids), &s.prefix_key, .{});
++        }
++    }
+     stats.load_seconds = now() - t0;
+     return s;
+ }
+@@ -415,6 +426,64 @@ fn prefill(s: *Session, ids: []const u32) !void {
+     }
+ }
+ 
++/// Render a synthetic user opening. Keep whole prefill blocks only so the uncached GPU
++/// operations have exactly the same shapes as a normal full render. No user text is saved.
++fn fixedPrefix(s: *Session) ![]const u32 {
++    var arena = std.heap.ArenaAllocator.init(s.a);
++    defer arena.deinit();
++    const a = arena.allocator();
++    var stand_in = [_]u8{'x'};
++    try s.history.append(s.a, .{ .role = "user", .content = &stand_in });
++    defer _ = s.history.pop();
++    var starts: []usize = &.{};
++    const rendered = try renderStarts(s, a, &starts);
++    if (starts.len == 0 or rendered.spans.len == 0) return &.{};
++    const user = rendered.spans[rendered.spans.len - 1];
++    if (user[0] < starts[starts.len - 1] or !std.mem.eql(u8, rendered.s[user[0]..user[1]], &stand_in)) return &.{};
++    const ids = try encodeRange(s, a, rendered, 0, user[0]);
++    const n = @min(ids.len / 16 * 16, s.context / 16 * 16);
++    return s.arena.allocator().dupe(u32, ids[0..n]);
++}
++
++/// Return the number of model rows actually forwarded. Cache misses and allocation refusal
++/// preserve the original computation. K/V, GDN and PLE state are owned by this one loaded engine.
++fn prefillChat(s: *Session, ids: []const u32, fresh: bool) !usize {
++    const n = s.prefix_ids.len;
++    if (!fresh or n == 0 or ids.len <= n or !std.mem.startsWith(u32, ids, s.prefix_ids)) {
++        try prefill(s, ids);
++        return ids.len;
++    }
++    if (s.prefix_snapshot) |*saved| {
++        saved.restore(&s.slot.state, s.prefix_key) catch {
++            // Restore may have written part of the destination. Start again on a clean slot.
++            try resetStream(s);
++            try prefill(s, ids);
++            return ids.len;
++        };
++        try s.b.drain();
++        try prefill(s, ids[n..]);
++        s.prefix_hits += 1;
++        std.debug.print("QWEN4_SYSTEM_PREFIX restored={d} forwarded={d}\n", .{ n, ids.len - n });
++        return ids.len - n;
++    }
++    try prefill(s, ids[0..n]);
++    const budget = @min(@as(u64, 64 << 20), s.device.maxWorkingSet() -| s.device.allocated());
++    if (PrefixSnapshot.open(s.a, &s.slot.state, s.prefix_key, budget)) |snapshot| {
++        var saved = snapshot;
++        if (saved.capture(&s.slot.state, s.prefix_key)) {
++            s.prefix_snapshot = saved;
++            std.debug.print("QWEN4_SYSTEM_PREFIX captured={d} charged={d}\n", .{ n, saved.charged });
++        } else |_| {
++            try saved.close();
++            s.prefix_ids = &.{};
++        }
++    } else |_| {
++        s.prefix_ids = &.{};
++    }
++    try prefill(s, ids[n..]);
++    return ids.len;
++}
++
+ fn chatTurn(s: *Session, text: []const u8, max_new: usize, temperature: f32, piece: ?Piece, user: ?*anyopaque, stats: *Stats) !void {
+     const a = s.a;
+     var arena = std.heap.ArenaAllocator.init(a);
+@@ -459,14 +528,15 @@ fn chatTurn(s: *Session, text: []const u8, max_new: usize, temperature: f32, pie
+     s.pending.clearRetainingCapacity();
+     stats.prompt_tokens = @intCast(ids.items.len);
+     const t1 = now();
+-    prefill(s, ids.items) catch |err| {
++    const forwarded = prefillChat(s, ids.items, !incremental and s.history.items.len == 1) catch |err| {
+         resetStream(s) catch {};
+         return err;
+     };
++    stats.prompt_tokens = @intCast(forwarded);
+     const vocab = s.e.c.vocab;
+     const logits: [*]const u16 = @ptrCast(@alignCast(s.slot.last.contents()));
+     stats.prefill_seconds = now() - t1;
+-    if (stats.prefill_seconds > 0) stats.prefill_tokens_per_second = @as(f64, @floatFromInt(ids.items.len)) / stats.prefill_seconds;
++    if (stats.prefill_seconds > 0) stats.prefill_tokens_per_second = @as(f64, @floatFromInt(stats.prompt_tokens)) / stats.prefill_seconds;
+     const t2 = now();
+     var bytes: std.ArrayList(u8) = .empty; // the reply's bytes, of which `sent` went out
+     var sent: usize = 0;
+@@ -578,7 +648,7 @@ fn primeStream(s: *Session, stats: *Stats) !void {
+         return err;
+     };
+     stats.prefill_seconds = now() - t1;
+-    if (stats.prefill_seconds > 0) stats.prefill_tokens_per_second = @as(f64, @floatFromInt(ids.items.len)) / stats.prefill_seconds;
++    if (stats.prefill_seconds > 0) stats.prefill_tokens_per_second = @as(f64, @floatFromInt(stats.prompt_tokens)) / stats.prefill_seconds;
+     try s.said.appendSlice(a, rendered.s[0..end]);
+     s.open = from;
+     stats.context_tokens = @intCast(s.slot.state.pos);
+@@ -635,6 +705,7 @@ pub export fn tf_qwen4_close(s: *Session) void {
+     s.pending.deinit(s.a);
+     s.last_prompt.deinit(s.a);
+     s.last_ids.deinit(s.a);
++    if (s.prefix_snapshot) |*saved| saved.close() catch {};
+     s.e.release(s.slot) catch {};
+     s.e.close() catch {};
+     s.commands.deinit() catch {};
