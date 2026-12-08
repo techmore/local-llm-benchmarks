@@ -53,3 +53,8 @@ The first candidate to evaluate is pacing: reduce optional background preparatio
 ## Four-turn GPU filler comparison
 
 On the iPhone 14 Pro, the production performance profile sets `TF_QWEN4_GPU_WARM=1`. This mode submits small compute workloads during gaps between normal GPU operations. The `coolpack4` candidate sets it to zero for one isolated four-turn job. It uses the same Mac-prepacked resident Q8 matrices, NVFP4 experts, prompts, generation settings, nominal-start check and post-answer recovery observation as `prepack4`. Confirm the native load event reports both prepacking and mode zero. Record ready-to-first-text latency, native decode speed, answer hashes and per-stage thermal class. Compare the four-turn outcome with both the prepacked run and the original on-demand Q8 control. One observation per configuration is preliminary.
+
+
+## Independent snapshot follow-up
+
+The paired prefix test stopped on control stage three after the reply was saved. A separate candidate-only run will wait for a nominal start and use the same four prompts, ten-token cap, native settings, thermal cutoff and final recovery observation. It runs in a new process and retains its own receipt. Compare only the stages that the iPhone completed in both runs. Verify the restore counts and sampled token IDs for the overlapping stages. The fourth stage has no matched iPhone control timing from this comparison. This short prefix test is separate from the 256-token Multi-IF quality pilot and the longer story workload.
