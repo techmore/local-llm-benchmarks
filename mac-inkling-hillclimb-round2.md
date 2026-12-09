@@ -169,3 +169,15 @@ Same app, speed mode: one 37-token prompt, answer prefilled, 48 tokens, 4 thread
 - **Locking the 1.2 GB of dense weights is a clean win:** 30% faster in both phases, fewer storage reads, and no lock failures. The phone stayed nominal and memory stayed around 2.9 GB available.
 - **A 1 GiB expert cache built from mlock/munlock is worse.** Locking and unlocking took 31.6 s of the run, and reads went up. The Mac showed the same at 1.5 GiB. A useful expert cache needs to copy experts into its own buffers, as TensorFold's phone engine does, not to wire file pages.
 - **The repeat baseline, run last, matched the first** (1.88 and 1.48 tok/s), so the pinning gain is not an ordering effect: +22–31% on prompt reading and +30–36% on decode against the two baselines.
+
+### Multi-IF with locked weights and a thinking budget (2026-12-09)
+
+The app now locks the dense weights by default (`INKLING_PIN=0` turns it off). `INKLING_THINK_BUDGET=N` lets the model think for N tokens, then writes `<|end_message|><|message_model|><|content_text|>` itself, which is how the chat template separates a thinking message from the answer. Run: 4 threads, batch 32, budget 96, cap 384, effort 0, native template. Receipt: `iphone14-inkling-bonsai-multi-if-pin-budget96.jsonl`.
+
+| Turn | Prompt reading | Writing | Thinking | Visible answer | Thermal |
+|---|---|---|---|---|---|
+| 1582 / 1 | 109 tokens in 43.5 s (2.50 tok/s) | 156 tokens in 87.0 s (1.79 tok/s) | 96, closed by the budget | 57 tokens, ended on its own (EOS): two funny critiques separated by `******` | serious by the end; run stopped |
+
+- **First proper Multi-IF answer on the phone.** The reply opens with an extra `******` before the first critique; the Mac's reply did not.
+- **Speed:** prompt reading 2.6× the first run (0.97 tok/s); writing 1.6× (1.12 tok/s).
+- **Heat still ends the run** after the first task, about 2.2 minutes in. The phone was charging (power state 2), which adds heat. Next: pace generation, or a cool-down wait between tasks that tolerates fair or serious for a while.

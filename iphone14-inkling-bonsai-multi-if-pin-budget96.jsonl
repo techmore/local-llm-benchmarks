@@ -1,0 +1,10 @@
+{"event":"verifyStart","sinceLaunch":0.0063592500009690411,"pid":3986}
+{"bytes":7664593536,"sinceLaunch":7.470627249997051,"event":"verified","pid":3986}
+{"reasoningEffort":"none","batch":32,"maxTokens":384,"channelMode":"native","thinkBudget":96,"battery":0.69999998807907104,"event":"runStart","context":2048,"answerPrefill":false,"sinceLaunch":7.5921942080021836,"threads":4,"power":2,"thermal":0,"pid":3986}
+{"enabled":true,"available":3158143144,"event":"pinned","seconds":1.657829583993589,"sinceLaunch":9.2501610830004211,"pin":{"capacityBytes":0,"misses":0,"denseFailedBytes":0,"evictions":0,"lockSeconds":0,"firstErrno":0,"densePinnedBytes":1214251008,"hits":0,"lockFailures":0,"cachedBytes":0},"pid":3986}
+{"preflightSeconds":1.6587541659973795,"pid":3986,"sinceLaunch":18.373079666998819,"event":"loaded","footprint":565454392,"loadSeconds":9.1226318750050268}
+{"pid":3986,"id":"1582:0:en\/1","freshTokens":109,"cachedTokens":0,"event":"submit","resetBefore":true,"sinceLaunch":18.420996791996004,"thermal":0}
+{"id":"1582:0:en\/1","sinceLaunch":118.06935908299783,"seconds":99.64833579200058,"event":"firstVisible","pid":3986}
+{"id":"1582:0:en\/1","generatedTokens":156,"decodeSeconds":87.009080959003768,"finishReason":"eos","event":"answer","completed":true,"reply":"******\nNhiệm vụ của mẹ là nuôi dạy con cái nghe như một bản hợp đồng không có điều khoản thoát.\n******\nNhiệm vụ của mẹ là nuôi dạy con cái nghe như một nhiệm vụ không có ngày nghỉ và không có quà tặng.","peakBytes":623158936,"visibleTokens":57,"thinkingForcedClosed":true,"freshTokens":109,"prefillSeconds":43.527082957996754,"turnSeconds":130.53616391700052,"thermal":2,"firstVisibleSeconds":99.64833579200058,"sinceLaunch":148.95720483300101,"hasVisibleAnswer":true,"hiddenTokens":96,"pid":3986}
+{"id":"1582:0:en\/1","thermal":{"hotSecondsUpper":30.127866791997803,"hotSecondsLower":30.124214333001873,"endingThermal":2,"maxSampleGapSeconds":0.25204141699941829,"maximumThermal":2},"recoverySeconds":14.717701207999198,"event":"gate","sinceLaunch":163.67705095800193,"pid":3986}
+{"status":"stopped","sinceLaunch":163.68005504200119,"reason":"ThermalRework","event":"end","pid":3986}
