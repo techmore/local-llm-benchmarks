@@ -15,3 +15,10 @@
 {"kind": "run", "knobs": "same + draft, dflash_dcut=false", "context": 1024, "result": "InvalidRewindDistance"}
 {"kind": "run", "knobs": "same + draft, dflash_quant removed", "context": 1024, "result": "InvalidRewindDistance after a few tokens"}
 {"kind": "run", "knobs": "same + draft, both", "context": 1024, "result": "InvalidRewindDistance"}
+{"kind": "run", "knobs": "preset minus bf16_verify_mma (bf16_linear_tile on)", "context": 1024, "result": "NonFiniteLogits"}
+{"kind": "run", "knobs": "preset minus bf16_linear_tile, batch=512, expert_tile_rows=512", "context": 4096, "prompt_tokens": 31, "prefill_s": 20.597, "prefill_tps": 1.5, "reply_tokens": 200, "decode_tps": 14.0, "stop": "max-tokens"}
+{"kind": "run", "knobs": "batch 512, bf16_linear_tile on, bf16_decode_splitk off", "context": 4096, "result": "NonFiniteLogits"}
+{"kind": "run", "knobs": "batch 512, bf16_linear_tile on, bf16_decode_wide off", "context": 4096, "result": "NonFiniteLogits"}
+{"kind": "run", "knobs": "batch 512, bf16_linear_tile on, bf16_prefill_tile off", "context": 4096, "result": "NonFiniteLogits"}
+{"kind": "run", "knobs": "batch 512, bf16_linear_tile on, bf16_prefill_matrix off", "context": 4096, "result": "NonFiniteLogits"}
+{"kind": "run", "knobs": "batch 512, bf16_linear_tile on, bf16_matrix_small off", "context": 4096, "result": "NonFiniteLogits"}

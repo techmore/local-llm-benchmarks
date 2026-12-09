@@ -19,6 +19,12 @@ The tuned `inkling` preset (56 knobs) returns `NonFiniteLogits`. With every knob
 
 `--no-think` did not suppress Inkling's thinking.
 
+## Follow-up the same day
+
+- **Memory:** the preset's `batch` and `expert_tile_rows` are 4096. Setting both to 512 (with `bf16_linear_tile` removed) runs at **4,096 context**: 14.0 tok/s decode, 1.5 tok/s prefill, 20.6 s to first token for 31 prompt tokens. Knobs file: `mac-inkling-nanoattention-m1-knobs.json`.
+- **Narrowing `bf16_linear_tile`:** it gates about eight matmul kernels. Keeping it on and removing any one of `bf16_verify_mma`, `bf16_decode_splitk`, `bf16_decode_wide`, `bf16_prefill_tile`, `bf16_prefill_matrix` or `bf16_matrix_small` still gives `NonFiniteLogits`. The fault is in a path those do not cover, most likely the generic `mk_bf16_linear_4xT` tile kernels in `src/mega/inkling_ops.metal`. Finding it needs a source build.
+- **Leads upstream:** PR #11 (M1 Max optimizations) replaces `simdgroup_barrier(mem_threadgroup)` with `threadgroup_barrier` after finding nondeterministic logit corruption on Apple7 GPUs, but only in Qwen 4 kernels. Issue #4 reports the same roughly 2 tok/s Inkling prefill on an M1 Max.
+
 ## Reading it
 
 - On this Mac, nanoattention runs Inkling at about half of mlx-serve's 30.3 tok/s, with a 1,024-token context ceiling and an 18 s wait before the first token. mlx-serve stays the daily server.
