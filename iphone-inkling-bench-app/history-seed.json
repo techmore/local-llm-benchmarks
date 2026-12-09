@@ -1,0 +1,5 @@
+{
+  "Multi-IF 1582:0:en/1 | t4 b32 pin1 cache0 think96": {"decodeTps": 1.793, "prefillTps": 2.504, "at": "2026-12-09 12:06 measured"},
+  "Speed: refrigerator | t4 b32 pin1 cache0 think0": {"decodeTps": 2.006, "prefillTps": 2.285, "at": "2026-12-09 11:50 measured"},
+  "Speed: refrigerator | t4 b32 pin0 cache0 think0": {"decodeTps": 1.546, "prefillTps": 1.876, "at": "2026-12-09 11:45 measured"}
+}
