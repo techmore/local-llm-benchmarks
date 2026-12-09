@@ -1,8 +1,8 @@
 From 60c3bbc905681500248b14f7895609fe1abe966d Mon Sep 17 00:00:00 2001
 From: Sean Dolbec <sdolbec1@gmail.com>
 Date: Wed, 9 Dec 2026 13:29:02 -0500
-Subject: [PATCH] Accept Q8_0 token_embd (Bonsai QAT GGUF); add ink-vs-llama
- greedy comparison tool
+Subject: [PATCH 1/2] Accept Q8_0 token_embd (Bonsai QAT GGUF); add
+ ink-vs-llama greedy comparison tool
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
@@ -141,6 +141,121 @@ index 0000000..b9cd146
 +        printf("prompt %.30s...: %d/%d tokens identical, first difference at %d\n  smol : %.150s\n  llama: %.150s\n",p,same,ntok,firstDiff,txt(mine).c_str(),txt(ref).c_str());
 +    }
 +    printf("TOTAL %d/%d identical\n",totalSame,total);
++}}
+-- 
+2.54.0 (Apple Git-157)
+
+
+From c35f44135becd4dd670f19c254f9e99364ab6e87 Mon Sep 17 00:00:00 2001
+From: Sean Dolbec <sdolbec1@gmail.com>
+Date: Wed, 9 Dec 2026 14:14:08 -0500
+Subject: [PATCH 2/2] Exact draft verification switch (INK_VERIFY_EXACT) and
+ ink-spec drafter benchmark
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ CMakeLists.txt                   |  6 ++++
+ src/archs/inkling2/ink_engine.mm |  3 +-
+ tools/ink_spec.mm                | 56 ++++++++++++++++++++++++++++++++
+ 3 files changed, 64 insertions(+), 1 deletion(-)
+ create mode 100644 tools/ink_spec.mm
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c663d8e..f78509b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -74,3 +74,9 @@ target_include_directories(ink-vs-llama PRIVATE include src src/archs/inkling2 $
+ target_compile_definitions(ink-vs-llama PRIVATE SHADER_DIR="${SMOL_SHADER_DIR}")
+ target_compile_options(ink-vs-llama PRIVATE -fobjc-arc)
+ target_link_libraries(ink-vs-llama PRIVATE smol_metal llama)
++
++add_executable(ink-spec tools/ink_spec.mm)
++target_include_directories(ink-spec PRIVATE include src src/archs/inkling2 ${LLAMA_INC})
++target_compile_definitions(ink-spec PRIVATE SHADER_DIR="${SMOL_SHADER_DIR}")
++target_compile_options(ink-spec PRIVATE -fobjc-arc)
++target_link_libraries(ink-spec PRIVATE smol_metal llama)
+diff --git a/src/archs/inkling2/ink_engine.mm b/src/archs/inkling2/ink_engine.mm
+index 589d0e1..76f0531 100644
+--- a/src/archs/inkling2/ink_engine.mm
++++ b/src/archs/inkling2/ink_engine.mm
+@@ -3383,6 +3383,7 @@ void end_wait() {
+     bool fused_lm_q3 = getenv("INK_FUSED_LM_Q3")  && atoi(getenv("INK_FUSED_LM_Q3")) != 0;
+     bool gpu_route = getenv("INK_GPU_ROUTE") && atoi(getenv("INK_GPU_ROUTE")) != 0;
+     bool gpu_route_active = false;
++    bool verify_exact = getenv("INK_VERIFY_EXACT") && atoi(getenv("INK_VERIFY_EXACT")) != 0;   // check drafts with the exact (miss-loading) path
+     size_t defer_queue_max = getenv("INK_DEFER_Q") ? (size_t) atoi(getenv("INK_DEFER_Q")) : 48;
+     int pf_K = getenv("INK_PREFETCH_K") ? atoi(getenv("INK_PREFETCH_K")) : 0;   // rejected on this SSD: see PLAN.md
+     std::vector<int> pg_pred;            // predicted experts for the next visit (physical layer pg_layer)
+@@ -5312,7 +5313,7 @@ void situ(int n_rows, int r0, bool decode = false) {
+         arena_n = 1;                                      // row 0 is the temporary
+         cpu_jobs.clear();
+         gpu_route_active = !cal_mode && (is_pack ? (T <= 8 && !dump)
+-                                                 : ((T == 1 && gpu_route && !dump && n_past >= 8) || (verify_mode && T <= 8)));
++                                                 : ((T == 1 && gpu_route && !dump && n_past >= 8) || (verify_mode && T <= 8 && !verify_exact)));
+         if (gpu_route_active && !is_pack) sync_slot_table();
+         const double t_sync_end = now_s();
+         if (verify_mode && !b_hist_trace) b_hist_trace = buf(8 * hist.length);
+diff --git a/tools/ink_spec.mm b/tools/ink_spec.mm
+new file mode 100644
+index 0000000..b94a11b
+--- /dev/null
++++ b/tools/ink_spec.mm
+@@ -0,0 +1,56 @@
++// Greedy speculative decoding with the DSpark drafter vs plain greedy decoding: speed, acceptance, exactness.
++// usage: INK_DSPARK_MODEL=drafter.gguf ink-spec MODEL.gguf N_DECODE CACHE_MIB K1,K2,...
++#include "ink_engine.h"
++#include "llama.h"
++#include <algorithm>
++#include <chrono>
++#include <cstdio>
++#include <sstream>
++#include <string>
++#include <vector>
++static double now_s(){return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();}
++static int argmax(const float *l,int n){return (int)(std::max_element(l,l+n)-l);}
++int main(int argc,char**argv){@autoreleasepool{
++    const char *model=argv[1]; const int n_dec=atoi(argv[2]); const int cache=atoi(argv[3]);
++    std::vector<int> Ks; {std::stringstream ss(argv[4]); std::string t; while(std::getline(ss,t,',')) Ks.push_back(atoi(t.c_str()));}
++    const char *prompts[]={"Explain how a refrigerator moves heat out of its interior, step by step, for a curious teenager.",
++        "Write a Python function that parses an ISO 8601 duration like P3DT4H5M into seconds, with a short docstring and three doctests.",
++        "A train leaves at 9:40 and travels 212 km at 80 km/h, then 95 km at 60 km/h after a 12-minute stop. When does it arrive? Show the working."};
++    llama_backend_init(); auto mp=llama_model_default_params(); mp.vocab_only=true;
++    llama_model *lm=llama_model_load_from_file(model,mp); const llama_vocab *v=llama_model_get_vocab(lm);
++    ink::Engine eng; ink::Options o; o.model=model; o.shader_dir=SHADER_DIR; o.n_ctx=2048; o.cache_mib=cache; std::string err;
++    if(!eng.init(o,err)){fprintf(stderr,"init: %s\n",err.c_str());return 1;}
++    printf("drafter loaded: %s\n",eng.has_dspark()?"yes":"no");
++    const int nv=eng.n_vocab(), nvp=eng.n_vocab_pad();
++    for(const char *p:prompts){
++        std::string s=std::string("<|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>")+p+"<|end_message|><|message_model|><|content_text|>";
++        std::vector<llama_token> ids(s.size()+8); int n=llama_tokenize(v,s.c_str(),(int)s.size(),ids.data(),(int)ids.size(),false,true); ids.resize(n);
++        std::vector<int32_t> ii(ids.begin(),ids.end()); std::vector<int> ref;
++        for(int K:Ks){
++            eng.reset(); const float *lg=eng.eval(ii.data(),n,true);
++            std::vector<int> out; int cur=argmax(lg,nv); out.push_back(cur);
++            int steps=0, drafted=0, accepted=0; double t0=now_s();
++            while((int)out.size()<n_dec){
++                std::vector<int32_t> draft;
++                if(K>0){int32_t buf[8]; int got=eng.dspark_draft(cur,std::min(K,n_dec-(int)out.size()),buf); draft.assign(buf,buf+got);}
++                steps++;
++                if(draft.empty()){ lg=eng.step(cur,true); cur=argmax(lg,nv); out.push_back(cur); continue; }
++                int32_t batch[8]; batch[0]=cur; for(size_t k=0;k<draft.size();k++) batch[k+1]=draft[k];
++                const int T=1+(int)draft.size(); drafted+=(int)draft.size();
++                const float *lgs=eng.eval_verify(batch,T);
++                int acc=0, next=0;
++                for(int t=0;t<T;t++){ int pred=argmax(lgs+(size_t)t*nvp,nv);
++                    if(t<(int)draft.size() && pred==draft[t]){ out.push_back(pred); acc++; } else { next=pred; break; } }
++                accepted+=acc;
++                eng.rollback(acc+1); eng.dspark_commit(acc+1);
++                cur=next; out.push_back(cur);
++            }
++            double dt=now_s()-t0; out.resize(n_dec);
++            if(K==0) ref=out;
++            int same=0; for(int i=0;i<n_dec&&i<(int)ref.size();i++){ if(out[i]!=ref[i]) break; same++; }
++            printf("%.28s K=%d: %.2f tok/s, %d passes, %.2f tok/pass, drafted %d accepted %d (%.0f%%), identical prefix %d/%d\n",
++                p,K,(n_dec-1)/dt,steps,(double)(n_dec-1)/steps,drafted,accepted,drafted?100.0*accepted/drafted:0,same,n_dec);
++            fflush(stdout);
++        }
++    }
 +}}
 -- 
 2.54.0 (Apple Git-157)

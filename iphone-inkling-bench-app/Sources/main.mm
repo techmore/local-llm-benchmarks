@@ -283,6 +283,7 @@ static void probe(NSURL *file) {
 #include "Pin.h"
 #include "MultiIF.inc"
 #include "Speed.inc"
+#include "Smol.inc"
 static bool livePausedFlag(){return livePaused.load();}
 @interface Scene: UIResponder<UIWindowSceneDelegate>
 @property(nonatomic,strong) UIWindow *window;
@@ -321,7 +322,7 @@ static bool livePausedFlag(){return livePaused.load();}
             if([NSProcessInfo.processInfo.environment[@"INKLING_CHUNKS"] isEqualToString:@"1"]) assembleInkling(docs,file);
             verifyFile(file);
             llama_backend_init();
-            if(speed) speedRun(file); else if(multi) multiIF(file); else probe(file);
+            if(speed&&[NSProcessInfo.processInfo.environment[@"INKLING_SMOL"] isEqualToString:@"1"]) smolRun(file); else if(speed) speedRun(file); else if(multi) multiIF(file); else probe(file);
         }catch(const std::exception &e){logEvent(@"end",@{@"status":@"error",@"reason":[NSString stringWithUTF8String:e.what()]});update(@"Benchmark stopped");}
         dispatch_async(dispatch_get_main_queue(),^{UIApplication.sharedApplication.idleTimerDisabled=NO;});
     }});

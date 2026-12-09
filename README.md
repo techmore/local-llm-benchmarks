@@ -4,7 +4,7 @@
 
 The overview plots the share of nine Multi-IF replies meeting every instruction against median per-turn decode speed. Hover, focus, or tap a numbered checkpoint to inspect the configuration and evidence. The Iterations view includes prefill, first-token latency and other recorded metrics. The Change log records each experiment and its outcome.
 
-[Qwen 4 research register and prioritized device experiments](research.md) · [Catalog of every runtime, checkpoint and project tried, with strengths for testing](runtimes-catalog.md)
+[Inkling 2 Mini optimization card: everything tried, kept, rejected and still possible on the M1 Pro and iPhone 14 Pro](inkling-2-mini-optimization-card.md) · [Qwen 4 research register and prioritized device experiments](research.md) · [Catalog of every runtime, checkpoint and project tried, with strengths for testing](runtimes-catalog.md)
 
 2021 MacBook Pro, Apple M1 Pro with 16 GPU cores and 32 GB of unified memory. macOS 27.2.1, connected to AC power.
 

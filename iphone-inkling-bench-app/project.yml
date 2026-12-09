@@ -10,9 +10,15 @@ targets:
       - Sources
       - path: Resources
         buildPhase: resources
+      - path: SmolShaders
+        type: folder
+        buildPhase: resources
+      - path: vendor/smol/src/archs/inkling2/ink_engine.mm
     dependencies:
       - sdk: UIKit.framework
       - sdk: Foundation.framework
+      - sdk: Metal.framework
+      - sdk: Accelerate.framework
       - framework: lib/build-apple/llama.xcframework
         embed: true
     settings:
@@ -30,3 +36,6 @@ targets:
         DEVELOPMENT_TEAM: G8D238C7EJ
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: ExtendedAddress.entitlements
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/vendor/smol/include $(SRCROOT)/vendor/smol/src $(SRCROOT)/vendor/smol/src/archs/inkling2 $(SRCROOT)/lib/build-apple/llama.xcframework/ios-arm64/llama.framework/Headers"
+        OTHER_CPLUSPLUSFLAGS: "$(inherited) -mcpu=apple-a16 -Wno-unused-function"
+        GCC_OPTIMIZATION_LEVEL: 3

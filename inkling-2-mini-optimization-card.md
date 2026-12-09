@@ -1,0 +1,163 @@
+# Inkling 2 Mini optimization card: M1 Pro Mac and iPhone 14 Pro
+
+This card is the working memory for everything tried, measured, rejected, or still possible for running Inkling 2 Mini on our two devices. Read it before starting any new optimization work, and update it after each result: add a row, change a status, link the receipt.
+
+Last updated 2026-12-09.
+
+## Devices
+
+| | Mac | iPhone |
+|---|---|---|
+| Model | 2021 MacBook Pro, M1 Pro (8P+2E CPU, 16-core GPU), 32 GB | iPhone 14 Pro, A16 (2P+4E CPU, 5-core GPU), 6 GB |
+| OS | macOS 27.2.1 | iOS 27 |
+| Usable for the model | about 21 GiB | about 4.1 GB free to the app with `increased-memory-limit` and `extended-virtual-addressing` |
+| Limit we keep hitting | engine per-token overhead (48 layer visits) | memory (experts must stream from flash), CPU↔GPU syncs per layer, heat |
+
+## The model, and what matters for speed
+
+- Inkling 2 Mini is a mixture-of-experts model with 128 experts and 8 picked per token.
+- It has 24 physical layers. **Layers 6–17 run three times per token**, so each token makes **48 layer visits**. Mapping from visit `v` to physical layer: `v<6 → v`, `v<42 → 6+(v−6)%12`, otherwise `v−24`.
+- Bonsai QAT v2 Mobile IQ2_XXS (7.66 GB, SHA-256 `7f6716b2…d40529`) splits as:
+  - routed experts 5.54 GiB, 1.70–2.02 MiB per expert per layer;
+  - dense 0.78 GiB;
+  - output 0.35 GiB;
+  - token embedding 0.46 GiB.
+- **Each token touches about 620 MiB of distinct experts.** The three loop passes reuse only about 12% of each other's experts.
+- Expert cache hit rate from replaying Bonsai routes (LRU, decode only):
+
+  | Cache | Hit rate |
+  |---|---|
+  | 1 GiB | 62% |
+  | 2 GiB | 83% |
+  | 3 GiB | 93% |
+
+  smol-metal's aged-LFU cache measured 92% at 2 GiB on the phone during decode.
+- **Do not cut the loop passes.** Running 2 passes instead of 3 was 31% faster but broke the output: repetition and garbled text.
+
+## Quality references
+
+All rows use effort low, temperature 0, a 4096-token cap, the fixed 30-question GSM8K set, and the pinned 9-turn Multi-IF slice. Harness: `compare.py` / `multi_if_phone.py`.
+
+| Configuration | GSM8K | Multi-IF strict |
+|---|---|---|
+| mlx-serve · oQ4e-mtp (Mac daily server) | 29/30 | 7/9 |
+| llama.cpp Metal · Bonsai IQ2_XXS | 29/30 | 7/9 |
+| smol-metal · Bonsai · 2 GiB cache · exact | 29/30 | 4/9 ¹ |
+| smol-metal · UD-IQ1_S · 2 GiB cache · exact | 28/30 | 5/9 |
+| smol-metal · Bonsai · GPU routing (skips cache misses) | **21/30** | 5/9 |
+| mlx-serve · 2 loop passes | broke | broke |
+
+¹ smol-metal agrees with llama.cpp on 98–99% of tokens when both see the same input (see the parity check below). Its Multi-IF loss comes from one conversation whose output drifted at a 0.04-logit near-tie. A 9-turn slice can't separate the two engines.
+
+## Current best
+
+| Device | Configuration | Decode | Prefill | Exact | Notes |
+|---|---|---|---|---|---|
+| Mac | mlx-serve 26.12.2 · oQ4e-mtp | **30.6 tok/s** | — | yes | daily server, 16.2 GB resident |
+| Mac, phone-sized memory | smol-metal · Bonsai · 2 GiB cache (3.3 GB total) | **18.4 tok/s** | 91 tok/s | yes | the Mac proxy for the phone engine |
+| iPhone, short run (48 tokens) | smol-metal · Bonsai · 2 GiB cache, **not mlocked** | **2.42 tok/s** | 6.1 tok/s | yes | |
+| iPhone, sustained (192 tokens) | same | **1.48 tok/s** | — | yes | reached serious heat within about a minute |
+| iPhone, lossy | smol-metal · GPU routing | 9.5 tok/s, sustained 131 tokens, stayed nominal | 6.2 tok/s | no | GSM8K 21/30. **Not usable as the default** |
+
+## Tested on the Mac (M1 Pro)
+
+| Optimization | Result | Status | Receipt |
+|---|---|---|---|
+| mlx-serve oQ4e-mtp | 30.6 tok/s, 29/30, 7/9 | **kept (daily)** | `mac-inkling-mlx-servers.md` |
+| mlx-serve oQ2.5e-mtp | 30.3 tok/s at 5.3 GB less memory; GSM8K 28/30 | kept as the low-memory option | `mac-inkling-hillclimb.md` |
+| omlx 0.8.6rc1 with MTP | 31.4 tok/s, 30/30, but 5/9 and an empty reply | rejected (reliability) | `mac-inkling-mlx-servers.md` |
+| Ollama NVFP4 | 23.5 tok/s | rejected (slower, bigger) | `mac-inkling-runtimes.md` |
+| TensorFold EXL3 + DFlash2 | 15.5 tok/s | rejected on M1 | `mac-inkling-runtimes.md` |
+| llama.cpp Q2_K_XL / Bonsai Metal | 15.8 tok/s | reference only | `mac-inkling-hillclimb-round2.md` |
+| mlx-serve PLD off | +0.6% (noise) | rejected | round 2 |
+| 2 loop passes instead of 3 | +31% speed, model breaks | **rejected, needs retraining** | round 2 |
+| MTP / DSpark drafting (omlx, mlxfast) | about zero net: each verify touches more experts | rejected | rounds 1–2 |
+| nanoattention 0.3.76 | 14 tok/s after removing `bf16_linear_tile`; 1 tok/s stock | rejected | `mac-inkling-nanoattention-m1.md` |
+| erisinky (Rust + Metal) | 1.45 tok/s | rejected on M1 | round 2 |
+| mlxfast (Yukon engine) | 16.2 tok/s; crashes stock on M1 (64-bit atomics) | rejected on M1 | round 2 |
+| MAPLE 64-expert prune | loops, no answer | rejected | round 2 |
+| smol-metal · UD-IQ1_S | 16.2 tok/s at a 3.1 GB budget | superseded by the Bonsai row | `smol-metal-inkling/` |
+| **smol-metal · Bonsai (our Q8_0 embedding patch)** | 18.4 tok/s, 91 tok/s prefill, 29/30 | **kept: phone engine** | `smol-metal-inkling/smol-metal-bonsai-patches.patch` |
+| smol-metal vs llama.cpp parity (`ink-vs-llama`) | same top token on 188/192 (CPU), 189/192 (Metal), 395/401 (a Multi-IF reply); every disagreement is a near-tie under 0.35 logits | engine verified | `mac-inkling-hillclimb-round2.md` |
+| smol-metal DSpark drafter, as shipped | faster on code (21 vs 10 tok/s), but **lossy**: the verify pass switches on GPU routing | rejected | `smol-metal-inkling/drafter-lossy-verify.txt` |
+| smol-metal DSpark drafter, exact verify (`INK_VERIFY_EXACT=1`, our patch) | **slower**: 5–8 tok/s vs 9–13 plain; 4 drafted tokens touch about 3× the experts | rejected | `smol-metal-inkling/drafter-exact-verify.txt` |
+| smol-metal GPU routing (`INK_GPU_ROUTE=1`) | 23.3 tok/s median in eval, GSM8K **21/30** | rejected as default; opt-in "fast, less accurate" at most | `smol-metal-inkling/bonsai-gpuroute/` |
+
+## Tested on the iPhone 14 Pro
+
+| Optimization | Decode | Prefill | Status | Receipt |
+|---|---|---|---|---|
+| llama.cpp CPU, mmap, 2 threads (first run) | 1.12 tok/s | 0.97 tok/s | baseline | `iphone14-inkling-bonsai-smoke.jsonl` |
+| 4–6 threads, batch 32 | 1.32 tok/s | 2.46 tok/s | kept for llama.cpp; 6 threads hits serious heat in about 2 min | `…-thread-sweep.jsonl` |
+| Lock 1.2 GB dense weights (mlock on a second mapping) | 2.01 tok/s (+30%) | 2.29 tok/s (+31%) | **kept for llama.cpp** | `…-pin-ab.jsonl` |
+| mlock-based expert LRU on top | 1.51 tok/s | 1.05 tok/s | rejected: lock churn, more reads | `…-pin-ab.jsonl` |
+| Thinking budget (close after N tokens) | first proper Multi-IF answers | — | kept | `…-multi-if-pin-budget96.jsonl` |
+| Answer channel prefilled with no thinking | fast, but wrong task output | — | rejected for Multi-IF | `…-t6-prefill.jsonl` |
+| Pacing by thermal state | stays fair, 5–6 min per turn | — | works, too slow for 9 turns | `…-multi-if-paced.jsonl` |
+| Expert read-ahead `F_RDADVISE` | 1.20–1.27 tok/s (−25%); reads 3.4× more | — | **rejected**: iOS evicts read-ahead pages | `…-readahead-ab.jsonl` |
+| **smol-metal port (Metal GPU, MTLIOCommandQueue, aged-LFU cache)**, 1 GiB cache, locked | 2.20 tok/s | 4.97 tok/s | superseded | `iphone14-inkling-smol-cache-sweep.jsonl` |
+| smol-metal 1.5 GiB cache, locked | 2.40 tok/s | 6.30 tok/s | ok | same |
+| smol-metal 2 GiB cache, **locked** | **0.22 tok/s** | 3.86 tok/s | **never lock a 2 GiB cache**: 0.6 GB left free, reads crawl | same |
+| **smol-metal 2 GiB cache, not locked** | **2.42 tok/s** | 6.08 tok/s | **kept (current exact best)** | same |
+| same, sustained 256-token prompt | 1.48 tok/s over 130 s | — | heat limits it: serious within about a minute | `iphone14-inkling-smol-sustained.jsonl` |
+| Early commit (`INK_EARLY_COMMIT=1`) | 1.75 tok/s | 5.9 tok/s | rejected | `iphone14-inkling-smol-switches.jsonl` |
+| GPU routing (`INK_GPU_ROUTE=1`) | **9.06–9.51 tok/s**, stays nominal | 6.2 tok/s | lossy (see the Mac quality row) | `…-switches.jsonl`, `…-sustained.jsonl` |
+| Profiling (`INK_PROF=1`) | slows decode to 1.0 tok/s | — | diagnostic: experts take about 54% of GPU time, QKV 21% | `…-switches.jsonl` |
+
+**What the phone numbers show:**
+- With smol-metal, storage reads are no longer the limit. Going from a 1 GiB to a 2 GiB cache cut reads per token from 171 MB to 59 MB, but decode stayed at about 0.41 s per token.
+- The limit is 48 GPU→CPU synchronizations per token: read the router, look up the cache, start the reads, then resume.
+- GPU routing removes those syncs and runs at about 110 ms per token, the GPU's real ceiling. The exact path's waiting also seems to drive the heat.
+
+## Possible, not yet tested (ranked)
+
+| # | Idea | Exact? | Expected | Evidence and source | Status |
+|---|---|---|---|---|---|
+| 1 | **Skip only low-weight misses.** Skip a missing expert only when its routing weight is under τ, and load it in the background for later tokens. τ=0 is exact, τ=1 is GPU routing. | dial | quality-controlled speed | smol-metal `INK_DEFER`; GPU routing's damage came from dropping *heavy* experts too | **running on the Mac: τ = 0.05, 0.12** |
+| 2 | **Event-chained exact GPU pipeline.** One GPU pass per token. At each layer the GPU publishes its picks; a CPU thread waits on a Metal event and issues MTLIO reads only for misses; the GPU waits on that event only for visits with a miss. Combined with #1 as the threshold. | yes (τ=0) | 5–7 tok/s exact; less heat | GPU ceiling of about 110 ms per token from GPU routing; about 51% of visits have no miss at a 92% hit rate. Nobody has published this pattern working (survey) | next build |
+| 3 | GPU-side cache lookup with indirect dispatch: no CPU at all when every expert hits | yes | part of #2 | ferrum-kernels pattern | with #2 |
+| 4 | Encode ahead and commit without waiting (flash-moe style): pre-encode layer L+1 while L runs | yes | removes CPU encode time | flash-moe measured about 0.01 ms per layer of CPU work; AiiStream found the GPU idle 41% of the time from per-layer sync | with #2 |
+| 5 | Predict the next layer's experts and prefetch them (`INK_PREFETCH_K`, `INK_COACT_PF`) | yes | +0–70% | AiiStream +72.6% (exact, mlx); flash-moe and BigMoeOnEdge got slower from bandwidth contention; smol's author rejected it on Mac SSDs. Untried on the phone | try on the phone with capped reads |
+| 6 | Protect looped-layer experts in the cache (`INK_CORE_PIN`, `INK_PRIOR_CORE`). Layers 6–17 are 36 of the 48 visits. | yes | higher hit rate | Inkling-specific | open |
+| 7 | Warm the cache at load from our routing log (popular experts first) | yes | removes the cold start | `inkling-bonsai-expert-routes.jsonl.gz` | open |
+| 8 | Pack each expert as one contiguous blob (smol `.inkpack`; "LLM in a Flash" bundling) | yes | fewer, larger reads | Swiftlet, flash-moe | open; check `.inkpack` supports Bonsai's types |
+| 9 | Compute some cached experts on the CPU or AMX alongside the GPU (`INK_CPU_EXPERTS`) | yes | +10–25% once the GPU is the limit | smol's M1 path | after #2 |
+| 10 | Thermal-aware pacing in smol mode | n/a | sustained speed | llama.cpp pacing worked | after #2 |
+
+**Ruled out, with reasons:**
+- **Apple Neural Engine:** needs static Core ML graphs, can't read IQ2 / Q2_0 formats, and can't follow per-token expert routing. No MoE results exist from ANEMLL or NPUMoE.
+- **Speculative decoding with streamed experts:** we measured it slower when exact, as did flash-moe and SwiftLM.
+- **Page-cache hints:** `F_RDADVISE` and `madvise` both lost on the phone.
+- **mlock-based caches:** lost on the phone; and a locked 2 GiB cache collapses decode.
+- **App-level LRU of file pages:** slower in our runs and in SwiftLM's.
+- **Lossy expert skipping or pruning without a threshold:** GSM8K 21/30; the MAPLE prune broke the model.
+- **Cutting loop passes:** breaks the model.
+
+## Ecosystem survey (2026-12-09)
+
+Read-only review of public repos. Numbers are each project's own.
+
+| Project | Device and model | Result | Core technique | Exact? |
+|---|---|---|---|---|
+| [flash-moe](https://github.com/danveloper/flash-moe) + [Anemll/Flash-iOS](https://github.com/Anemll/Flash-iOS) | iPhone 17: Qwen3.5-35B-A3B 5.5 tok/s; M3 Max: 397B 4.4–5.7 tok/s | parallel `pread` into repacked expert files, OS page cache, no waiting on GPU commits | no (4/2-bit tiering) |
+| [AiiStream](https://github.com/apirathaiya/aiistream-q3.6) (Apache-2.0) | M5 16 GB: Qwen3.6-35B 15.0 vs 8.74 tok/s | next-layer expert prediction and prefetch; token-identical | yes |
+| [SwiftLM](https://github.com/SharpAI/SwiftLM) (MIT) | 32 GB Mac: 14.1 tok/s | speculative `pread` of the previous token's experts (70% hit); about 48 evals per token | yes, except its top-k option |
+| [Swiftlet](https://github.com/leonickson1/Swiftlet) (Apache-2.0) | iPhone 17: about 1 tok/s, 2.5 GB | fixed-stride packing, one `pread` per expert, LRU | yes |
+| llama.cpp [PR #25294](https://github.com/ggml-org/llama.cpp/pull/25294) (open) | 2.4× over mmap + `--cpu-moe` | slot cache, async I/O pool, decaying-hotness eviction | claimed; long-run divergence reported |
+| llama.cpp [#20757](https://github.com/ggml-org/llama.cpp/issues/20757) | M3 Pro: Metal slot pool halved speed | per-layer cross-backend sync | warning |
+| [BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge) | Android 12 GB, gpt-oss-120b 1.3 tok/s | O_DIRECT dense weights into anonymous memory (6× less compute stall); depth-4 prefetch hurt | yes |
+| ferrum-kernels / moeflux (Rust) | — | GPU top-k with indirect dispatch; deferred commits | yes |
+
+Takeaway: the projects with the biggest exact gains attack the same per-layer synchronization we measured, or hide reads behind compute. None has published a working MTLSharedEvent / MTLIOCommandBuffer chain.
+
+## How to reproduce
+
+- **Mac smol-metal:**
+  - Clone `hyperionaidev/smol-metal` at `7fb7f29`, apply `smol-metal-inkling/smol-metal-bonsai-patches.patch`, and build against llama.cpp b12977 (`cmake -B build -DLLAMA_DIR=...`).
+  - Tools: `smol-check`, `smol-server`, `ink-vs-llama` (parity) and `ink-spec` (drafter).
+- **iPhone app:** `iphone-inkling-bench-app/` (XcodeGen).
+  - Copy the patched smol-metal `src/` and `include/` to `vendor/smol/`, and `build/shaders/{ggml_mv,inkling2}.metal` to `SmolShaders/`.
+  - The app links the llama.cpp b13083 xcframework, which provides ggml and gguf; the headers match b12977 for every symbol smol-metal uses.
+  - Run with `smolrun.sh <build-dir> "tag cacheMB ioThreads ubatch mlock [INK_X=..,..]"` and `TOK=<n>`.
+  - The receipts are `bonsai-speed-<tag>.jsonl`.
+- **Quality:** `compare.py --effort low` against any OpenAI-style server, then `multi_if_phone.py`.

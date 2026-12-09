@@ -1,0 +1,12 @@
+Explain how a refrigerator m K=0: 13.20 tok/s, 127 passes, 1.00 tok/pass, drafted 0 accepted 0 (0%), identical prefix 128/128
+Explain how a refrigerator m K=2: 5.72 tok/s, 76 passes, 1.67 tok/pass, drafted 152 accepted 51 (34%), identical prefix 15/128
+Explain how a refrigerator m K=3: 5.22 tok/s, 75 passes, 1.69 tok/pass, drafted 224 accepted 52 (23%), identical prefix 15/128
+Explain how a refrigerator m K=4: 4.91 tok/s, 77 passes, 1.65 tok/pass, drafted 305 accepted 50 (16%), identical prefix 15/128
+Write a Python function that K=0: 9.23 tok/s, 127 passes, 1.00 tok/pass, drafted 0 accepted 0 (0%), identical prefix 128/128
+Write a Python function that K=2: 7.93 tok/s, 59 passes, 2.15 tok/pass, drafted 117 accepted 69 (59%), identical prefix 128/128
+Write a Python function that K=3: 7.82 tok/s, 50 passes, 2.54 tok/pass, drafted 147 accepted 78 (53%), identical prefix 128/128
+Write a Python function that K=4: 5.64 tok/s, 46 passes, 2.76 tok/pass, drafted 181 accepted 82 (45%), identical prefix 128/128
+A train leaves at 9:40 and t K=0: 7.83 tok/s, 127 passes, 1.00 tok/pass, drafted 0 accepted 0 (0%), identical prefix 128/128
+A train leaves at 9:40 and t K=2: 5.64 tok/s, 64 passes, 1.98 tok/pass, drafted 128 accepted 63 (49%), identical prefix 59/128
+A train leaves at 9:40 and t K=3: 6.06 tok/s, 56 passes, 2.27 tok/pass, drafted 168 accepted 71 (42%), identical prefix 59/128
+A train leaves at 9:40 and t K=4: 5.84 tok/s, 54 passes, 2.35 tok/pass, drafted 215 accepted 73 (34%), identical prefix 59/128
