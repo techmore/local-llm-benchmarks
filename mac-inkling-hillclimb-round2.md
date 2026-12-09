@@ -79,6 +79,62 @@ The same 7,664,593,536-byte GGUF (SHA-256 `7f6716b2…d40529`, matching Hugging 
 - **Multi-IF can't finish on this path.** At effort 0 the model still thought for the whole 256-token budget, and on the Mac the same first answer used 270 tokens. One answer takes about 6 minutes, and the phone reached serious thermal state about 9 minutes in. The smoke test works because it opens the answer channel itself, which skips thinking.
 - **Next levers for the phone:** prefill the answer channel or add a thinking cap in the Multi-IF fixture; try more CPU threads (2 of the A16's 6 cores are used); and a Metal/GPU build. All three apply to any model file, so Bonsai stays the phone candidate for quality.
 
+### Rerun: more threads, answer started directly
+
+The test app now reads thread count, batch size and an answer-prefill switch from the launch environment. Receipts: `iphone14-inkling-bonsai-thread-sweep.jsonl`, `iphone14-inkling-bonsai-multi-if-t6-prefill.jsonl`.
+
+**Smoke test by setting (both answers exact in every run, phone stayed nominal):**
+
+| Threads | Batch | Prompt reading (tok/s) |
+|---|---|---|
+| 2 | 8 (old) | 0.90–1.17 |
+| 2 | 32 | 0.98–1.07 |
+| 4 | 32 | 1.17–1.35 |
+| 6 | 32 | 1.24–1.41 |
+
+**Multi-IF, 6 threads, batch 32, answer channel prefilled:**
+
+| | First run (2 threads, thinking allowed) | Rerun |
+|---|---|---|
+| Prompt reading, 109–111 tokens | 112 s (0.97 tok/s) | **45 s (2.46 tok/s)** |
+| Writing | 1.12 tok/s | 1.32 tok/s |
+| Visible answer | none (254 of 256 tokens thinking) | 112 tokens, but it repeats the input sentence between `******` separators instead of writing the two requested critiques |
+| Thermal | serious after about 9 min | **serious after about 2.2 min**; stopped |
+
+- Six threads and 32-token batches read longer prompts 2.5× faster.
+- Skipping thinking hurts this task. The Mac run, with a little thinking, answered it properly.
+- With 6 threads the phone hits serious thermal state in about 2 minutes. Heat, not speed, ends the run.
+
+### How much would an expert cache help? (Mac replay)
+
+`inkling-expert-trace.cpp` links Homebrew llama.cpp b12977 and records the `ffn_moe_topk` tensor of every layer visit, CPU only. It ran the six fixed speed prompts on the same Bonsai GGUF: effort 0, answer prefilled, greedy, up to 256 tokens, prefill in 32-token chunks. All six answers were sensible. Log: `inkling-bonsai-expert-routes.jsonl.gz` (58,992 rows). The model has 24 layers. Layers 6–17 run three times (visits 6–41), giving 48 visits per token, each picking 8 of 128 experts.
+
+Sizes in this file, from `gguf-tensor-sizes.py`:
+
+| Part | Size |
+|---|---|
+| Routed experts | 5.54 GiB (78%), 1.70–2.02 MiB per expert per layer |
+| Attention, router, norms, other dense | 0.78 GiB |
+| Output head | 0.35 GiB |
+| Token embedding | 0.46 GiB (only a few rows used per token) |
+
+Replay with `inkling-expert-cache-replay.py` (LRU keyed by layer and expert, cold at the start of each prompt, decode tokens only):
+
+| Expert cache | Decode hit rate (6 prompts) | Expert reads from storage per token |
+|---|---|---|
+| none | — | 620–632 MiB (706 MiB if loop passes shared nothing) |
+| 0.25 GiB | 9.7% | 634 MiB |
+| 0.5 GiB | 14.7% | 600 MiB |
+| 1 GiB | 62.1% (59–64) | 265 MiB |
+| 1.5 GiB | 74.8% (71–77) | 177 MiB |
+| 2 GiB | 82.8% (80–86) | 120 MiB |
+| 3 GiB | 93.1% (90–95) | 49 MiB |
+
+- **The three loop passes mostly pick different experts.** Reuse within one token saves only about 12%.
+- **Below about 0.6 GiB a cache barely helps,** because one token touches about 620 MiB of distinct experts. From 1 GiB up it pays off quickly. On a 6 GB phone with about 3 GB free, pinning the 1.1 GiB of dense and output weights plus a 1.5–2 GiB expert cache cuts storage reads 3.5–5×.
+
+**Is the phone limited by storage or by the CPU?** On the Mac CPU with the whole file in RAM (`llama-bench -ngl 0 -b 32`), decoding runs at 3.4 tok/s on 2 threads, 6.2 on 6 and 7.3 on 8. The phone manages 1.1 tok/s on 2 threads and 1.3 on 6, with cores at least as fast per thread, which is about 3–5× below the same computation with the weights in RAM. This points to storage reads, and to iOS's own page cache not holding the working set, as a large part of the phone's cost. An explicit cache sized from the table above is the next build. Not yet established: a direct on-phone measurement of read volume (page-fault counters). The Mac `pp64` results (about 1.8 tok/s at every thread count) are not comparable, because Homebrew's build moves large batches to Metal.
+
 ## mlxfast (Swift engine from the Yukon speed competition)
 
 `Layr-Labs/mlxfast-inkling2-mini-engine` at `9a6a899`, the current record, which reached 128.0 tok/s on an M5 Max against a 67.8 baseline. It was built from source, with no prebuilt tools. The checkpoint is the pinned original `thinkingmachines/Inkling-2-Mini@fcd43a42`: NVFP4 and MXFP8 experts with BF16 elsewhere, 19.5 GB. The engine was driven with the six fixed prompts by `mac-inkling-mlxfast-speed.py`, through its worker's free-run decode.
