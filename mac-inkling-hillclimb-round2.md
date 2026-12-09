@@ -226,3 +226,32 @@ Quality, through `smol-server` (2 GiB cache), with the same harness and effort `
 - **The architecture the phone needs already exists:** dense weights resident, an owned LFU expert cache and Metal IO streaming. On a Mac it decodes at about 16 tok/s with a phone-sized memory budget of about 3.1 GB. The best llama.cpp phone runs reach 2.0 tok/s.
 - **UD-IQ1_S loses some instruction following** (5/9 against 7/9). To keep Bonsai's quality, smol-metal must accept Bonsai's `token_embd` type, or run a higher-bit unsloth file (UD-IQ2_XXS is 8.49 GB).
 - **Not established yet:** iOS support. smol-metal is macOS-only, and its CPU path is tuned for M1 P-cores and AMX. The A16 has a 5-core GPU and slower flash, so phone speed will be well below the Mac's.
+
+### smol-metal on the Bonsai file
+
+Bonsai stores `token_embd` as Q8_0; smol-metal only had an IQ4_XS embedding kernel. Adding `ink_embed_q8_0` and letting the loader pick it by type was the only change needed: Bonsai's experts (IQ2_XXS / IQ1_S gate-up, Q2_0 down), attention and output types were already supported. Patch: `smol-metal-inkling/smol-metal-q8-embed-and-checker.patch` (on smol-metal `7fb7f29`; not sent upstream).
+
+| M1 Pro, `smol-check --prompt-tok 256 --decode 128`, 2 GiB expert cache | Prefill | Decode | Cache hit |
+|---|---|---|---|
+| UD-IQ1_S | 69.1 tok/s | 16.18 tok/s | 89.7% |
+| **Bonsai IQ2_XXS** (1.09 GiB resident + 2.0 GiB cache + 0.2 GiB KV) | **90.6 tok/s** | **18.37 tok/s** | 90.7% |
+
+**Same computation as llama.cpp.** `ink-vs-llama` (in the patch) runs both engines on the same tokens and compares the greedy pick at every position, with smol-metal fed llama.cpp's tokens (teacher-forced):
+
+| | Same top token |
+|---|---|
+| 3 prompts × 64 tokens, vs llama.cpp CPU | 188/192 |
+| same, vs llama.cpp Metal | 189/192 |
+| Multi-IF 1582 turn 1, llama.cpp's full 401-token reply | 395/401 |
+
+Every disagreement is a near-tie (top-two logit gap 0.005–0.35). Free-running text therefore drifts after 14–28 tokens, as it also does between llama.cpp CPU and Metal.
+
+Quality, same harness and effort `low`:
+
+| | GSM8K (30) | Multi-IF strict | Median decode in eval |
+|---|---|---|---|
+| **smol-metal · Bonsai · 2 GiB cache** | 29/30 | 4/9 | 14.4 tok/s |
+| llama.cpp Metal · Bonsai · fully resident | 29/30 | 7/9 | 16.2 tok/s |
+| smol-metal · UD-IQ1_S · 2 GiB cache | 28/30 | 5/9 | 11.6 tok/s |
+
+GSM8K matches. Multi-IF differs on 3 of 9 turns: the 1582 thread (smol writes `*****` where `******` was asked, which fails all three turns' separator check) and one keyword check in 3204. On 1582 turn 1, smol-metal agrees with llama.cpp's reply token for token except at 6 near-ties, including agreeing on the six-star separator; its own run took a different word at token 70 (a 0.04-logit tie) and ended up on a different answer. With 9 turns, a single drift like that moves the score by 3, so this slice cannot separate the two engines; a larger Multi-IF sample is needed before calling a quality difference.
