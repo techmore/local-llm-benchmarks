@@ -18,6 +18,7 @@ Workload for the decode column: effort low, temperature 0, 4096-token cap, one r
 | [TensorFold](https://github.com/ThinkOffApp/tensorfold-iphone) 1.4.0 | `grant-ai/Inkling-2-Mini-EXL3` 2.67 bpw + DFlash2 drafter, 10.1 GB | measured (8 questions) | 15.5 tok/s | 8/8 of 8 | — | Small checkpoint; the engine behind our iPhone Qwen 4 app | Drafter does not help on M1; slow model load | [mac-inkling-runtimes.md](mac-inkling-runtimes.md) |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) 1.1.1 | GSQ-RCO Q2_K_XL GGUF, 9.8 GB | measured (8 questions) | 15.8 tok/s | 7/8 of 8 | — | Same engine family as the iPhone Inkling pilot; GGUF quants go down to 1-bit | Does not parse Inkling thinking (needs `--reasoning-format none`); slowest here | [mac-inkling-runtimes.md](mac-inkling-runtimes.md) |
 | mlx-serve | `mlx-community/Inkling-2-Mini-oQ2.5e-mtp`, 11.6 GB (2–3-bit experts, 8-bit attention) | open, running now | | | | Fewer bytes per token on a bandwidth-bound chip; same server, no new software | Quality cost unknown | pending |
+| [nanoattention](https://github.com/justrach/nanoattention) v0.3.76 | `mlx-community/Inkling-2-Mini-4bit` 17.3 GB + `incoai/Inkling-2-Mini-DFlash2` drafter 1 GB | **open, top lead** | | | | Native Zig/Metal engine with Inkling support; its DFlash2 drafter averages about 4.6 accepted tokens per verify (vs omlx MTP's 2.2); publisher reports 57 → 148 tok/s on an M3 Ultra and an M1 Max kernel branch that doubles raw Qwen 4 decode (35 → 75 tok/s); MIT, prebuilt 1.6 MB CLI | Every number is from M3 Ultra, M1 Max or M4 Pro (2× our bandwidth or more); Qwen 4 path needs 31 GB, too big for us; its OpenAI server is a Python adapter | [publisher eval](https://github.com/justrach/nanoattention/blob/main/benchmarks/inkling-eval-v034.md) · [M1 Max notes](https://github.com/justrach/nanoattention/blob/main/docs/M1_MAX_APPLE7.md) |
 | [warpgrid](https://github.com/cglab-public/warpgrid) v0.7.6 | official NVFP4, or `cglab-org/Inkling-2-Mini-Q3-warpgrid` 13.8 GB | open | | | | From-scratch C++/Metal engine written for Inkling's loops, AttnRes, sconv and DSpark; DFlash2 drafting; the closest thing to the "custom engine" idea | Publisher's own 16 GB M4 mini figures (15–19 tok/s at 3-bit) are below our mlx-serve; Metal 4 required; 43 stars, changes daily; own checkpoint format | publisher README |
 | [Exo](https://github.com/exo-explore/exo), Llama App, SGLang, vLLM | — | not tried | | | | Listed on the official model card | SGLang/vLLM target CUDA; Exo is for multi-device clusters | [model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
 | [Yukon MLX track](https://www.yukon.org/mlxfast) Swift/Metal engine | staged checkpoint | open | | | | Speed challenge entries focused on batch-1 decode | Needs its own staged checkpoint; scoring tuned to M5 Max | [research.md](research.md) |
@@ -28,7 +29,7 @@ Workload for the decode column: effort low, temperature 0, 4096-token cap, one r
 |---|---|---|---|---|---|---|
 | llama.cpp 1.1.1 | Unsloth UD-IQ4_XS, 31 GB | **measured, former daily server** | 26–30 tok/s; 0.4 s to first text | Keeps the 11.5 GB per-layer table on the CPU side (`-ot per_layer_token_embd=CPU`), so it fits; MTP depth 1 gives +4% on short prompts | 18–20 GB resident; heavy swap alongside other models | [README.md](README.md) · [sustained-mac.md](sustained-mac.md) |
 | Ollama | every Qwen 4 tag | ruled out | | | All tags are 36 GB or more | — |
-| [nanoattention](https://github.com/justrach/codegraff) | MLX 4-bit text, 31.3 GB | ruled out | | DFlash2 drafter idea | MLX keeps the whole model on the GPU; 31 GB will not fit in 21 GiB; M1 never tested by the authors | — |
+| [nanoattention](https://github.com/justrach/nanoattention) | MLX 4-bit text, 31.3 GB | ruled out | | DFlash2 drafter idea | MLX keeps the whole model on the GPU; 31 GB will not fit in 21 GiB; M1 never tested by the authors | — |
 | TensorFold (Mac) | — | ruled out | | | Rejects the phone's NVFP4 Qwen 4 files (`UnsupportedQuantization`); Qwen 4 not in its Mac catalog | — |
 | omlx | `oQ4e-mtp`, 33 GB | measured once, Dec 4 | 9.9 tok/s | | Too big for GPU memory; about half the weights reloaded each request | — |
 | [Aurora Lily](https://github.com/aurora-silicon/aurora-lily) | UD-IQ1_M | open | | Expert store and cache under memory pressure; MTP | Linux/Vulkan through Asahi, which supports M1/M2 only | [serving-research.md](serving-research.md) |
@@ -43,11 +44,19 @@ Workload for the decode column: effort low, temperature 0, 4096-token cap, one r
 | [smol-metal](research.md) | Qwen 4 | open | Publisher: 12.4 tok/s decode on an 8 GB M1 | Metal I/O, bounded expert cache, sparse embedding reads | No Inkling support | [research.md](research.md) |
 | mlx-swift / mlx-serve on iOS | — | ruled out for Inkling today | | | MLX keeps all weights resident; even the 11.6 GB oQ2.5e is twice the phone's RAM | — |
 
+## Small and mid-size baselines
+
+| Model | Size | Status | Why it is in the comparison |
+|---|---|---|---|
+| [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) | 1.7B dense, ~1.9 GB at 8-bit | measured on iPhone; Mac run pending | Liquid's only LFM3 text model. The fast, small floor: what a phone-sized model scores on the same tests. iPhone: 33.8 tok/s, 7/8 Multi-IF strict, 0/6 known-answer ([iphone14-lfm3.md](iphone14-lfm3.md)) |
+| [LFM2.5-24B-A2B](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B) | 24B MoE, ~2B active | open | Liquid's largest text model; similar total size to Inkling but less work per token and no thinking |
+
 ## Other projects looked at
 
 | Project | What it is | Verdict |
 |---|---|---|
-| [codegraff](https://github.com/justrach/codegraff) | Terminal coding agent | Not a runtime; no local speed numbers. Its sibling nanoattention is covered above. |
+| [codegraff](https://github.com/justrach/codegraff) | Terminal coding agent | Not a runtime; no local speed numbers. Can use nanoattention as a local provider. |
+| [nanoui](https://github.com/justrach/nanoui) | Zig GPU-drawn UI framework for macOS, iOS and others | Not inference; a possible shell for a native iOS chat app. |
 | [lotar inkling-2-mini-rtx](https://github.com/lotar/inkling-2-mini-rtx) | NVIDIA recipe with best-of-n serving | CUDA only; its prefill and decode split is a useful reporting model. |
 | [Seppia](https://github.com/sfumato-ai/seppia) | CUDA runtime that streams Qwen 4's per-layer table rows | Idea worth copying for the iPhone; CUDA only. |
 | Theta (Weightspace Labs) | Training in weight space | No Qwen 4 or Inkling checkpoint to test. |
