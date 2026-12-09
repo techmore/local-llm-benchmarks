@@ -1,3 +1,19 @@
+// Heat pacing (INKLING_PACE=1): nominal runs flat out; fair sleeps as long as the last engine call took
+// (about a 50% duty cycle); serious pauses until the phone is back to fair.
+static bool paceOn(){return [NSProcessInfo.processInfo.environment[@"INKLING_PACE"] isEqualToString:@"1"];}
+static std::atomic<bool> livePaused{false};
+static void pace(double lastCompute,double &paused,double &slept){
+    if(!paceOn())return;
+    int h=heatClass();
+    if(h>=2){
+        livePaused=true;const double t0=now();
+        while(heatClass()>=2 && now()-t0<600)std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        paused+=now()-t0;livePaused=false;
+    } else if(h==1 && lastCompute>0){
+        const double d=std::min(lastCompute,5.0);
+        std::this_thread::sleep_for(std::chrono::milliseconds((int)(d*1000)));slept+=d;
+    }
+}
 static const char *sharedSystem = "You are running entirely on this iPhone through the TensorFold engine. You work offline and need no internet connection. The app reads your answers aloud when the user asks by voice.";
 struct StageGuard {
     Thermal thermal;
@@ -13,9 +29,12 @@ struct StageGuard {
     }) {}
     ~StageGuard(){running=false;monitor.join();}
     std::string reason(){
-        if(thermal.stop()) return "ThermalRework";
+        if(paceOn()){
+            if(heatClass()>=3) return "ThermalCritical";
+            if(thermal.row()&&[thermal.row()[@"hotSecondsLower"] doubleValue]>900) return "ThermalRework";
+        } else if(thermal.stop()) return "ThermalRework";
         if(os_proc_available_memory()<192ULL*1024*1024) return "MemoryReserve";
-        if(now()-start>600) return "StageTimeBudget";
+        if(now()-start>(paceOn()?2400:600)) return "StageTimeBudget";
         return {};
     }
     static bool abort(void *ctx){return !static_cast<StageGuard*>(ctx)->reason().empty();}
@@ -76,7 +95,11 @@ static void multiIF(NSURL *file) {
             llama_memory_clear(llama_get_memory(ctx.get()),true);reuse=0;
         }
         logEvent(@"submit",@{@"id":key,@"resetBefore":@(reset),@"freshTokens":@(ids.size()-reuse),@"cachedTokens":@(reuse),@"thermal":@(heatClass())});
+        double paused=0,paceSleep=0,lastCompute=0;
         auto decode=[&](llama_token *ptr,int n){
+            pace(lastCompute,paused,paceSleep);
+            const double callStart=now();
+            struct Timer{double &out;double t0;~Timer(){out=now()-t0;}} timer{lastCompute,callStart};
             auto reason=guard.reason();
             if(!reason.empty())throw std::runtime_error(reason);
             if(llama_decode(ctx.get(),llama_batch_get_one(ptr,n))!=0){
@@ -134,13 +157,13 @@ static void multiIF(NSURL *file) {
         NSString *reply=ns(visible);
         if(!reply){while(!visible.empty()&&!(reply=ns(visible)))visible.pop_back();}
         if(!reply)reply=@"";
-        logEvent(@"answer",@{@"id":key,@"reply":reply,@"completed":@(completed),@"hasVisibleAnswer":@(first>=0),@"visibleTokens":@(visibleTokens),@"hiddenTokens":@(hidden),@"thinkingForcedClosed":@(forcedClose),@"generatedTokens":@(generated),@"finishReason":ns(finish),@"freshTokens":@(ids.size()-reuse),@"prefillSeconds":@(prefill),@"turnSeconds":@(elapsed),@"decodeSeconds":@(prefill>=0?elapsed-prefill:0),@"firstVisibleSeconds":first<0?(id)NSNull.null:@(first),@"peakBytes":@(guard.peak.load()),@"thermal":@(heatClass())});
+        logEvent(@"answer",@{@"id":key,@"reply":reply,@"completed":@(completed),@"hasVisibleAnswer":@(first>=0),@"visibleTokens":@(visibleTokens),@"hiddenTokens":@(hidden),@"thinkingForcedClosed":@(forcedClose),@"pausedSeconds":@(paused),@"paceSleepSeconds":@(paceSleep),@"generatedTokens":@(generated),@"finishReason":ns(finish),@"freshTokens":@(ids.size()-reuse),@"prefillSeconds":@(prefill),@"turnSeconds":@(elapsed),@"decodeSeconds":@(prefill>=0?elapsed-prefill:0),@"firstVisibleSeconds":first<0?(id)NSNull.null:@(first),@"peakBytes":@(guard.peak.load()),@"thermal":@(heatClass())});
         // Reconstruct published visible conversation only. Never store or replay private reasoning as text.
         dialog=turnBase;
         dialog+="<|message_model|><|content_text|>"+visible+"<|end_message|>";
         dialog+="<|content_model_end_sampling|>";
         const double rest=now();
-        while(completed && (heatClass()>=2 || (i+1==tasks.count && now()-rest<30)) && guard.reason().empty())
+        while(completed && (heatClass()>=(paceOn()?1:2) || (i+1==tasks.count && now()-rest<30)) && guard.reason().empty())
             std::this_thread::sleep_for(std::chrono::milliseconds(250));
         NSDictionary *thermals=guard.thermal.row();
         logEvent(@"gate",@{@"id":key,@"thermal":thermals,@"recoverySeconds":@(now()-rest)});

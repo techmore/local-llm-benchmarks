@@ -44,6 +44,8 @@ struct WeightPin {
     int fd = -1; uint8_t *base = nullptr; size_t length = 0, page = (size_t)getpagesize();
     // stats
     uint64_t densePinned = 0, denseFailed = 0; int firstErrno = 0;
+    int readahead = 0;                 // 1 = madvise(WILLNEED) on the mapping, 2 = fcntl(F_RDADVISE) on the file
+    uint64_t advisedBytes = 0, advises = 0; double adviseSeconds = 0;
     uint64_t capacity = 0, used = 0, hits = 0, misses = 0, evictions = 0, lockFailures = 0;
     double lockSeconds = 0;
     std::list<int> lru; std::unordered_map<int, std::list<int>::iterator> where;
@@ -107,6 +109,22 @@ struct WeightPin {
         lockSeconds += CFAbsoluteTimeGetCurrent() - t0;
         lru.push_front(key); where[key] = lru.begin(); used += need;
     }
+    // Ask the OS to start reading every slice of the chosen experts now, all at once, before the matmul faults them in.
+    void advise(int layer, int e) {
+        const double t0 = CFAbsoluteTimeGetCurrent();
+        for (auto &s : expertBase[layer]) {
+            const uint64_t off = s.offset + (uint64_t)e * s.bytes;
+            if (readahead == 1) {
+                const uint64_t a = off / page * page;
+                madvise(base + a, (size_t)(off + s.bytes - a), MADV_WILLNEED);
+            } else {
+                struct radvisory ra; ra.ra_offset = (off_t)off; ra.ra_count = (int)s.bytes;
+                if (fcntl(fd, F_RDADVISE, &ra) != 0 && !firstErrno) firstErrno = errno;
+            }
+            advisedBytes += s.bytes; advises++;
+        }
+        adviseSeconds += CFAbsoluteTimeGetCurrent() - t0;
+    }
     // ggml graph callback: watch only the expert-choice tensors.
     static bool callback(ggml_tensor *t, bool ask, void *user) {
         if (strncmp(t->name, "ffn_moe_topk-", 13) != 0) return ask ? false : true;
@@ -117,13 +135,13 @@ struct WeightPin {
         ggml_backend_tensor_get(t, ids.data(), 0, ids.size() * sizeof(int32_t));
         std::lock_guard<std::mutex> g(self->mutex);
         std::vector<bool> seen(self->nExperts, false);
-        for (int32_t e : ids) if (e >= 0 && e < self->nExperts && !seen[e]) { seen[e] = true; self->touch(layer, e); }
+        for (int32_t e : ids) if (e >= 0 && e < self->nExperts && !seen[e]) { seen[e] = true; if (self->readahead) self->advise(layer, e); else self->touch(layer, e); }
         return true;
     }
     NSDictionary *row() {
         std::lock_guard<std::mutex> g(mutex);
         return @{@"densePinnedBytes":@(densePinned), @"denseFailedBytes":@(denseFailed), @"capacityBytes":@(capacity),
                  @"cachedBytes":@(used), @"hits":@(hits), @"misses":@(misses), @"evictions":@(evictions),
-                 @"lockFailures":@(lockFailures), @"lockSeconds":@(lockSeconds), @"firstErrno":@(firstErrno)};
+                 @"lockFailures":@(lockFailures), @"readahead":@(readahead), @"advisedBytes":@(advisedBytes), @"advises":@(advises), @"adviseSeconds":@(adviseSeconds), @"lockSeconds":@(lockSeconds), @"firstErrno":@(firstErrno)};
     }
 };

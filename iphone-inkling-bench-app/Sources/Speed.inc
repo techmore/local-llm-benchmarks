@@ -8,11 +8,11 @@ static void speedRun(NSURL *file) {
     if(heatClass()!=0) setStage(@"Waiting for the phone to be cool");
     while(heatClass()!=0 && now()-start<900)std::this_thread::sleep_for(std::chrono::milliseconds(250));
     if(heatClass()!=0)throw std::runtime_error("NominalPreflightTimeout");
-    WeightPin pin; pin.capacity=cacheMB<<20;
+    WeightPin pin; pin.capacity=cacheMB<<20; pin.readahead=envInt(@"INKLING_READAHEAD",0);
     if(!pin.open(file.fileSystemRepresentation,[NSBundle.mainBundle URLForResource:@"bonsai-layout" withExtension:@"json"]))throw std::runtime_error("layout or map failed");
     IoCounters io0=readIo(); double t0=now();
     if(pinDense||cacheMB) pin.pinDense();
-    logEvent(@"runStart",@{@"threads":@(threads),@"batch":@(batch),@"tokens":@(maxTokens),@"cacheMB":@(cacheMB),@"pinDense":@(pinDense||cacheMB),
+    logEvent(@"runStart",@{@"threads":@(threads),@"batch":@(batch),@"tokens":@(maxTokens),@"cacheMB":@(cacheMB),@"readahead":@(pin.readahead),@"pinDense":@(pinDense||cacheMB),
         @"pinSeconds":@(now()-t0),@"pinDiskRead":@(readIo().diskRead-io0.diskRead),@"pin":pin.row(),@"footprint":@(footprint()),
         @"available":@(os_proc_available_memory()),@"thermal":@(heatClass()),@"battery":@(UIDevice.currentDevice.batteryLevel),@"power":@(UIDevice.currentDevice.batteryState)});
     double openStart=now();
@@ -21,7 +21,7 @@ static void speedRun(NSURL *file) {
     std::unique_ptr<llama_model,decltype(&llama_model_free)> model(llama_model_load_from_file(file.fileSystemRepresentation,mp),llama_model_free);
     if(!model)throw std::runtime_error("ModelOpenFailed");
     auto cp=llama_context_default_params();cp.n_ctx=512;cp.n_batch=batch;cp.n_ubatch=batch;cp.n_threads=threads;cp.n_threads_batch=threads;cp.offload_kqv=false;cp.op_offload=false;
-    if(cacheMB){cp.cb_eval=WeightPin::callback;cp.cb_eval_user_data=&pin;}
+    if(cacheMB||pin.readahead){cp.cb_eval=WeightPin::callback;cp.cb_eval_user_data=&pin;}
     std::unique_ptr<llama_context,decltype(&llama_free)> ctx(llama_init_from_model(model.get(),cp),llama_free);
     if(!ctx)throw std::runtime_error("ContextOpenFailed");
     const llama_vocab *v=llama_model_get_vocab(model.get());

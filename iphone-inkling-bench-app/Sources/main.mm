@@ -19,6 +19,7 @@
 using Tokens = std::vector<llama_token>;
 using Clock = std::chrono::steady_clock;
 static double now() { return std::chrono::duration<double>(Clock::now().time_since_epoch()).count(); }
+static bool paceFlag(){return [NSProcessInfo.processInfo.environment[@"INKLING_PACE"] isEqualToString:@"1"];}
 static int heatClass() { return (int)[NSProcessInfo processInfo].thermalState; }
 static NSString *ns(const std::string &s) { return [[NSString alloc] initWithBytes:s.data() length:s.size() encoding:NSUTF8StringEncoding]; }
 static double boot;
@@ -67,7 +68,7 @@ static int tallyDone=0, tallyStopped=0, tallyBest=0, tallyRegress=0;
 static NSURL *historyURL(){return [[[NSFileManager.defaultManager URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask] firstObject] URLByAppendingPathComponent:@"bonsai-history.json"];}
 static NSString *envOr(NSString *k,NSString *d){NSString *v=NSProcessInfo.processInfo.environment[k];return v.length?v:d;}
 static NSString *configKey(){
-    return [NSString stringWithFormat:@"t%@ b%@ pin%@ cache%@ think%@",envOr(@"INKLING_THREADS",@"2"),envOr(@"INKLING_BATCH",@"8"),envOr(@"INKLING_PIN",@"1"),envOr(@"INKLING_CACHE_MB",@"0"),envOr(@"INKLING_THINK_BUDGET",@"0")];
+    return [NSString stringWithFormat:@"t%@ b%@ pin%@ cache%@ think%@%@%@",envOr(@"INKLING_THREADS",@"2"),envOr(@"INKLING_BATCH",@"8"),envOr(@"INKLING_PIN",@"1"),envOr(@"INKLING_CACHE_MB",@"0"),envOr(@"INKLING_THINK_BUDGET",@"0"),paceFlag()?@" paced":@"",[envOr(@"INKLING_READAHEAD",@"0") isEqualToString:@"0"]?@"":[@" ra" stringByAppendingString:envOr(@"INKLING_READAHEAD",@"0")]];
 }
 static void renderResults(){
     NSMutableAttributedString *all=[NSMutableAttributedString new];
@@ -104,6 +105,7 @@ static void recordResult(NSString *task,double promptTokens,double prefillS,doub
         renderResults();
     });
 }
+static bool livePausedFlag();
 static NSString *statusLine(){
     std::lock_guard<std::mutex> g(stageMutex);
     if(stageStart==0)stageStart=now();
@@ -111,6 +113,8 @@ static NSString *statusLine(){
     int h=heatClass();
     NSMutableString *s=[NSMutableString stringWithFormat:@"%@\n%.0f s · %@ · %.1f GB free",stageText,now()-stageStart,h<4?heat[h]:@"?",os_proc_available_memory()/1e9];
     if(liveTaskCount>0)[s appendFormat:@" · task %d/%d",liveTask.load(),liveTaskCount.load()];
+    if(livePausedFlag())[s appendString:@"\nPAUSED: cooling (serious heat)"];
+    else if(paceFlag()&&h==1)[s appendString:@" · paced (fair heat)"];
     const int read=liveRead.load(), total=livePromptTotal.load(), tok=liveTokens.load(), cap=liveMax.load();
     if(read>=0 && read<total){
         const double el=now()-liveReadStart.load();
@@ -279,6 +283,7 @@ static void probe(NSURL *file) {
 #include "Pin.h"
 #include "MultiIF.inc"
 #include "Speed.inc"
+static bool livePausedFlag(){return livePaused.load();}
 @interface Scene: UIResponder<UIWindowSceneDelegate>
 @property(nonatomic,strong) UIWindow *window;
 @end

@@ -181,3 +181,48 @@ The app now locks the dense weights by default (`INKLING_PIN=0` turns it off). `
 - **First proper Multi-IF answer on the phone.** The reply opens with an extra `******` before the first critique; the Mac's reply did not.
 - **Speed:** prompt reading 2.6× the first run (0.97 tok/s); writing 1.6× (1.12 tok/s).
 - **Heat still ends the run** after the first task, about 2.2 minutes in. The phone was charging (power state 2), which adds heat. Next: pace generation, or a cool-down wait between tasks that tolerates fair or serious for a while.
+
+### Paced Multi-IF (stopped after 2 of 9)
+
+`INKLING_PACE=1`: full speed at nominal; at fair, sleep as long as the last engine call took; at serious, pause until fair; between tasks, wait for fair. A task stops only at critical, or after 15 minutes at serious. Receipt: `iphone14-inkling-bonsai-multi-if-paced.jsonl`.
+
+| Turn | Prompt | Writing (incl. pacing) | Pacing sleep | Answer |
+|---|---|---|---|---|
+| 1582 / 1 | 109 tokens in 43.8 s | 156 tokens in 204 s | 99 s | two critiques, EOS |
+| 1582 / 2 | 188 tokens in 70.2 s | 157 tokens in 310 s | 68 s | contains all three required keywords, EOS |
+
+The phone stayed at fair, with no serious pauses. Pacing works but costs about 5–6 minutes per turn, so the run was stopped to free the phone.
+
+### Expert read-ahead (`F_RDADVISE`) on the phone: rejected
+
+The `ffn_moe_topk` callback asks the file system to start reading all slices of the chosen experts (`fcntl F_RDADVISE`) before the matmul faults them in. On the Mac (6 threads, dense weights locked) this doubled decode (2.70 to 5.45 tok/s); `madvise(WILLNEED)` was slower (1.70). Receipt: `iphone14-inkling-bonsai-readahead-ab.jsonl`.
+
+| iPhone 14 Pro, 4 threads, dense locked | Prompt | Decode | Storage reads in decode |
+|---|---|---|---|
+| Read-ahead off (2 runs) | 2.38–2.49 tok/s | 1.64 tok/s | 6.9–7.2 GB |
+| F_RDADVISE (2 runs) | 1.48–1.58 tok/s | 1.20–1.27 tok/s | 23.9–24.6 GB |
+
+With about 3 GB free, iOS evicts the read-ahead pages before they are used, so reads more than triple. On the phone, experts have to be read into memory the engine owns, not hinted to the page cache.
+
+## smol-metal (custom Metal engine that streams experts)
+
+[`hyperionaidev/smol-metal`](https://github.com/hyperionaidev/smol-metal) at `7fb7f29`, MIT, about 19k lines of Objective-C++ and Metal, built from source against llama.cpp b12977. It reads an unmodified GGUF, keeps dense weights resident, and streams experts with `MTLIOCommandQueue` into an aged-LFU expert cache it owns. It needs `token_embd` in IQ4_XS, so it refuses the Bonsai file. These runs use `unsloth/Inkling-2-Mini-GGUF` `Mainline_Support/Inkling-2-Mini-UD-IQ1_S` (7.76 GB, sha256 `17a7ff34acb0e1fe…`) with default engine settings (exact top-8 routing).
+
+Speed (`smol-check --ctx 4096 --prompt-tok 256 --decode 128`, M1 Pro, while mlx-serve held its 17 GB):
+
+| Expert cache | Resident + cache + KV | Prefill | Decode | Cache hit |
+|---|---|---|---|---|
+| 2 GiB | 0.87 + 2.0 + 0.2 GB | 69.1 tok/s | 16.18 tok/s | 89.7% |
+| 3 GiB | 0.87 + 3.0 + 0.2 GB | 110.1 tok/s | 18.21 tok/s | 92.2% |
+
+Quality, through `smol-server` (2 GiB cache), with the same harness and effort `low` as the Bonsai row. Files are in `smol-metal-inkling/`.
+
+| | GSM8K (30) | Multi-IF strict | Median decode in the eval |
+|---|---|---|---|
+| smol-metal · UD-IQ1_S · 2 GiB cache | 28/30 | 5/9 (9/9 completed) | 11.6 tok/s |
+| llama.cpp Metal · Bonsai IQ2_XXS · fully resident | 29/30 | 7/9 | 16.2 tok/s |
+| mlx-serve · oQ4e-mtp (reference) | 29/30 | 7/9 | 30.3 tok/s |
+
+- **The architecture the phone needs already exists:** dense weights resident, an owned LFU expert cache and Metal IO streaming. On a Mac it decodes at about 16 tok/s with a phone-sized memory budget of about 3.1 GB. The best llama.cpp phone runs reach 2.0 tok/s.
+- **UD-IQ1_S loses some instruction following** (5/9 against 7/9). To keep Bonsai's quality, smol-metal must accept Bonsai's `token_embd` type, or run a higher-bit unsloth file (UD-IQ2_XXS is 8.49 GB).
+- **Not established yet:** iOS support. smol-metal is macOS-only, and its CPU path is tuned for M1 P-cores and AMX. The A16 has a 5-core GPU and slower flash, so phone speed will be well below the Mac's.
