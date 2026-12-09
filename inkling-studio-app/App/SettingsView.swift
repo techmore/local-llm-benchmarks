@@ -73,9 +73,9 @@ struct SettingsView: View {
         .navigationTitle("Settings")
     }
 
-    private var modelExists: Bool { FileManager.default.fileExists(atPath: store.engine.modelPath) }
+    private var modelExists: Bool { FileManager.default.fileExists(atPath: store.engine.resolvedModelPath) }
     private var modelStatus: String {
-        guard let a = try? FileManager.default.attributesOfItem(atPath: store.engine.modelPath),
+        guard let a = try? FileManager.default.attributesOfItem(atPath: store.engine.resolvedModelPath),
               let size = a[.size] as? NSNumber else { return "Not found" }
         return String(format: "%.2f GB · found", size.doubleValue / 1e9)
     }

@@ -38,6 +38,7 @@ enum AppSection: String, CaseIterable, Identifiable {
 
 struct RootView: View {
     @Environment(EngineHost.self) private var engine
+    @Environment(BenchRunner.self) private var bench
     @State private var selection: AppSection = AppSection(rawValue: ProcessInfo.processInfo.environment["STUDIO_TAB"] ?? "") ?? .chat
     private let tick = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
@@ -50,7 +51,14 @@ struct RootView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
-        .onReceive(tick) { _ in engine.sample() }
+        .onReceive(tick) { _ in
+            engine.sample()
+#if os(iOS)
+            // Keep the screen awake while the model works: a locked iPhone suspends the app mid-run.
+            let working = engine.busy || bench.running != nil
+            if UIApplication.shared.isIdleTimerDisabled != working { UIApplication.shared.isIdleTimerDisabled = working }
+#endif
+        }
     }
 
     @ViewBuilder func content(for s: AppSection) -> some View {

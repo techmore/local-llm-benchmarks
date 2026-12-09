@@ -12,7 +12,7 @@ struct BenchView: View {
             EngineStatusBar()
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    runCards
+                    if DeviceInfo.isPhone { compactCards } else { runCards }
                     if runner.running != nil { liveCard }
                     board
                 }
@@ -30,6 +30,37 @@ struct BenchView: View {
         guard let name = ProcessInfo.processInfo.environment["STUDIO_AUTORUN"], let t = BenchTest(rawValue: name),
               runner.running == nil else { return }
         Task { _ = await runner.run(t, store: store, engine: engine) }
+    }
+
+    @State private var showInfo: BenchTest?
+
+    /// On the iPhone each test is one compact row, so the history board stays on screen.
+    private var compactCards: some View {
+        VStack(spacing: 8) {
+            ForEach(BenchTest.allCases) { t in
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 6) {
+                            Text(t.title).font(.headline)
+                            Button { showInfo = showInfo == t ? nil : t } label: { Image(systemName: "info.circle") }
+                                .buttonStyle(.borderless).accessibilityLabel("About \(t.title)")
+                            if let b = bestHere(t) { Text(bestText(b)).font(.caption.monospacedDigit()).foregroundStyle(.green) }
+                        }
+                        Text(settingsLine(t)).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                        if showInfo == t { Text(t.blurb).font(.caption).foregroundStyle(.secondary) }
+                    }
+                    Spacer(minLength: 4)
+                    Button {
+                        Task { _ = await runner.run(t, store: store, engine: engine) }
+                    } label: { Image(systemName: runner.running == t ? "hourglass" : "play.fill") }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(runner.running != nil || engine.busy)
+                    .accessibilityLabel("Run \(t.title)")
+                }
+                .padding(10)
+                .background(RoundedRectangle(cornerRadius: 12).fill(.background.secondary))
+            }
+        }
     }
 
     private var runCards: some View {

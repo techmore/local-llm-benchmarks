@@ -98,13 +98,31 @@ final class BenchRunner {
         return max(remaining, 0)
     }
 
+#if os(macOS)
+    /// Another inference engine using real CPU right now (it also competes for the GPU and SSD).
+    static func otherEngineBusy() -> String? {
+        let p = Process(); p.executableURL = URL(fileURLWithPath: "/bin/ps"); p.arguments = ["-Ao", "pcpu=,comm="]
+        let pipe = Pipe(); p.standardOutput = pipe
+        guard (try? p.run()) != nil else { return nil }
+        p.waitUntilExit()
+        let out = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+        for line in out.split(separator: "\n") {
+            let parts = line.trimmingCharacters(in: .whitespaces).split(separator: " ", maxSplits: 1)
+            guard parts.count == 2, let cpu = Double(parts[0]), cpu > 30 else { continue }
+            let name = (String(parts[1]) as NSString).lastPathComponent
+            if ["smol-server", "llama-server", "ollama", "mlx-serve"].contains(where: { name.hasPrefix($0) }) { return name }
+        }
+        return nil
+    }
+#endif
+
     func stop(_ engine: EngineHost) { stopRequested = true; engine.cancel() }
 
     private func coolDown() async {
-        guard ProcessInfo.processInfo.thermalState.rawValue >= 2 else { return }
+        guard ProcessInfo.processInfo.thermalState.rawValue >= 1 else { return }
         cooling = true
         let t0 = Date()
-        while ProcessInfo.processInfo.thermalState.rawValue >= 2, Date().timeIntervalSince(t0) < 600, !stopRequested {
+        while ProcessInfo.processInfo.thermalState.rawValue >= 1, Date().timeIntervalSince(t0) < 900, !stopRequested {
             try? await Task.sleep(for: .seconds(2))
         }
         cooling = false
@@ -146,6 +164,7 @@ final class BenchRunner {
         switch test {
         case .speed:
             itemCount = 1; itemIndex = 1; itemLabel = "Refrigerator prompt, 48 tokens"
+            if bs.coolBetween { itemLabel = "Waiting for the device to cool"; await coolDown(); itemLabel = "Refrigerator prompt, 48 tokens" }
             if let res = await turn(GenRequest(messages: [(.user, Fixtures.speedPrompt)], effort: .none, maxTokens: 48, temperature: 0)) {
                 lines.append(String(format: "read %d tok in %.1f s (%.2f tok/s) · wrote %d tok in %.1f s (%.2f tok/s) · %@",
                                     res.stats.promptTokens, res.stats.prefillSeconds, res.stats.prefillTps,
@@ -194,6 +213,7 @@ final class BenchRunner {
                 let line = "\(s.pass ? "✓" : "✗") \(t.id) · \(res.stats.generatedTokens) tok, \(String(format: "%.2f", res.stats.decodeTps)) tok/s, \(res.stats.finish)"
                     + (s.failed.isEmpty ? "" : " · failed: " + s.failed.joined(separator: ", "))
                 lines.append(line); r.details.append(line)
+                r.details.append("   reply: " + String(res.answer.replacingOccurrences(of: "\n", with: " ⏎ ").prefix(400)))
             }
             r.passed = passed; r.total = completed ? turns.count : itemIndex
         case .prompts:
@@ -219,6 +239,9 @@ final class BenchRunner {
             try? out.write(to: Store.url("answers.jsonl"), atomically: true, encoding: .utf8)
             r.config += " · \(items.count) prompts"
         }
+#if os(macOS)
+        if let busy = BenchRunner.otherEngineBusy() { r.note = "Shared machine: \(busy) was busy during this run, so speeds are understated" }
+#endif
         r.completed = completed
         r.wallSeconds = Date().timeIntervalSince(started)
         r.maxThermal = maxThermal

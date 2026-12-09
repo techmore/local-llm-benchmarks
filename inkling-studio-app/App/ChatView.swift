@@ -53,7 +53,15 @@ struct ChatView: View {
                     .disabled(engine.busy)
             }
         }
-        .onAppear { if currentID == nil { currentID = store.conversations.sorted { $0.updated > $1.updated }.first?.id } }
+        .onAppear {
+            if currentID == nil { currentID = store.conversations.sorted { $0.updated > $1.updated }.first?.id }
+            // STUDIO_CHAT="message" starts a new chat with that message (unattended runs over devicectl).
+            if let msg = ProcessInfo.processInfo.environment["STUDIO_CHAT"], !msg.isEmpty, !Self.autoSent {
+                Self.autoSent = true
+                if let e = ProcessInfo.processInfo.environment["STUDIO_EFFORT"].flatMap(Effort.init(rawValue:)) { lastEffort = e }
+                newChat(); draft = msg; send()
+            }
+        }
     }
 
     private var chatsMenu: some View {
@@ -98,10 +106,17 @@ struct ChatView: View {
             }
             HStack {
                 Picker("Thinking", selection: effortBinding) {
-                    ForEach(Effort.allCases) { Text($0.label).tag($0) }
+                    ForEach(Effort.allCases) { e in
+                        Text(DeviceInfo.isPhone ? "Thinking: \(e.label)" : e.label).tag(e)
+                    }
                 }
+#if os(iOS)
+                .pickerStyle(.menu)
+                .fixedSize()
+#else
                 .pickerStyle(.segmented)
                 .frame(maxWidth: 360)
+#endif
                 .disabled(engine.busy)
                 Spacer()
                 Text(engineCaption).font(.caption2).foregroundStyle(.secondary)
@@ -127,6 +142,8 @@ struct ChatView: View {
         if let space = cut.lastIndex(of: " ") { cut = String(cut[..<space]) }
         return cut.trimmingCharacters(in: .punctuationCharacters.union(.whitespaces)) + "…"
     }
+
+    static var autoSent = false
 
     private func newChat() {
         let c = Conversation(effort: lastEffort)

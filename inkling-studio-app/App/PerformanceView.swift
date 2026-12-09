@@ -43,13 +43,10 @@ struct PerformanceView: View {
             Text("iPhone and Mac, side by side").font(.title2.bold())
             Text("Every run on either device leaves a receipt. Published results from the benchmark repo are included so a new run has something to beat.")
                 .font(.callout).foregroundStyle(.secondary)
-            HStack {
-                Toggle("Include published results", isOn: $includePublished).toggleStyle(.switch).controlSize(.small)
-                Spacer()
+            Toggle("Include published results", isOn: $includePublished).toggleStyle(.switch).controlSize(.small)
 #if os(iOS)
-                Text("Receipts from the Mac arrive when the Mac app syncs with this phone.").font(.caption).foregroundStyle(.secondary)
+            Text("Receipts from the Mac arrive when the Mac app syncs with this phone.").font(.caption).foregroundStyle(.secondary)
 #endif
-            }
             if let m = syncMessage { Text(m).font(.caption).foregroundStyle(.secondary) }
         }
     }
@@ -68,7 +65,8 @@ struct PerformanceView: View {
             GridRow {
                 Text("")
                 ForEach(devices, id: \.self) { d in
-                    Label(d, systemImage: kind(d) == "phone" ? "iphone" : "laptopcomputer").font(.headline)
+                    Label(DeviceInfo.isPhone ? (kind(d) == "phone" ? "iPhone" : "Mac") : d,
+                          systemImage: kind(d) == "phone" ? "iphone" : "laptopcomputer").font(.headline).help(d)
                 }
             }
             Divider()

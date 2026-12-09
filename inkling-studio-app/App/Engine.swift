@@ -100,13 +100,13 @@ final class EngineHost {
     func ensureLoaded(_ s: EngineSettings) async throws -> InkRunner {
         if let r = runner, runnerSettings == s { return r }
         runner = nil; loadedName = nil; sessionOwner = nil
-        guard FileManager.default.fileExists(atPath: s.modelPath) else {
+        guard FileManager.default.fileExists(atPath: s.resolvedModelPath) else {
             throw NSError(domain: "Ink", code: 2, userInfo: [NSLocalizedDescriptionKey:
-                "Model file not found at \(s.modelPath). Copy \(DeviceInfo.modelFile) into the app's documents (Finder › iPhone › Files on the phone)."])
+                "Model file not found at \(s.resolvedModelPath). Copy \(DeviceInfo.modelFile) into the app's documents (Finder › iPhone › Files on the phone)."])
         }
         phase = .loading; status = "Loading \(s.kind.label)…"
         let cfg = InkConfig()
-        cfg.modelPath = s.modelPath
+        cfg.modelPath = s.resolvedModelPath
         cfg.shaderDir = Bundle.main.resourceURL!.appendingPathComponent("SmolShaders").path
         cfg.backend = s.kind == .llama ? .llama : .smol
         cfg.contextSize = s.contextSize; cfg.cacheMiB = s.cacheMiB; cfg.ioThreads = s.ioThreads

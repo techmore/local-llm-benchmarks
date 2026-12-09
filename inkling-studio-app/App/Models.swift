@@ -157,6 +157,14 @@ struct EngineSettings: Codable, Equatable {
     var temperature = 0.6
     var maxTokens = DeviceInfo.isPhone ? 768 : 4096
 
+    /// The model path to open. iOS moves the app's container between installs, so a stored absolute path
+    /// is re-pointed at the same file name in the current documents folder.
+    var resolvedModelPath: String {
+        if FileManager.default.fileExists(atPath: modelPath) { return modelPath }
+        let local = Store.documents.appendingPathComponent((modelPath as NSString).lastPathComponent).path
+        return FileManager.default.fileExists(atPath: local) ? local : modelPath
+    }
+
     var configKey: String {
         switch kind {
         case .smol: "\(cacheMiB >= 1024 && cacheMiB % 1024 == 0 ? "\(cacheMiB / 1024) GiB" : "\(cacheMiB) MiB") cache\(mlock ? " locked" : "") · \(ioThreads) readers · batch \(ubatch)"
