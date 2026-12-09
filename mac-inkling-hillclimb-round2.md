@@ -154,3 +154,17 @@ Replay with `inkling-expert-cache-replay.py` (LRU keyed by layer and expert, col
 
 - **Aurora Linux:** `aurora-inkling-speedtest.sh` runs the same six prompts through omarchy-mlx v0.7.56 on the Mac's Aurora partition, with `mlx-community/Inkling-2-Mini-4bit`. A matching macOS run of that same checkpoint is still to do.
 - **Not measured:** peak memory and thermal state for the llama.cpp rows. The MAPLE GSM8K run was skipped once it looped.
+
+### Pinning weights on the phone (A/B, 2026-12-09)
+
+Same app, speed mode: one 37-token prompt, answer prefilled, 48 tokens, 4 threads, batch 32, each run started at nominal thermal. `inkling-weight-pin.h` locks the dense tensors (1.21 GB) with mlock on a second shared mapping of the GGUF, and optionally keeps an LRU set of experts locked, fed by llama.cpp's `ffn_moe_topk` graph callback. Receipts: `iphone14-inkling-bonsai-pin-ab.jsonl`.
+
+| Run | Prompt reading | Decode | Storage reads during decode |
+|---|---|---|---|
+| Baseline | 1.75 tok/s | 1.55 tok/s | 9.6 GB |
+| **Dense weights locked** | **2.29 tok/s (+31%)** | **2.01 tok/s (+30%)** | 7.3 GB |
+| Dense + 1 GiB expert LRU | 1.05 tok/s | 1.51 tok/s | 13.6 GB |
+
+- **Locking the 1.2 GB of dense weights is a clean win:** 30% faster in both phases, fewer storage reads, and no lock failures. The phone stayed nominal and memory stayed around 2.9 GB available.
+- **A 1 GiB expert cache built from mlock/munlock is worse.** Locking and unlocking took 31.6 s of the run, and reads went up. The Mac showed the same at 1.5 GiB. A useful expert cache needs to copy experts into its own buffers, as TensorFold's phone engine does, not to wire file pages.
+- Still to do: the repeat baseline run failed to launch (CoreDevice error 10004), so ordering effects are unchecked.
