@@ -1,4 +1,4 @@
-# Inkling 2 Mini hill climb on the M1 Pro, round 2: PLD, loop passes, erisinky, two phone quants
+# Inkling 2 Mini hill climb on the M1 Pro, round 2: PLD, loop passes, erisinky, mlxfast, two phone quants
 
 Published 2026-12-09. Raw rows: `mac-inkling-hillclimb-round2-raw.jsonl` (every speed sample, every GSM8K and Multi-IF reply and score, erisinky output, server log excerpts). Round 1: [mac-inkling-hillclimb.md](mac-inkling-hillclimb.md). Method: the pinned inference optimisation skill (see `AGENTS.md`): control, candidate, control; one change at a time; a lossy change must pass the quality tests.
 
@@ -53,8 +53,22 @@ The iPhone app uses llama.cpp. These runs check answer quality on the Mac before
 - **MAPLE: rejected.** All 12 speed samples ran to the 400-token cap. Multi-IF turn 1 of conversation 1582 hit the 4,096-token cap repeating "Could be about mother's duty is nuôi dạy con cái?" with no answer. Pruning half the experts damaged the model, so the run was stopped.
 - llama.cpp decodes Inkling at about half mlx-serve's speed on this Mac at any size, so the Mac-side speed numbers say little about the phone.
 
+## mlxfast (Swift engine from the Yukon speed competition)
+
+`Layr-Labs/mlxfast-inkling2-mini-engine` at `9a6a899`, the current record, which reached 128.0 tok/s on an M5 Max against a 67.8 baseline. It was built from source, with no prebuilt tools. The checkpoint is the pinned original `thinkingmachines/Inkling-2-Mini@fcd43a42`: NVFP4 and MXFP8 experts with BF16 elsewhere, 19.5 GB. The engine was driven with the six fixed prompts by `mac-inkling-mlxfast-speed.py`, through its worker's free-run decode.
+
+| Mode | Samples | Decode (tok/s) | First token (s) |
+|---|---|---|---|
+| Serial | 12 | 16.23 (15.8–16.5) | 1.15 |
+| MTP depth 2 | 5 | 11.7–16.1 | — |
+| Reference: mlx-serve oQ4e, serial | 12 | 30.7 | 0.34 |
+
+- **The stock build crashes on the M1.** Its certified LM-head kernel uses 64-bit atomics, which need an M3 or newer. `DARKBLOOM_INKLING2_CERTIFIED=0` turns it off, and every token then takes the full computation.
+- **The default KV grant of 8 GiB wired about 28 GB** and pushed the Mac into swap. All runs above use `--kv-bytes` of 1 GiB. The MTP run then ran out of that grant on its sixth prompt.
+- **Free-run decoding ignores stop tokens,** so every sample decoded exactly 400 tokens. mlx-serve stops at the end of each answer.
+- **Rejected on this Mac.** Serial decoding runs at about half mlx-serve's speed, and drafting is slower than serial, as omlx's MTP was. The competition tunes for the M5 Max, whose hardware handles NVFP4 and 64-bit atomics natively. The engine is still the closest thing to one Swift codebase for both Mac and iPhone, so a rerun is worth doing if an M1 or iPhone track appears.
+
 ## Still open
 
-- **mlxfast** (`Layr-Labs/mlxfast-inkling2-mini-engine`, a Swift and MLX Swift engine tuned in a public competition, 67.8 to 128.0 tok/s on an M5 Max) is built from source on this Mac. Its test needs the 20.2 GB original checkpoint.
 - **Aurora Linux:** `aurora-inkling-speedtest.sh` runs the same six prompts through omarchy-mlx v0.7.56 on the Mac's Aurora partition, with `mlx-community/Inkling-2-Mini-4bit`. A matching macOS run of that same checkpoint is still to do.
 - **Not measured:** peak memory and thermal state for the llama.cpp rows. The MAPLE GSM8K run was skipped once it looped.
