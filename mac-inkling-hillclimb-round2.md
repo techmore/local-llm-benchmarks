@@ -164,7 +164,8 @@ Same app, speed mode: one 37-token prompt, answer prefilled, 48 tokens, 4 thread
 | Baseline | 1.75 tok/s | 1.55 tok/s | 9.6 GB |
 | **Dense weights locked** | **2.29 tok/s (+31%)** | **2.01 tok/s (+30%)** | 7.3 GB |
 | Dense + 1 GiB expert LRU | 1.05 tok/s | 1.51 tok/s | 13.6 GB |
+| Baseline again (run last) | 1.88 tok/s | 1.48 tok/s | 10.2 GB |
 
 - **Locking the 1.2 GB of dense weights is a clean win:** 30% faster in both phases, fewer storage reads, and no lock failures. The phone stayed nominal and memory stayed around 2.9 GB available.
 - **A 1 GiB expert cache built from mlock/munlock is worse.** Locking and unlocking took 31.6 s of the run, and reads went up. The Mac showed the same at 1.5 GiB. A useful expert cache needs to copy experts into its own buffers, as TensorFold's phone engine does, not to wire file pages.
-- Still to do: the repeat baseline run failed to launch (CoreDevice error 10004), so ordering effects are unchecked.
+- **The repeat baseline, run last, matched the first** (1.88 and 1.48 tok/s), so the pinning gain is not an ordering effect: +22–31% on prompt reading and +30–36% on decode against the two baselines.
