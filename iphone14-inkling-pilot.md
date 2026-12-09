@@ -4,7 +4,7 @@
 
 The Mac downloaded and verified the 6,881,463,904-byte AtomicChat AD-IQ1_S GGUF. A single CoreDevice copy dropped its socket after 1,179,968,528 bytes. A resumable build verified 17 complete 64 MiB blocks from that prefix and continued. At the final checkpoint the phone had verified 50 of 103 blocks (3,355,443,200 bytes), with two more blocks in staging. The fixture reported a chunk append failure and the operator reported full storage. No further transfer was attempted.
 
-After the receipts were copied back to the Mac, the temporary benchmark app was removed. Its eight verified benchmark files occupied 4,589,308,921 bytes, including a duplicate LFM3 model. The production TensorFold app was still installed afterward. The phone did not expose a free-capacity reading for a measured before/after comparison.
+After the receipts were copied back to the Mac, the temporary benchmark app was removed. Its eight verified benchmark files occupied 4,589,308,921 bytes, including a duplicate LFM3 model. The production TensorFold app was still installed afterward. The cleanup probe queried `TotalDataAvailable` and returned no reading. Later tests obtained free capacity using `AmountDataAvailable`; the exact capacity change across this earlier removal remains unmeasured.
 
 ## What the Mac verified
 

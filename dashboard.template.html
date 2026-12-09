@@ -181,7 +181,8 @@ function iphoneQualitySummary(box) {
  const pilots = [
   ['iphone14-multi-if-prefix.md','iphone-prefix-quality','Q8 prefix reuse · nine-turn Multi-IF'],
   ['iphone14-multi-if-prefix-paced.md','iphone-paced-prefix-quality','Q8 paced prefix reuse · nine-turn Multi-IF'],
-  ['iphone14-lfm3.md','iphone-lfm3-quality','LFM3-1.7B Q4_K_M · same-device reference']
+  ['iphone14-lfm3.md','iphone-lfm3-quality','LFM3-1.7B Q4_K_M · same-device reference'],
+  ['iphone14-inkling-multi-if.md','iphone-inkling-quality','Inkling 2 Mini AD-IQ1_S · native nine-turn pilot']
  ];
  for (const [report,id,label] of pilots) {
   const event = events.findLast(e => e.device === devices[0] && e.quality_pilot && e.report === report);
@@ -201,6 +202,10 @@ function iphonePilotCard(box,event,id,label) {
  if (run.completed === 0) result.append('. No completed replies were available to grade.');
  else result.append(' · '+run.strict_passed+'/'+run.planned+' planned turns met every instruction.');
  section.append(result);
+ if (id === 'iphone-inkling-quality') {
+  section.append(node('p',run.native_completed+'/'+run.planned+' requests reached native termination. '+run.completed+' yielded a completed visible reply for scoring. The Qwen Q8 baseline saved all nine replies and passed every instruction on three.'));
+  section.append(source('iphone14-multi-if.md','Qwen Q8 reference'));
+ }
  if (run.stop_reason) {
   const reasons = {
    ThermalReworkDuringGeneration: 'The thermal cutoff stopped generation during a reply.',
@@ -391,7 +396,7 @@ function navigate() {
  for (const link of document.querySelectorAll('nav a')) {
   if (link.hash === '#'+activeID) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
  }
- if (['iphone','iphone-checkpoints','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','m1-pro','iterations','changes'].includes(id)) {
+ if (['iphone','iphone-checkpoints','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }

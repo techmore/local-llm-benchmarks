@@ -1,0 +1,247 @@
+{
+  "model": "Inkling 2 Mini",
+  "quant": "AtomicChat AD-IQ1_S",
+  "device": "iPhone 14 Pro",
+  "runtime": "llama.cpp b13083 iOS CPU mmap",
+  "signed_extended_virtual_addressing": true,
+  "unentitled_attempt": {
+    "nominal": true,
+    "modelOpenSucceeded": false,
+    "nativeError": "mmap failed: Cannot allocate memory"
+  },
+  "model_revision": "412917a4dbf42232b5366e00e5913926e63f2973",
+  "model_sha256": "4d3cab7e88016548136e13f7ec465db7fc49ab8cf9559a60f3daad1f3f15c9d5",
+  "runtime_archive_sha256": "94ca897001143f29df060d76c81a2b63b245416d4f6475ea3b503a2971e5d80c",
+  "binary_sha256": "64d343005a6628c05e13411c05dbfe0d3a4fefcbe877ce746cb9f128a550d5cb",
+  "planned": 2,
+  "returned": 2,
+  "exact": 2,
+  "terminal": true,
+  "transfer": {
+    "route": "Mac to iPhone, resumable chunk SHA verification",
+    "chunk_bytes": 67108864,
+    "initial_free_bytes": 53396959232,
+    "reserved_free_bytes": 2147483648,
+    "verified_blocks": 103,
+    "launch_includes_transfer": false,
+    "initial_attempt": "full GGUF verified; nominal preflight timed out with no model open",
+    "retry_preflight_limit_seconds": 1200
+  },
+  "status": "finished",
+  "reason": null,
+  "load": {
+    "loadSeconds": 9.19551308300106,
+    "footprint": 211491744
+  },
+  "conditions": {
+    "thermal": 0,
+    "battery": 0.75,
+    "power": 2
+  },
+  "maximum_sampled_footprint_bytes": 222993336,
+  "native_samples": [
+    {
+      "sinceLaunch": 11.650969124999392,
+      "footprint": 50972584,
+      "available": 3170252888,
+      "thermal": 0
+    },
+    {
+      "sinceLaunch": 16.743746750000355,
+      "footprint": 149426800,
+      "available": 3071798672,
+      "thermal": 0
+    },
+    {
+      "sinceLaunch": 21.83055158299976,
+      "footprint": 218225568,
+      "available": 3002999904,
+      "thermal": 0
+    },
+    {
+      "sinceLaunch": 26.890315208000175,
+      "footprint": 219093944,
+      "available": 3002131528,
+      "thermal": 0
+    },
+    {
+      "sinceLaunch": 31.95983991600042,
+      "footprint": 219913144,
+      "available": 3001312328,
+      "thermal": 0
+    },
+    {
+      "sinceLaunch": 37.03045050000037,
+      "footprint": 219863992,
+      "available": 3001361480,
+      "thermal": 0
+    },
+    {
+      "sinceLaunch": 42.109299375000774,
+      "footprint": 219863992,
+      "available": 3001361480,
+      "thermal": 0
+    },
+    {
+      "sinceLaunch": 47.19042658299986,
+      "footprint": 222632888,
+      "available": 2998592584,
+      "thermal": 0
+    },
+    {
+      "sinceLaunch": 52.265997041000446,
+      "footprint": 222632888,
+      "available": 2998592584,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 57.34122408300027,
+      "footprint": 222632888,
+      "available": 2998592584,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 62.42106983300073,
+      "footprint": 222649272,
+      "available": 2998576200,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 67.49372258299991,
+      "footprint": 222649272,
+      "available": 2998576200,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 72.56878966600016,
+      "footprint": 222649272,
+      "available": 2998576200,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 77.6394202499996,
+      "footprint": 222714808,
+      "available": 2998510664,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 82.71635975000027,
+      "footprint": 222714808,
+      "available": 2998510664,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 87.77319549999993,
+      "footprint": 222731192,
+      "available": 2998494280,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 92.83765766599936,
+      "footprint": 222747576,
+      "available": 2998477896,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 97.91194570799962,
+      "footprint": 222747576,
+      "available": 2998477896,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 102.97463099999914,
+      "footprint": 222731192,
+      "available": 2998494280,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 108.05648120799924,
+      "footprint": 222731192,
+      "available": 2998494280,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 113.12527687500005,
+      "footprint": 222731192,
+      "available": 2998494280,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 118.1836979159998,
+      "footprint": 222731192,
+      "available": 2998494280,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 123.25989566600038,
+      "footprint": 222747576,
+      "available": 2998477896,
+      "thermal": 1
+    },
+    {
+      "sinceLaunch": 128.34197695799958,
+      "footprint": 222747576,
+      "available": 2998477896,
+      "thermal": 1
+    }
+  ],
+  "thermal": {
+    "hotSecondsUpper": 0,
+    "hotSecondsLower": 0,
+    "endingThermal": 1,
+    "maxSampleGapSeconds": 0.2526432920003572,
+    "maximumThermal": 1
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "prompt": "Reply with only the digit 7.",
+      "expected": "7",
+      "macAnswerTokenID": 22,
+      "submitted": true,
+      "freshTokens": 23,
+      "submitToLabelSeconds": 23.758450041999822,
+      "submitToNativeSeconds": 23.755026208000345,
+      "launchToLabelSeconds": 44.60439033299917,
+      "text": "7",
+      "exact": true,
+      "tokens": 1,
+      "eos": true,
+      "prefillSeconds": 23.753555417000825,
+      "turnSeconds": 24.73368158300036,
+      "peakBytes": 222993336,
+      "thermal": {
+        "hotSecondsUpper": 0,
+        "hotSecondsLower": 0,
+        "endingThermal": 1,
+        "maxSampleGapSeconds": 0.2526432920003572,
+        "maximumThermal": 1
+      }
+    },
+    {
+      "turn": 2,
+      "prompt": "What is 2 plus 2? Reply with only the digit.",
+      "expected": "4",
+      "macAnswerTokenID": 19,
+      "submitted": true,
+      "freshTokens": 29,
+      "submitToLabelSeconds": 23.129917041000226,
+      "submitToNativeSeconds": 23.12893087500015,
+      "launchToLabelSeconds": 98.92354979099946,
+      "text": "4",
+      "exact": true,
+      "tokens": 1,
+      "eos": true,
+      "prefillSeconds": 23.128599083000154,
+      "turnSeconds": 23.83461887500016,
+      "peakBytes": 222993336,
+      "thermal": {
+        "hotSecondsUpper": 0,
+        "hotSecondsLower": 0,
+        "endingThermal": 1,
+        "maxSampleGapSeconds": 0.2526432920003572,
+        "maximumThermal": 1
+      }
+    }
+  ]
+}
