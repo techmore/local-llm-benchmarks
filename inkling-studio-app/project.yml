@@ -1,0 +1,69 @@
+name: InklingStudio
+options:
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: G8D238C7EJ
+    SWIFT_VERSION: "5.0"
+    SWIFT_OBJC_BRIDGING_HEADER: Bridge/Bridging.h
+    CLANG_ENABLE_OBJC_ARC: YES
+    CLANG_CXX_LANGUAGE_STANDARD: c++17
+    GCC_OPTIMIZATION_LEVEL: 3
+    SWIFT_OPTIMIZATION_LEVEL: -O
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: Inkling Studio
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targetTemplates:
+  Studio:
+    type: application
+    sources:
+      - App
+      - Bridge
+      - path: Resources
+        buildPhase: resources
+      - path: SmolShaders
+        type: folder
+        buildPhase: resources
+      - path: vendor/smol/src/archs/inkling2/ink_engine.mm
+    dependencies:
+      - sdk: Metal.framework
+      - sdk: Accelerate.framework
+      - framework: lib/build-apple/llama.xcframework
+        embed: true
+targets:
+  InklingStudio-iOS:
+    templates: [Studio]
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_NAME: InklingStudio
+        PRODUCT_BUNDLE_IDENTIFIER: com.techmore.inklingstudio
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: ExtendedAddress.entitlements
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Inkling Studio can use a model server on your Mac over the local network.
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/vendor/smol/include $(SRCROOT)/vendor/smol/src $(SRCROOT)/vendor/smol/src/archs/inkling2 $(SRCROOT)/lib/build-apple/llama.xcframework/ios-arm64/llama.framework/Headers"
+        OTHER_CPLUSPLUSFLAGS: "$(inherited) -mcpu=apple-a16 -Wno-unused-function"
+  InklingStudio-macOS:
+    templates: [Studio]
+    platform: macOS
+    settings:
+      base:
+        PRODUCT_NAME: Inkling Studio
+        PRODUCT_BUNDLE_IDENTIFIER: com.techmore.inklingstudio.mac
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/vendor/smol/include $(SRCROOT)/vendor/smol/src $(SRCROOT)/vendor/smol/src/archs/inkling2 $(SRCROOT)/lib/build-apple/llama.xcframework/macos-arm64_x86_64/llama.framework/Headers"
+        OTHER_CPLUSPLUSFLAGS: "$(inherited) -Wno-unused-function"
+        ARCHS: arm64

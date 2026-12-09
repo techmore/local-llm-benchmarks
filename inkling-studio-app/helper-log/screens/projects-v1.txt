@@ -1,0 +1,14 @@
+SCREEN: Projects (list) then Project detail (macOS; same on iPhone as a pushed screen)
+List screen, title "Projects", toolbar "+" (New project → alert with a Name field, "Create", "Cancel").
+  Rows: icon, project name (bold), notes (2 lines, grey), a green progress bar, "1 of 4 done".
+    "Inkling on iPhone" — "Get Inkling 2 Mini fast and correct on the iPhone 14 Pro (A16, 6 GB) with smol-metal."
+    "Inkling Studio app" — "Chat, benchmarks, projects and performance tracking for iOS and macOS."
+  Footer: "Swipe or right-click to archive a project. Tasks stay on this device."
+  Section "Due soon": "Nothing has a due date." (or up to 5 open tasks with due dates)
+Detail screen, title = project name:
+  Notes text field (editable, multi-line).
+  "Add a task" text field + "Add" button.
+  Sections "To do", "In progress", "Done". Each task row: a circle button (empty → half-filled orange → green check; tooltip "To do → In progress → Done"), title (struck through when done), small "High" in red for high priority, due date.
+  Double-click or right-click → "Edit…" opens a sheet: Title, Notes, Status picker, Priority picker, "Due date" toggle + date picker, Cancel/Save. Right-click also "Delete".
+  Last section: button "Suggest next steps with Inkling" (sparkles icon; while running "Inkling is thinking…"). Results appear as rows with a "+" to add each one.
+    Footer: "Runs on the local model with thinking off. Review suggestions before adding them."

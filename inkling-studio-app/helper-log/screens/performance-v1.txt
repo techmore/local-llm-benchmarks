@@ -1,0 +1,10 @@
+SCREEN: Performance (macOS; same on iPhone)
+Header "iPhone and Mac, side by side"; text "Every run on either device leaves a receipt. Published results from the benchmark repo are included so a new run has something to beat."; switch "Include published results"; toolbar button "Sync with iPhone" (Mac only). On iPhone instead: "Receipts from the Mac arrive when the Mac app syncs with this phone."
+Grid: columns "iPhone 14 Pro" (phone icon) and "MacBook Pro (M1 Pro)" (laptop icon); rows Speed, GSM8K, Multi-IF, Prompt set.
+  Speed: phone "2.42 tok/s · smol-metal · cache2048 io4 ub64 · published" + orange note "Lossy GPU routing: 9.0 tok/s (quality not yet checked)"; Mac "18.37 tok/s · smol-metal · cache2048 locked · published"
+  GSM8K: phone "no run yet"; Mac "29/30 passed · llama.cpp · Metal, fully resident · published"
+  Multi-IF: phone "no run yet"; Mac "7/9 passed · llama.cpp · Metal, fully resident"
+  Prompt set: Mac "5.96 tok/s · smol-metal · 2 GiB cache locked · 8 readers · batch 256 8 prompts · Dec 9"
+Chart "Writing speed over time": points coloured by device, shaped by engine, log-scale y axis "tok/s (log scale)", x axis hours of the day.
+Card "The gap": "The Mac writes 7.6× faster than the phone (18.37 vs 2.42 tok/s, exact modes only)." / "At 2.42 tok/s a 200-token answer takes about 83 s on the phone, and about 11 s on the Mac."
+Card "All speed results by engine": rows like "iPhone 14 Pro · llama.cpp · t4 b32, dense weights locked     best 2.01 · median 2.01 · 1 run".

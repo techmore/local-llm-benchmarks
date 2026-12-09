@@ -1,0 +1,18 @@
+SCREEN: Benchmarks (macOS)
+Status strip at top: "smol-metal · cache 2048 MiB locked · ready · using 4.0 GB"   right: "cool"
+Three cards in a row, each with a title, a description, a grey settings line and a blue "Run" button:
+  "Speed"  (top right, green: "best 9.07 tok/s") — "One fixed prompt (how a refrigerator moves heat), answer channel open, 48 tokens, greedy. Measures prompt reading and writing speed." settings: "smol-metal · cache2048 locked io8 ub256"
+  "GSM8K" — "Grade-school maths from the fixed 30-question sample (seed 20261208). Scored on the #### final line." settings: "30 questions · thinking low · cap 4096 tok"
+  "Multi-IF" — "The pinned 9-turn Multi-IF slice: three conversations whose instructions add up turn by turn. Scored by the app's rule checker." settings: "9 turns · thinking off · cap 1024 tok"
+While a test runs, a live card appears: spinner, "Speed · Refrigerator prompt, 48 tokens", a Stop button, a progress bar, "Item 1 of 1 · elapsed 12 s · about 40 s left", the answer streaming, and the last result lines.
+"History" heading, switch "All devices" on the right.
+Tally line: "2 done · 0 stopped · 0 new best · 1 regression"
+Legend: green "best / matches", yellow "new best", red "regression", orange "stopped", purple "published"
+Rows (newest first), each a rounded box:
+  "Speed  [regression]" (red tint) "MacBook Pro (M1 Pro) · smol-metal · cache2048 locked io8 ub256" / "read 37 tok in 4.0 s = 9.3 tok/s · write 48 tok in 7.6 s = 6.34 tok/s · best was 9.07 · took 12 s · 4.0 GB"
+  "Speed  [baseline] ★" (green tint) ... "write 48 tok in 5.3 s = 9.07 tok/s"
+  "Multi-IF [published]" "score 4/9 · write 14.40 tok/s" "Strict, scored by the Multi-IF harness"
+  "GSM8K [published]" "score 29/30 · write 14.40 tok/s" "Median decode in the eval 14.4 tok/s"
+  "Speed [published]" "read 90.6 tok/s · write 18.37 tok/s" "90.6 tok/s prefill, 18.37 tok/s decode, 3.3 GB"
+Tapping a row expands per-question lines. Right-click a row: "Delete run".
+Rules: NEW BEST = more than 3% faster (or higher score) than the best with the same settings; regression = more than 10% slower or a lower score.

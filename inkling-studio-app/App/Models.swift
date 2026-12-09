@@ -1,0 +1,176 @@
+import Foundation
+
+// MARK: - Chat
+
+enum Effort: String, Codable, CaseIterable, Identifiable {
+    case none, minimal, low, medium, high
+    var id: String { rawValue }
+    /// The value the Inkling chat template writes into "Thinking effort level: …".
+    var level: String {
+        switch self { case .none: "0"; case .minimal: "0.1"; case .low: "0.2"; case .medium: "0.7"; case .high: "0.9" }
+    }
+    var label: String {
+        switch self { case .none: "Off"; case .minimal: "Minimal"; case .low: "Low"; case .medium: "Medium"; case .high: "High" }
+    }
+    /// Default thinking-token budget before the app closes thinking and asks for the answer.
+    var defaultBudget: Int {
+        switch self { case .none: 0; case .minimal: 256; case .low: 512; case .medium: 1024; case .high: 2048 }
+    }
+}
+
+struct ChatMessage: Codable, Identifiable, Equatable {
+    enum Role: String, Codable { case user, assistant, system }
+    var id = UUID()
+    var role: Role
+    var text: String
+    var thinking: String = ""
+    var stats: TurnStats?
+    var date = Date()
+}
+
+struct TurnStats: Codable, Equatable {
+    var engine: String
+    var promptTokens: Int
+    var reusedTokens: Int
+    var prefillSeconds: Double
+    var generatedTokens: Int
+    var thinkingTokens: Int
+    var decodeSeconds: Double
+    var firstAnswerSeconds: Double?
+    var finish: String
+    var thinkingCut: Bool = false
+    var decodeTps: Double { decodeSeconds > 0 ? Double(generatedTokens) / decodeSeconds : 0 }
+    var prefillTps: Double { prefillSeconds > 0 ? Double(promptTokens) / prefillSeconds : 0 }
+}
+
+struct Conversation: Codable, Identifiable, Equatable {
+    var id = UUID()
+    var title = "New chat"
+    var messages: [ChatMessage] = []
+    var effort: Effort = .none
+    var created = Date()
+    var updated = Date()
+}
+
+// MARK: - Benchmarks
+
+enum BenchTest: String, Codable, CaseIterable, Identifiable {
+    case speed, gsm8k, multiIF, prompts
+    var id: String { rawValue }
+    var title: String {
+        switch self { case .speed: "Speed"; case .gsm8k: "GSM8K"; case .multiIF: "Multi-IF"; case .prompts: "Prompt set" }
+    }
+    var blurb: String {
+        switch self {
+        case .speed: "One fixed prompt (how a refrigerator moves heat), thinking skipped, 48 tokens, greedy. Measures how fast the model reads the prompt and writes the answer."
+        case .gsm8k: "Grade-school maths from the fixed 30-question sample (seed 20261208). Scored on the #### final line."
+        case .prompts: "Varied prompts written by Inkling on the Mac (prompts.jsonl in the app's documents). Answers are saved to answers.jsonl so the Mac helper can grade them."
+        case .multiIF: "A fixed 9-turn instruction-following test: three conversations whose rules add up turn by turn. Scored by the app's rule checker."
+        }
+    }
+}
+
+struct Receipt: Codable, Identifiable, Equatable {
+    enum Verdict: String, Codable { case baseline, newBest, matchesBest, slightlyBelow, regression, stopped, published }
+    var id = UUID()
+    var date = Date()
+    var test: BenchTest
+    var device: String          // "iPhone 14 Pro", "MacBook Pro (M1 Pro)"
+    var deviceKind: String      // "phone" or "mac"
+    var engine: String          // "smol-metal", "llama.cpp", "server"
+    var config: String          // settings that make results comparable
+    var effort: Effort = .none
+    var promptTokens = 0
+    var prefillSeconds = 0.0
+    var generatedTokens = 0
+    var decodeSeconds = 0.0
+    var passed: Int?
+    var total: Int?
+    var wallSeconds = 0.0
+    var maxThermal = 0
+    var peakMemoryGB = 0.0
+    var completed = true
+    var verdict: Verdict = .baseline
+    var bestBefore: Double?     // decode tok/s best at the time, for the board
+    var note = ""
+    var source = "app"          // "app" or "published"
+    var details: [String] = []  // per-item lines
+
+    var decodeTps: Double { decodeSeconds > 0 ? Double(generatedTokens) / decodeSeconds : 0 }
+    var prefillTps: Double { prefillSeconds > 0 ? Double(promptTokens) / prefillSeconds : 0 }
+    var comparisonKey: String { "\(test.rawValue)|\(device)|\(engine)|\(config)|\(effort.rawValue)" }
+    var scoreText: String? { passed.flatMap { p in total.map { "\(p)/\($0)" } } }
+}
+
+// MARK: - Projects
+
+struct Project: Codable, Identifiable, Equatable {
+    var id = UUID()
+    var name: String
+    var notes = ""
+    var symbol = "folder"
+    var created = Date()
+    var archived = false
+}
+
+struct TaskItem: Codable, Identifiable, Equatable {
+    enum Status: String, Codable, CaseIterable, Identifiable {
+        case todo, doing, done
+        var id: String { rawValue }
+        var label: String { switch self { case .todo: "To do"; case .doing: "In progress"; case .done: "Done" } }
+    }
+    enum Priority: Int, Codable, CaseIterable, Identifiable {
+        case low = 0, normal = 1, high = 2
+        var id: Int { rawValue }
+        var label: String { switch self { case .low: "Low"; case .normal: "Normal"; case .high: "High" } }
+    }
+    var id = UUID()
+    var projectID: UUID
+    var title: String
+    var notes = ""
+    var status: Status = .todo
+    var priority: Priority = .normal
+    var due: Date?
+    var created = Date()
+    var completedAt: Date?
+}
+
+// MARK: - Settings
+
+enum EngineKind: String, Codable, CaseIterable, Identifiable {
+    case smol, llama, server
+    var id: String { rawValue }
+    var label: String { switch self { case .smol: "smol-metal"; case .llama: "llama.cpp"; case .server: "Mac server" } }
+}
+
+struct EngineSettings: Codable, Equatable {
+    var kind: EngineKind = .smol
+    var modelPath = DeviceInfo.defaultModelPath
+    var contextSize = DeviceInfo.isPhone ? 4096 : 8192
+    var cacheMiB = 2048
+    var ioThreads = DeviceInfo.isPhone ? 4 : 8
+    var ubatch = DeviceInfo.isPhone ? 64 : 256
+    var mlock = !DeviceInfo.isPhone          // a locked 2 GB cache collapses the phone to 0.2 tok/s
+    var threads = DeviceInfo.isPhone ? 4 : 8
+    var batch = DeviceInfo.isPhone ? 32 : 256
+    var serverURL = "http://127.0.0.1:8098"
+    var temperature = 0.6
+    var maxTokens = DeviceInfo.isPhone ? 768 : 4096
+
+    var configKey: String {
+        switch kind {
+        case .smol: "\(cacheMiB >= 1024 && cacheMiB % 1024 == 0 ? "\(cacheMiB / 1024) GiB" : "\(cacheMiB) MiB") cache\(mlock ? " locked" : "") · \(ioThreads) readers · batch \(ubatch)"
+        case .llama: "\(threads) threads · batch \(batch)"
+        case .server: serverURL
+        }
+    }
+}
+
+struct BenchSettings: Codable, Equatable {
+    var gsmCount = DeviceInfo.isPhone ? 5 : 30
+    var gsmEffort: Effort = DeviceInfo.isPhone ? .none : .low
+    var gsmMaxTokens = DeviceInfo.isPhone ? 512 : 4096
+    var multiEffort: Effort = .none
+    var multiMaxTokens = DeviceInfo.isPhone ? 256 : 1024
+    var coolBetween = DeviceInfo.isPhone
+}
