@@ -13,18 +13,6 @@
   "defaultEffort": "none"
  },
  {
-  "id": "lfm3",
-  "name": "LFM3 1.7B",
-  "fileName": "LFM3-1.7B-Q4_K_M.gguf",
-  "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
-  "engines": [
-   "llama",
-   "server"
-  ],
-  "format": "gguf",
-  "defaultEffort": "none"
- },
- {
   "id": "nanbeige-4.3-3b",
   "name": "Nanbeige 4.3 3B",
   "fileName": "Nanbeige4.3-3B-Q4_K_M.gguf",
@@ -34,6 +22,6 @@
    "server"
   ],
   "format": "gguf",
-  "defaultEffort": "low"
+  "defaultEffort": "none"
  }
 ]

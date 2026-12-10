@@ -60,7 +60,7 @@ What I had to fix after review:
 - **A6:** Inkling's code comment named a model that doesn't exist ("inkling-3-large"). I rewrote the comment; the code itself was right.
 - **A5:** on its first try, Inkling ignored the reply format. The script re-asked automatically, with no help from me.
 
-The models list (`Resources/models.json`) is data I wrote, not code: file names and SHA-256 hashes for Inkling, LFM3 1.7B and Nanbeige 4.3 3B (Q4_K_M). Qwen 4 is left out until there is a GGUF for it.
+The models list (`Resources/models.json`) is data I wrote, not code: file names and SHA-256 hashes for Inkling and Nanbeige 4.3 3B Q4_K_M. LFM3 1.7B was dropped after Nanbeige beat it on the Mac (GSM8K 27/30 vs 25/30). Nanbeige defaults to thinking off, so a benchmark run never stops at the 4,096-token thinking cap. Qwen 4 is left out until there is a GGUF for it.
 
 - **A1c:** the worker marks a task passed when it builds. That isn't enough: Inkling did 2 of the 4 parts and it still counted as a pass. I now read every diff before keeping it.
 - **A1d:** this one was not Inkling's fault. The shared smol-server's loop detector (`tools/smol_server.mm:1442`) ends the reply when the same 20-token run appears 3 times in the last 1,024 generated tokens, and it counts the thinking. Inkling quoted the code it had to replace twice while thinking, so copying it into the SEARCH block ended the reply partway through a line (finish `stop`, about 60 answer tokens). With thinking off (`"effort": "none"` on the task) it passed on the first try in 84 s. The server belongs to another session, so I left it alone; the fix there would be to count only answer tokens.
