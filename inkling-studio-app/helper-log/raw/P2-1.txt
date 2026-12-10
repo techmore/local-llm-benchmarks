@@ -1,0 +1,19 @@
+FILE: App/Store.swift
+<<<<<<< SEARCH
+    private func load<T: Decodable>(_ name: String) -> T? {
+        guard let data = try? Data(contentsOf: Store.url(name)) else { return nil }
+        let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601
+        return try? d.decode(T.self, from: data)
+    }
+=======
+    private func load<T: Decodable>(_ name: String) -> T? {
+        guard let data = try? Data(contentsOf: Store.url(name)) else { return nil }
+        let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601
+        do { return try d.decode(T.self, from: data) } catch {
+            // Never let a file this build can't read be overwritten by defaults: keep a copy next to it.
+            let keep = Store.url(name + ".unreadable-" + String(Int(Date().timeIntervalSince1970)))
+            try? data.write(to: keep, options: .atomic)
+            return nil
+        }
+    }
+>>>>>>> REPLACE

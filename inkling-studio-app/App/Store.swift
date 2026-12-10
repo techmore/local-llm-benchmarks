@@ -85,6 +85,8 @@ final class Store {
         }
         // STUDIO_CTX=<tokens> sets the context size for this launch.
         if let c = ProcessInfo.processInfo.environment["STUDIO_CTX"].flatMap({ Int($0) }), c >= 256 { engine.contextSize = c }
+        // STUDIO_IO=<n> sets smol-metal's storage read threads for this launch.
+        if let n = ProcessInfo.processInfo.environment["STUDIO_IO"].flatMap({ Int($0) }), (1...16).contains(n) { engine.ioThreads = n }
         // One-time move of saved Mac settings from the old 2 GiB cache to 6 GiB (all experts resident).
         if !DeviceInfo.isPhone && engine.cacheMiB == 2048 && !UserDefaults.standard.bool(forKey: "cache6144Applied") {
             engine.cacheMiB = 6144
@@ -97,7 +99,12 @@ final class Store {
     private func load<T: Decodable>(_ name: String) -> T? {
         guard let data = try? Data(contentsOf: Store.url(name)) else { return nil }
         let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601
-        return try? d.decode(T.self, from: data)
+        do { return try d.decode(T.self, from: data) } catch {
+            // Never let a file this build can't read be overwritten by defaults: keep a copy next to it.
+            let keep = Store.url(name + ".unreadable-" + String(Int(Date().timeIntervalSince1970)))
+            try? data.write(to: keep, options: .atomic)
+            return nil
+        }
     }
 
     private func save<T: Encodable>(_ value: T, _ name: String) {

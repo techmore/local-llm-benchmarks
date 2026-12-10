@@ -156,6 +156,14 @@ The hard-task cap was the test's fault: it used the phone's short GSM8K cap. M1 
 
 | N1–N3 | Response-time heat gate on the phone (wait for nominal, check every 30 s, up to 10 min), plus `startThermal` and `coolWaitS` on the receipt | pass | 1 each | 1,928 | 37 s | 19 |
 
+| O1 | `STUDIO_IO` launch override | pass | 1 | 629 | 12 s | 2 |
+| P1 | TurnStats decodes chats saved before its newer fields | pass | 1 | 1,231 | 27 s | 18 |
+| P2 | A file that fails to decode is kept as `<name>.unreadable-<time>`, never overwritten | pass | 1 | 863 | 19 s | 6 |
+
+**Data loss, my fault (brief I3):** I3 added three non-optional fields to `TurnStats`. Swift's generated decoder then rejected every chat saved before them. `Store.load` swallowed the error and returned nil, and the app saved an empty list over `conversations.json`. That happened on the Mac at the 12-09 23:37 launch and on the phone at the 12-10 07:59 launch. The saved chats are gone on both devices; they were mostly test chats from this work. P1 and P2 fix the cause and stop any future decode failure from overwriting data.
+
+**Phone Response time with io=2 (12-10 07:59 local):** no result. The app launched, then wasn't running 45 minutes later, and the phone was locked. There's no InklingStudio crash or jetsam report after the launch (the last jetsam report is 07:57, before it). It needs a rerun with the phone unlocked.
+
 C15 needed no code: nothing in `App/` or `Bridge/` sets or offers `INK_GPU_ROUTE`.
 
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"
