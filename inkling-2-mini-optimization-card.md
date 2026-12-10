@@ -246,3 +246,12 @@ iPhone 14 Pro, Bonsai, 2 GiB cache unlocked, io 4, ubatch 64. Receipts: `iphone1
 - **Defer 5%:** exact-level quality. It doubles sustained speed over exact (2.99 vs 1.48 tok/s) and stays cool, because the skipped low-weight misses cut sustained SSD traffic.
 - **Defer 12%:** +60–75% over exact at 48 tokens, with a small GSM8K cost (−2/30).
 - **Next:** defer 12% sustained (heat), and defer 8% as the midpoint. Defer 5% is the new exact-quality phone default.
+
+Follow-up runs on the same setup:
+
+| Mode | Tokens | Decode | Hit rate | Thermal |
+|---|---|---|---|---|
+| `INK_DEFER=0.08` | 48 | 3.29 tok/s | 85% | nominal |
+| `INK_DEFER=0.12` | 178 (ended) | **4.11 tok/s** | 95% | **nominal** |
+
+Defer 12% holds 4.1 tok/s through a long answer without heating: 2.8× exact's sustained 1.48 tok/s. 8% has not had a Mac quality run.
