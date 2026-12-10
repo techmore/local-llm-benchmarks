@@ -213,3 +213,19 @@ Rejected as shipped. A rescue worth trying needs both of these changes:
 2. Start those reads before the layer that needs them, for example by predicting from the previous loop visit's routing, since layers 6–17 repeat 3×.
 
 The sustained 256-token rescue run did not start, because the phone was locked.
+
+### Phone: cached rescue (`INK_RESCUE_V2=1`), 2026-12-09
+
+The patch: the GPU computes every cached expert, the CPU computes only rescued (missing, ≥ tau) experts, and rescued experts are kept in a 48-expert CPU RAM cache so later loop passes reuse them.
+
+| Mode, 48 tokens | Decode | CPU per token |
+|---|---|---|
+| Exact | 2.72 tok/s | — |
+| Rescue ≥10%, original | 2.29 tok/s | 48 experts, 332 ms compute; 17 SSD rescues, 314 ms IO |
+| Rescue ≥10%, cached (v2) | 1.44 tok/s | 19.4 experts, 448 ms compute (about 23 ms each); 11 SSD rescues, 432 ms IO; 33% rescue-cache hit rate |
+
+Rejected. On the A16, each rescued expert costs 20–40 ms of synchronous read plus CPU compute while the GPU waits. With 17–19 rescues per token, CPU rescue cannot beat exact mode, whatever the caching.
+
+Next candidate on the phone is `INK_DEFER=0.05`: skip misses under 5% of routing weight, and load the rest through the normal async path. On the Mac it matched exact quality (GSM8K 29/30, Multi-IF 7/9). Its phone speed is untested.
+
+The 20% rescue and the 256-token heat runs did not start, because the phone auto-locked.
