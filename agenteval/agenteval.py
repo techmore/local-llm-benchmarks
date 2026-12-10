@@ -336,6 +336,28 @@ def _():
 SANDBOX = '(version 1)(allow default)(deny network*)(deny file-write*)' \
           '(allow file-write* (subpath "{d}") (literal "/dev/null") (literal "/dev/tty") (subpath "{tmp}") (regex #"^/private/var/folders/.*/xcrun_db"))'
 
+TOOLS = [
+    {"type": "function", "function": {"name": "run_bash", "description": "Run a bash command in the task folder and return its output.",
+        "parameters": {"type": "object", "properties": {"command": {"type": "string"}}, "required": ["command"]}}},
+    {"type": "function", "function": {"name": "read_file", "description": "Read a text file in the task folder.",
+        "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}},
+    {"type": "function", "function": {"name": "write_file", "description": "Create or overwrite a text file in the task folder.",
+        "parameters": {"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}}]
+TOOL_SYSTEM = textwrap.dedent("""\
+    You are an agent working in a macOS shell, inside the current folder. Use the tools to do the task:
+    run_bash, read_file and write_file. Python 3, git and the usual command-line tools are available; there is no network.
+    When the task is complete, reply with a short summary and no tool call.""")
+BROKEN = re.compile(r"<tool_call|<function|\"name\"\s*:\s*\"(run_bash|read_file|write_file)|\b(run_bash|read_file|write_file)\s*\(")
+
+def file_tool(name, args, d):
+    p = os.path.realpath(os.path.join(d, args.get("path", "")))
+    if not p.startswith(os.path.realpath(d) + os.sep): return "error: path is outside the task folder"
+    try:
+        if name == "read_file":
+            t = open(p).read(); return t if len(t) <= 3000 else t[:1500] + "\n...[truncated]...\n" + t[-1500:]
+        os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(args.get("content", "")); return f"wrote {len(args.get('content', ''))} characters"
+    except Exception as e: return f"error: {e}"
+
 def run_bash(cmd, d, tmp):
     prof = SANDBOX.format(d=os.path.realpath(d), tmp=os.path.realpath(tmp))
     try:
@@ -349,21 +371,23 @@ def run_bash(cmd, d, tmp):
     except subprocess.TimeoutExpired:
         return "command timed out after 30 s"
 
-def chat(url, model, messages, effort, max_tokens):
+def chat(url, model, messages, effort, max_tokens, tools=None):
     body = {"model": model, "messages": messages, "temperature": 0, "max_tokens": max_tokens}
+    if tools: body["tools"] = tools
     if effort: body["reasoning_effort"] = effort; body["chat_template_kwargs"] = {"reasoning_effort": effort}
     req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
     t0 = time.time()
     r = json.load(urllib.request.urlopen(req, timeout=900))
     m = r["choices"][0]["message"]; c = m.get("content") or ""
     c = re.sub(r"<think>.*?</think>", "", c, flags=re.S)
+    if tools: return m, c, r.get("usage", {}), time.time() - t0
     return c, r.get("usage", {}), time.time() - t0
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("url"); ap.add_argument("model"); ap.add_argument("out")
     ap.add_argument("--tier", default="base", help="base, hard or all"); ap.add_argument("--effort", default="low"); ap.add_argument("--max-steps", type=int, default=12)
-    ap.add_argument("--max-tokens", type=int, default=4096); ap.add_argument("--only", default="")
+    ap.add_argument("--max-tokens", type=int, default=4096); ap.add_argument("--only", default=""); ap.add_argument("--tools", action="store_true", help="native tool calls instead of bash blocks")
     a = ap.parse_args()
     only = set(filter(None, a.only.split(",")))
     root = tempfile.mkdtemp(prefix="agenteval-"); res = []
@@ -372,9 +396,29 @@ def main():
         if not only and a.tier != "all" and t["tier"] != a.tier: continue
         d = os.path.join(root, t["name"]); tmp = os.path.join(root, t["name"] + "-tmp"); os.makedirs(d); os.makedirs(tmp)
         t["setup"](d)
-        msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": t["prompt"]}]
-        steps = 0; toks = 0; secs = 0.0; status = "max-steps"; t0 = time.time()
-        while steps < a.max_steps:
+        msgs = [{"role": "system", "content": TOOL_SYSTEM if a.tools else SYSTEM}, {"role": "user", "content": t["prompt"]}]
+        steps = 0; toks = 0; secs = 0.0; status = "max-steps"; t0 = time.time(); calls = 0; broken = 0
+        while a.tools and steps < a.max_steps:
+            try: m, c, u, s = chat(a.url, a.model, msgs, a.effort, a.max_tokens, TOOLS)
+            except urllib.error.HTTPError as e: status = f"api-error: {e.code} {e.read()[:200]!r}"; break
+            except Exception as e: status = f"api-error: {e}"[:160]; break
+            steps += 1; toks += u.get("completion_tokens", 0) or 0; secs += s
+            tc = m.get("tool_calls") or []
+            msgs.append({"role": "assistant", "content": c, **({"tool_calls": tc} if tc else {})})
+            if not tc:
+                if BROKEN.search(c): broken += 1; status = "broken-call"
+                else: status = "done"
+                break
+            for call in tc:
+                calls += 1; f = call.get("function", {})
+                try: args = json.loads(f.get("arguments") or "{}")
+                except Exception: args = None
+                if not isinstance(args, dict): broken += 1; out = "error: arguments are not valid JSON"
+                elif f.get("name") == "run_bash": out = run_bash(args.get("command", ""), d, tmp)
+                elif f.get("name") in ("read_file", "write_file"): out = file_tool(f["name"], args, d)
+                else: broken += 1; out = f"error: unknown tool {f.get('name')}"
+                msgs.append({"role": "tool", "tool_call_id": call.get("id", ""), "content": out})
+        while not a.tools and steps < a.max_steps:
             try: c, u, s = chat(a.url, a.model, msgs, a.effort, a.max_tokens)
             except urllib.error.HTTPError as e: status = f"api-error: {e.code} {e.read()[:200]!r}"; break
             except Exception as e: status = f"api-error: {e}"[:160]; break
@@ -386,12 +430,12 @@ def main():
             msgs.append({"role": "user", "content": run_bash(m.group(1), d, tmp)})
         try: ok = bool(t["check"](d))
         except Exception: ok = False
-        row = dict(task=t["name"], passed=ok, status=status, steps=steps, completion_tokens=toks,
+        row = dict(task=t["name"], passed=ok, status=status, steps=steps, completion_tokens=toks, tool_calls=calls, broken_calls=broken,
                    model_seconds=round(secs, 1), wall_seconds=round(time.time() - t0, 1))
         res.append(row); print(json.dumps(row), flush=True)
         with open(a.out, "a") as f: f.write(json.dumps(dict(row, model=a.model, transcript=msgs[2:])) + "\n")
     n = sum(r["passed"] for r in res)
-    print(json.dumps({"summary": True, "model": a.model, "passed": n, "of": len(res),
+    print(json.dumps({"summary": True, "model": a.model, "passed": n, "of": len(res), "broken_calls": sum(r["broken_calls"] for r in res),
                       "median_wall_s": statistics.median([r["wall_seconds"] for r in res]) if res else None,
                       "total_wall_s": round(sum(r["wall_seconds"] for r in res), 1)}))
     shutil.rmtree(root, ignore_errors=True)
