@@ -193,3 +193,23 @@ Both models stopped Multi-IF early when a thinking turn hit the 4,096-token cap.
 ### Long context (queued)
 
 Inkling 2 Mini supports a 1,048,576-token context. Only 4 of its 24 layers use global attention; the rest use 1,024-token sliding windows. The KV cache is about 30 KB per token at Q8_0: about 7.5 GB at 256K and about 15 GB at 512K. `tools/ink_longctx.mm` plants three facts at 10%, 50% and 90% depth and asks for them back. At 8K it recalled 3/3 with a 3.0 GB peak. The 32K–512K ladder is held until the Mac is idle.
+
+### Phone: CPU rescue at 10% (2026-12-09)
+
+iPhone 14 Pro, Bonsai, 2 GiB cache unlocked, io 4, ubatch 64, 48 tokens, thermal nominal throughout. Receipts: `iphone14-inkling-smol-rescue.jsonl`.
+
+| Mode | Decode | Hit rate | Decode SSD read | GPU time |
+|---|---|---|---|---|
+| Exact | 2.72 tok/s | 83.8% | 2.92 GB | 9.1 s |
+| GPU routing + CPU rescue ≥10% | 2.29 tok/s | 77.9% | 3.75 GB | 21.5 s |
+| GPU routing (skip every miss) | 9.32 tok/s | 74.7% | 1.55 GB | 5.5 s |
+
+Rescue is slower than exact on the phone, for two reasons:
+- Each rescued miss is read from SSD synchronously on the CPU (`io.run_all` into `rescue_gu_buf`) while the GPU waits on `ev_cpu`.
+- Rescued experts never enter the expert cache, so the same experts miss again, and the hit rate drops.
+
+Rejected as shipped. A rescue worth trying needs both of these changes:
+1. Issue rescue reads through the cache's async IO and insert the experts into the cache.
+2. Start those reads before the layer that needs them, for example by predicting from the previous loop visit's routing, since layers 6–17 repeat 3×.
+
+The sustained 256-token rescue run did not start, because the phone was locked.
