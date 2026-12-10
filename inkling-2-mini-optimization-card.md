@@ -416,3 +416,20 @@ callmejie6's MoL-Hybrid-3 reads the prompt with all 3 loop passes, then writes e
 - The blog's tests used 10-token answers and suites of 8–30 items, which don't expose this.
 - The code stays in smol behind its switch, off by default. A confidence-gated version (1 pass by default, 3 passes when the model is unsure) is possible but low priority.
 - Receipts: `receipts-molhybrid/`.
+
+## Model bake-off on the M1 Pro, llama.cpp b12977 (2026-12-10)
+
+Every model ran on the same engine, one at a time, with the Mac otherwise idle. Settings: effort low where the model has it, temperature 0, 32K context. Agent tasks used our 20-task eval with bash blocks; the speed test was a 300-token streamed answer. GSM8K and Multi-IF ran 4 requests at a time, which affects only their times, not their scores.
+
+| Model | File | 300-token answer | Agent tasks (20) | Total agent time | GSM8K (30) | Multi-IF strict (9) |
+|---|---|---|---|---|---|---|
+| Inkling 2 Mini, Bonsai IQ2_XXS | 7.7 GB | 18.2–19.1 s | 18/20 | 19.2 min | 29/30 | **7/9** |
+| Shrunky-Balanced 18B (Inkling, compressed) | **6.1 GB** | 18.1–18.8 s | **20/20** | **13.4 min** | 29/30 | 3/9 |
+| Gemma 4 26B-A4B UD-IQ2_M | 10.0 GB | **8.8–8.9 s** | 3 of 4, stopped | about 165 s per task | — | — |
+| Inkling LA-REAP-64E IQ4_XS | 7.7 GB | 18.3–19.1 s | 0 of 4, stopped | runaway thinking | — | — |
+
+- **Shrunky** won the agent tasks and tied on GSM8K. Its Multi-IF loss came from one runaway: the first turn of conversation 1582 thought until the 4,096-token cap with an empty answer, which voids all three turns of that conversation. It also missed formatting checks in conversation 3204. Multi-IF has only 3 conversations here, so this needs a larger instruction-following test before Shrunky replaces Bonsai.
+- **Gemma 4** writes twice as fast (4B active parameters, no loops), but at its default thinking level it used 1–12K tokens per step. It was slower per task and failed env-vars by thinking without ever issuing a command.
+- **LA-REAP-64E:** pruning to 64 experts broke it for agent work, consistent with the MAPLE prune result.
+- **Not run:** gpt-oss-20b and Qwen 3.6 35B-A3B (the user expected both to lose, and the files were deleted to make room); Qwen 4 (a 32 GB GGUF; the user skipped it).
+- Receipts: `receipts-bakeoff/`.
