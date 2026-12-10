@@ -1,0 +1,9 @@
+FILE: App/Engine.swift
+<<<<<<< SEARCH
+        if s.kind == .smol && s.missDefer > 0 { setenv("INK_DEFER", String(s.missDefer), 1) } else { unsetenv("INK_DEFER") }
+        let result: Result<InkRunner, Error> = await withCheckedContinuation { cont in
+=======
+        if s.kind == .smol && s.missDefer > 0 { setenv("INK_DEFER", String(s.missDefer), 1) } else { unsetenv("INK_DEFER") }
+        if s.kind == .smol && s.missPrior > 0 { setenv("INK_CACHE_PRIOR", String(s.missPrior), 1) } else { unsetenv("INK_CACHE_PRIOR") }
+        let result: Result<InkRunner, Error> = await withCheckedContinuation { cont in
+>>>>>>> REPLACE

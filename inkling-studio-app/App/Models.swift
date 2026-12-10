@@ -152,7 +152,7 @@ struct EngineSettings: Codable, Equatable {
     var kind: EngineKind = .smol
     var modelPath = DeviceInfo.defaultModelPath
     var contextSize = DeviceInfo.isPhone ? 4096 : 8192
-    var cacheMiB = 2048
+    var cacheMiB = DeviceInfo.isPhone ? 2048 : 6144   // the Mac holds every expert at 6 GiB: 16-20 tok/s vs 6.6-10 at 2 GiB
     var ioThreads = DeviceInfo.isPhone ? 4 : 8
     var ubatch = DeviceInfo.isPhone ? 64 : 256
     var mlock = !DeviceInfo.isPhone          // a locked 2 GB cache collapses the phone to 0.2 tok/s
@@ -165,6 +165,9 @@ struct EngineSettings: Codable, Equatable {
     /// smol-metal INK_DEFER: skip an uncached expert whose routing share is below this (0 = exact). nil = device default.
     var deferTau: Double?
     var missDefer: Double { deferTau ?? (DeviceInfo.isPhone ? 0.05 : 0) }
+    /// smol-metal INK_CACHE_PRIOR: favour experts already in the cache when routing (0 = off). nil = device default.
+    var cachePrior: Double?
+    var missPrior: Double { cachePrior ?? (DeviceInfo.isPhone ? 0.05 : 0) }
 
     var profile: ModelProfile { ModelProfile.byID(modelID ?? "inkling-2-mini") }
 
@@ -185,7 +188,7 @@ struct EngineSettings: Codable, Equatable {
 
     var configKey: String {
         switch kind {
-        case .smol: "\(cacheMiB >= 1024 && cacheMiB % 1024 == 0 ? "\(cacheMiB / 1024) GiB" : "\(cacheMiB) MiB") cache\(mlock ? " locked" : "") · \(ioThreads) readers · batch \(ubatch)\(missDefer > 0 ? String(format: " · defer %.2f", missDefer) : "")"
+        case .smol: "\(cacheMiB >= 1024 && cacheMiB % 1024 == 0 ? "\(cacheMiB / 1024) GiB" : "\(cacheMiB) MiB") cache\(mlock ? " locked" : "") · \(ioThreads) readers · batch \(ubatch)\(missDefer > 0 ? String(format: " · defer %.2f", missDefer) : "")\(missPrior > 0 ? String(format: " · prior %.2f", missPrior) : "")"
         case .llama: "\(threads) threads · batch \(batch)"
         case .server: serverURL
         }

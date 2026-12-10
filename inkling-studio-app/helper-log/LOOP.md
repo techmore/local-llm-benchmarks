@@ -133,6 +133,27 @@ App overhead is 0.2–0.3 s per answer: sampling (argmax at temperature 0), pars
 - Chat (193-token answer): median 22.5 s, worst 22.6 s (target 30 s).
 - Hard task (GSM8K q1, thinking low, 298 tokens): 37 s (target 120 s).
 
+| K1–K4 | `INK_CACHE_PRIOR` 0.05 phone default, config key, toggle | pass | 1 each | 2,699 | 67 s | 6 |
+| L1–L2 | Mac smol cache default 6 GiB, plus a one-time move of saved Mac settings | pass | 1 each | 1,104 | 24 s | 6 |
+| M1 | Response time hard task: 2048-token cap (the time target decides) | pass | 1 | 659 | 13 s | 2 |
+
+**Response time, phone** (smol, defer 0.05 + prior 0.05, 2 GiB; 12-10 04:30): **FAIL 2/4**.
+
+| Check | Result | Target | Verdict |
+|---|---|---|---|
+| First words | median 4.8 s, worst 6.9 s | 8 s | pass |
+| Chat answer (116–176 tokens, 2.96–3.59 tok/s) | median 56.9 s, worst 64.3 s | 90 s | pass |
+| Hard task | hit the 512-token cap after 198.8 s with no answer | 5 min | fail |
+| Heat | reached serious during the 6-minute run | none in 5 min | fail |
+
+The hard-task cap was the test's fault: it used the phone's short GSM8K cap. M1 raises it to 2048 tokens, so the 5-minute target decides. With the prior on, temperature-0 answers vary in length between runs (116–176 tokens), because routing now depends on what is in the cache.
+
+**Response time, Mac** (smol, 6 GiB locked): **PASS 4/4**.
+- First words: median 0.7 s, worst 2.3 s.
+- Chat: median 10.4 s, worst 14.0 s, 16.5–20 tok/s.
+- Hard task: 17 s.
+- With 2 GiB earlier the chat median was 22.5 s, so 6 GiB is about twice as fast.
+
 C15 needed no code: nothing in `App/` or `Bridge/` sets or offers `INK_GPU_ROUTE`.
 
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"

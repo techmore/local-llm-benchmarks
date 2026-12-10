@@ -118,3 +118,17 @@
   J3 attempt 3: macOS build failed:
   J3 attempt 4: macOS build failed:
 {"id": "J3", "pass": false, "attempts": 4, "tokens": 5232, "seconds": 89, "inkling_lines_added": 0}
+  K1 attempt 1: ok
+{"id": "K1", "pass": true, "attempts": 1, "tokens": 525, "seconds": 15, "inkling_lines_added": 3}
+  K2 attempt 1: ok
+{"id": "K2", "pass": true, "attempts": 1, "tokens": 725, "seconds": 19, "inkling_lines_added": 1}
+  K3 attempt 1: ok
+{"id": "K3", "pass": true, "attempts": 1, "tokens": 628, "seconds": 15, "inkling_lines_added": 1}
+  K4 attempt 1: ok
+{"id": "K4", "pass": true, "attempts": 1, "tokens": 821, "seconds": 18, "inkling_lines_added": 1}
+  L1 attempt 1: ok
+{"id": "L1", "pass": true, "attempts": 1, "tokens": 431, "seconds": 11, "inkling_lines_added": 1}
+  L2 attempt 1: ok
+{"id": "L2", "pass": true, "attempts": 1, "tokens": 673, "seconds": 13, "inkling_lines_added": 5}
+  M1 attempt 1: ok
+{"id": "M1", "pass": true, "attempts": 1, "tokens": 659, "seconds": 13, "inkling_lines_added": 2}

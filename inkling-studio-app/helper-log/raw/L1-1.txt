@@ -1,0 +1,6 @@
+FILE: App/Models.swift
+<<<<<<< SEARCH
+    var cacheMiB = 2048
+=======
+    var cacheMiB = DeviceInfo.isPhone ? 2048 : 6144   // the Mac holds every expert at 6 GiB: 16-20 tok/s vs 6.6-10 at 2 GiB
+>>>>>>> REPLACE

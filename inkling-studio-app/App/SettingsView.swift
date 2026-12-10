@@ -37,6 +37,7 @@ struct SettingsView: View {
                     }
                     Text("Deferring skips an expert that is not in the cache when its share of the routing is small, and reads it in the background for later tokens. iPhone 14 Pro: exact 1.48 tok/s and hot; 5% 2.99 tok/s and cool, GSM8K 29/30 like exact; 12% 4.27 tok/s, GSM8K 27/30.")
                         .font(.caption).foregroundStyle(.secondary)
+                    Toggle("Prefer cached experts (prior 0.05)", isOn: Binding(get: { store.engine.missPrior > 0 }, set: { store.engine.cachePrior = $0 ? 0.05 : 0 }))
                     if DeviceInfo.isPhone && store.engine.mlock && store.engine.cacheMiB >= 2048 {
                         Text("On the iPhone 14 Pro a locked 2 GB cache dropped writing to 0.2 tok/s. Leave this off.")
                             .font(.caption).foregroundStyle(.orange)

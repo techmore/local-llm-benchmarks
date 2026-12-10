@@ -85,6 +85,11 @@ final class Store {
         }
         // STUDIO_CTX=<tokens> sets the context size for this launch.
         if let c = ProcessInfo.processInfo.environment["STUDIO_CTX"].flatMap({ Int($0) }), c >= 256 { engine.contextSize = c }
+        // One-time move of saved Mac settings from the old 2 GiB cache to 6 GiB (all experts resident).
+        if !DeviceInfo.isPhone && engine.cacheMiB == 2048 && !UserDefaults.standard.bool(forKey: "cache6144Applied") {
+            engine.cacheMiB = 6144
+            UserDefaults.standard.set(true, forKey: "cache6144Applied")
+        }
     }
 
     static func url(_ name: String) -> URL { documents.appendingPathComponent(name) }

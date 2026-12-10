@@ -254,8 +254,8 @@ final class BenchRunner {
             }
             var hard: Double? = nil
             if completed, !stopRequested, let q = Fixtures.gsm.first {
-                itemIndex = 4; itemLabel = "Hard task (GSM8K q\(q.index), thinking low)"
-                if let res = await turn(GenRequest(messages: [(.user, Fixtures.gsmPrompt(q))], effort: .low, maxTokens: bs.gsmMaxTokens, temperature: 0)) {
+                itemIndex = 4; itemLabel = "Hard task (GSM8K q\(q.index), thinking low, up to 2048 tokens)"
+                if let res = await turn(GenRequest(messages: [(.user, Fixtures.gsmPrompt(q))], effort: .low, maxTokens: 2048, temperature: 0)) {
                     let e2e = res.stats.prefillSeconds + res.stats.decodeSeconds
                     let answered = Fixtures.finalAnswer(res.answer) != nil
                     if answered { hard = e2e }
