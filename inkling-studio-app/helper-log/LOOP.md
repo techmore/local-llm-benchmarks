@@ -73,6 +73,13 @@ On the "Inkling on iPhone" project, "Suggest next steps with Inkling" (in-app, t
 | D2 | Set `INK_DEFER` before smol-metal loads | pass | 1 | 659 | 14 s | 2 |
 | D3 | "Uncached experts" picker: exact, 5%, 12% | pass | 1 | 988 | 23 s | 7 |
 
+| E1 | Message box names the selected model | pass | 1 | 406 | 12 s | 1 |
+| E2 | Performance note: deferred modes count | pass | 1 | 642 | 16 s | 1 |
+| C13 | Multi-IF receipts name the fixture (`multi.json`, 9 turns, sha dad86991) | pass | 1 | 394 | 9 s | 1 |
+| C14 | "Comparable GSM8K preset" button (30 · low · 4096) | pass | 1 | 702 | 15 s | 3 |
+
+C15 needed no code: nothing in `App/` or `Bridge/` sets or offers `INK_GPU_ROUTE`.
+
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"
 - Thinking off: answered "405" (wrong) in 0.8 s; the turn stopped cleanly.
 - Thinking low: 32 thinking tokens shown separately, answered "395" (right), clean stop.

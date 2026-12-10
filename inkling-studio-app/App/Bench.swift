@@ -195,7 +195,7 @@ final class BenchRunner {
             r.passed = passed; r.total = completed ? qs.count : itemIndex
         case .multiIF:
             r.effort = bs.multiEffort
-            r.config += " · cap \(bs.multiMaxTokens)"
+            r.config += " · cap \(bs.multiMaxTokens) · fixture multi.json 9 turns sha dad86991"
             let turns = Fixtures.multi
             itemCount = turns.count
             var passed = 0

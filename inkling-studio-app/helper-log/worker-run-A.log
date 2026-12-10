@@ -73,3 +73,11 @@
 {"id": "D2", "pass": true, "attempts": 1, "tokens": 659, "seconds": 14, "inkling_lines_added": 2}
   D3 attempt 1: ok
 {"id": "D3", "pass": true, "attempts": 1, "tokens": 988, "seconds": 23, "inkling_lines_added": 7}
+  E1 attempt 1: ok
+{"id": "E1", "pass": true, "attempts": 1, "tokens": 406, "seconds": 12, "inkling_lines_added": 1}
+  E2 attempt 1: ok
+{"id": "E2", "pass": true, "attempts": 1, "tokens": 642, "seconds": 16, "inkling_lines_added": 1}
+  C13 attempt 1: ok
+{"id": "C13", "pass": true, "attempts": 1, "tokens": 394, "seconds": 9, "inkling_lines_added": 1}
+  C14 attempt 1: ok
+{"id": "C14", "pass": true, "attempts": 1, "tokens": 702, "seconds": 15, "inkling_lines_added": 3}

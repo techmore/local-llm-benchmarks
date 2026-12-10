@@ -127,7 +127,7 @@ struct PerformanceView: View {
         return VStack(alignment: .leading, spacing: 6) {
             Text("The gap").font(.headline)
             if let p = pb, let m = mb, p.decodeTps > 0 {
-                Text(String(format: "The Mac writes %.1f× faster than the phone (%.2f vs %.2f tok/s). Only exact modes count; the lossy GPU-routing result is left out.", m.decodeTps / p.decodeTps, m.decodeTps, p.decodeTps))
+                Text(String(format: "The Mac writes %.1f× faster than the phone (%.2f vs %.2f tok/s). Exact and deferred modes count; the GPU-routing result is left out until its quality is checked.", m.decodeTps / p.decodeTps, m.decodeTps, p.decodeTps))
                 Text(String(format: "At %.2f tok/s a 200-token answer takes about %@ on the phone, and about %@ on the Mac.",
                             p.decodeTps, duration(200 / p.decodeTps), duration(200 / m.decodeTps)))
                     .font(.callout).foregroundStyle(.secondary)

@@ -87,7 +87,7 @@ struct ChatView: View {
     private var composer: some View {
         VStack(spacing: 6) {
             HStack(alignment: .bottom, spacing: 8) {
-                TextField("Message Inkling", text: $draft, axis: .vertical)
+                TextField("Message \(store.engine.profile.name)", text: $draft, axis: .vertical)
                     .lineLimit(1...6)
                     .textFieldStyle(.plain)
                     .padding(10)

@@ -60,6 +60,9 @@ struct SettingsView: View {
                 }
             }
             Section("Benchmarks") {
+                Button("Use the comparable GSM8K preset (30 questions · thinking low · cap 4096)") {
+                    store.bench.gsmCount = 30; store.bench.gsmEffort = .low; store.bench.gsmMaxTokens = 4096
+                }
                 Stepper("GSM8K questions: \(store.bench.gsmCount)", value: $store.bench.gsmCount, in: 1...30)
                 Picker("GSM8K thinking", selection: $store.bench.gsmEffort) { ForEach(Effort.allCases) { Text($0.label).tag($0) } }
                 Stepper("GSM8K cap: \(store.bench.gsmMaxTokens) tokens", value: $store.bench.gsmMaxTokens, in: 128...8192, step: 128)

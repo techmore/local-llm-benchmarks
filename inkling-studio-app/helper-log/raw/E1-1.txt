@@ -1,0 +1,6 @@
+FILE: App/ChatView.swift
+<<<<<<< SEARCH
+                TextField("Message Inkling", text: $draft, axis: .vertical)
+=======
+                TextField("Message \(store.engine.profile.name)", text: $draft, axis: .vertical)
+>>>>>>> REPLACE

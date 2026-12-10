@@ -1,0 +1,6 @@
+FILE: App/PerformanceView.swift
+<<<<<<< SEARCH
+                Text(String(format: "The Mac writes %.1f× faster than the phone (%.2f vs %.2f tok/s). Only exact modes count; the lossy GPU-routing result is left out.", m.decodeTps / p.decodeTps, m.decodeTps, p.decodeTps))
+=======
+                Text(String(format: "The Mac writes %.1f× faster than the phone (%.2f vs %.2f tok/s). Exact and deferred modes count; the GPU-routing result is left out until its quality is checked.", m.decodeTps / p.decodeTps, m.decodeTps, p.decodeTps))
+>>>>>>> REPLACE
