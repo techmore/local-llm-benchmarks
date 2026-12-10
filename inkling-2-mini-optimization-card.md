@@ -339,3 +339,18 @@ Mac cache size, 300-token chat end to end, GPU shared with another run (to be re
 | **6 GiB** | **16.5–20.5 s** | 0.56–2.17 s | **16.4–19.6 tok/s** |
 
 With all 5.54 GiB of experts resident, decode stops depending on SSD reads and on memory pressure from other apps. 6 GiB passes the Mac chat target (≤ 30 s) with room to spare; 2 GiB is borderline. The Mac has the RAM (32 GB), so smol-metal on the Mac should use `--cache-mib 6144`. This also makes speculative verify IO-free on the Mac, which is a precondition for prompt-lookup drafting.
+
+### Phone heat: Inkling alone does not reach serious (iPhone 14 Pro, 2026-12-10)
+
+Each setting ran four ~174–247-token answers back to back, with launch-to-launch gaps of a few seconds. Every setting started at nominal heat, checked every 30 s with a heat-only launch of the probe app. Receipts: `iphone14-inkling-smol-heat.jsonl`.
+
+| Setting | Decode per answer | Tokens at serious | Peak heat |
+|---|---|---|---|
+| defer 0.05 + prior 0.05, 4 read threads | 3.10 / 3.57 / 3.44 / 4.32 tok/s | 0 | fair |
+| defer 0.12 + prior 0.05, 4 read threads | 3.75 / 3.96 / 3.92 / 3.18 tok/s | 0 | fair |
+| **defer 0.05 + prior 0.05, 2 read threads** | **4.12 / 4.43 / 3.94 / 3.40 tok/s** | **0** | fair once, back to nominal by the end |
+
+- None of the three reached serious. The app's earlier Response-time heat FAIL most likely came from a warm start, so the app now waits for nominal heat before that test.
+- 2 read threads was no slower than 4, and on this run slightly faster and cooler: fewer parallel SSD reads, with the same hit rate. That's one run per setting, so it's a lead to confirm in the app.
+- On longer answers the 12% skip gives no clear speed win over 5% (its 48-token 4.27 tok/s didn't hold up), and it costs GSM8K (27/30 vs 29/30). Stay at 5%.
+- Busy-waiting isn't the heat source: smol-metal spins the CPU only while experts run on the CPU, which the phone default doesn't do.
