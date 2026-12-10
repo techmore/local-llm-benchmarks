@@ -396,3 +396,23 @@ nokeepai's Prime LoRA (r32, trained to cut over-thinking on the full-precision m
 - With Prime, env-vars ended early: the model said DONE before the job was finished.
 - On the tasks Prime passed, it used about the same tokens and time as base. At low effort Bonsai already writes short answers, so there is no over-thinking for Prime to cut.
 - Receipts: `agenteval/prime-ab-base.jsonl`, `agenteval/prime-ab-prime.jsonl`.
+
+## MoL-Hybrid decode (3-pass prompt, 1-pass writing): rejected (2026-12-10)
+
+callmejie6's MoL-Hybrid-3 reads the prompt with all 3 loop passes, then writes every token with 1 pass that reads the pass-3 memory. It claims a 2.19× decode speedup with quality matched on four small suites. We built it into smol-metal as `INK_DECODE_PASSES=1`: written tokens use pass-1 compute on the pass-3 attention and convolution slots, and the next turn re-reads them with 3 passes. We compared it with exact 3-pass decoding on the same Bonsai IQ2_XXS, with defer 0.05, cache prior 0.05, a 6 GiB cache, effort low and temperature 0, with the Mac idle apart from this test.
+
+| smol, Bonsai | 300-token answer | Agent tasks (20) | Total agent time | GSM8K (30) | Multi-IF strict (9) |
+|---|---|---|---|---|---|
+| Exact | 15.1–16.0 s | **19/20** | **9.6 min** (median 22 s per task) | **29/30** | **7/9** |
+| Hybrid | **10.6–11.3 s** | 14/20 | 27.3 min (median 73 s) | 0 of the first 11 | 2/9 |
+
+- Writing was 1.42× faster, not 2.19×: prompt reading, attention and the output head don't shrink.
+- Answer quality collapsed:
+  - GSM8K arithmetic slips: a 3/8-of-a-day question answered 63 instead of 189.
+  - Format drift: `#### 63 hours` where the format asks for a bare number.
+  - Duplicated code blocks.
+  - Answers stopped before the job was done.
+- On agent work it is a net loss. The weaker steps add retries, so the 20 tasks took 2.8× as long as exact.
+- The blog's tests used 10-token answers and suites of 8–30 items, which don't expose this.
+- The code stays in smol behind its switch, off by default. A confidence-gated version (1 pass by default, 3 passes when the model is unsure) is possible but low priority.
+- Receipts: `receipts-molhybrid/`.
