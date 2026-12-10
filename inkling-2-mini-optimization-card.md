@@ -320,3 +320,11 @@ Same prompt, temperature 0, 256-token cap, both runs starting at nominal heat (a
 | smol-metal, defer 0.05 | 233 | 2.38 tok/s | 6.0 tok/s | fair |
 
 The earlier 3.16 tok/s from llama.cpp at 48 tokens was a short-run effect. smol-metal is ahead on long writing and 3× on prompt reading. The in-app smol figure is below the probe app's 2.99 tok/s; that gap is unexplained and may be app overhead or the different prompt.
+
+### Cache prior keeps exact quality (Mac, 2026-12-09)
+
+`INK_DEFER=0.05 INK_CACHE_PRIOR=0.05`, Bonsai, smol-metal, 2 GiB, low effort: **GSM8K 29/30, Multi-IF 7/9.** That is the same as exact and as defer 0.05 alone. Mac decode median 14.8 tok/s (GPU partly shared).
+
+**New phone default:** `INK_DEFER=0.05 INK_CACHE_PRIOR=0.05`, 3.94 tok/s at 48 tokens (stayed nominal). Its 300-token chat estimate is about 77 s, against a 90 s target. The in-app response-time run on the phone is next.
+
+Mac cache size, 300-token chat end to end, GPU shared with another run (to be re-measured quiet): 2 GiB 28.3–32.4 s; 6 GiB (all experts resident) 21.1–27.6 s, improving as the cache filled.
