@@ -161,3 +161,35 @@ Takeaway: the projects with the biggest exact gains attack the same per-layer sy
   - Run with `smolrun.sh <build-dir> "tag cacheMB ioThreads ubatch mlock [INK_X=..,..]"` and `TOK=<n>`.
   - The receipts are `bonsai-speed-<tag>.jsonl`.
 - **Quality:** `compare.py --effort low` against any OpenAI-style server, then `multi_if_phone.py`.
+
+## 2026-12-09 results: cache-miss middle ground and comparison model (Mac, M1 Pro)
+
+Bonsai IQ2_XXS on smol-metal, 2 GiB expert cache, low effort, 4,096-token cap. Speeds were measured with other models sharing the GPU, so only quality is comparable.
+
+| Mode | GSM8K | Multi-IF strict |
+|---|---|---|
+| Exact (CPU routing) | 29/30 | 4–7/9 (near-tie sensitive) |
+| `INK_GPU_ROUTE=1` (skip every miss) | 21/30 | 5/9 |
+| `INK_DEFER=0.05` (skip misses under 5% of routing weight) | 29/30 | 7/9 |
+| `INK_DEFER=0.12` | 27/30 | 7/9 |
+| `INK_GPU_ROUTE=1 INK_CPU_RESCUE_TAU=0.10` (GPU routing; CPU computes misses at or above 10% exactly) | 28/30 | 7/9 |
+| `INK_GPU_ROUTE=1 INK_CPU_RESCUE_TAU=0.05` | 27/30 | 4/9 |
+
+- CPU rescue already exists in smol-metal. GPU routing signals an `MTLSharedEvent`; P-core threads compute the rescued experts, reading from the RAM cache or the SSD; the GPU waits on `ev_cpu` for that layer only. Local Inkling found it in a review of the smol-metal README.
+- Rescue at 10% and defer at 5% both match exact quality. The rescue and defer differences at 5% vs 10% fall within this suite's near-tie noise.
+- Next on the phone: speed and heat of `INK_GPU_ROUTE=1 INK_CPU_RESCUE_TAU=0.10` against exact (2.4 tok/s) and GPU routing (9.1–9.5 tok/s). Risk: the CPU waits for the GPU in a busy-spin loop, which may cost heat on the A16.
+
+### Comparison model: Nanbeige4.3-3B replaces LFM3-1.7B
+
+llama.cpp b12977 Metal, Q4_K_M, default thinking, same harness.
+
+| Model | GSM8K | Multi-IF (completed turns) | Decode (GPU shared) |
+|---|---|---|---|
+| Nanbeige4.3-3B | 27/30 | 6/6 of 9 | 13.9 tok/s |
+| LFM3-1.7B | 25/30 | 4/4 of 9 | 48.4 tok/s |
+
+Both models stopped Multi-IF early when a thinking turn hit the 4,096-token cap. The app now defaults Nanbeige to thinking off for benchmarks.
+
+### Long context (queued)
+
+Inkling 2 Mini supports a 1,048,576-token context. Only 4 of its 24 layers use global attention; the rest use 1,024-token sliding windows. The KV cache is about 30 KB per token at Q8_0: about 7.5 GB at 256K and about 15 GB at 512K. `tools/ink_longctx.mm` plants three facts at 10%, 50% and 90% depth and asks for them back. At 8K it recalled 3/3 with a 3.0 GB peak. The 32K–512K ladder is held until the Mac is idle.
