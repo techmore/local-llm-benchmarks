@@ -229,3 +229,20 @@ Rejected. On the A16, each rescued expert costs 20–40 ms of synchronous read p
 Next candidate on the phone is `INK_DEFER=0.05`: skip misses under 5% of routing weight, and load the rest through the normal async path. On the Mac it matched exact quality (GSM8K 29/30, Multi-IF 7/9). Its phone speed is untested.
 
 The 20% rescue and the 256-token heat runs did not start, because the phone auto-locked.
+
+### Phone: low-weight skip (`INK_DEFER`), 2026-12-09
+
+iPhone 14 Pro, Bonsai, 2 GiB cache unlocked, io 4, ubatch 64. Receipts: `iphone14-inkling-smol-defer.jsonl`. Mac quality is from the table above.
+
+| Mode | Tokens | Decode | Hit rate | Thermal | Mac GSM8K / Multi-IF |
+|---|---|---|---|---|---|
+| Exact | 48 | 2.42–2.72 tok/s | 84% | nominal | 29/30, 4–7/9 |
+| Exact | 256 | 1.48 tok/s | — | **serious** | — |
+| `INK_DEFER=0.05` | 48 | 2.40 tok/s | 83% | nominal | 29/30, 7/9 |
+| `INK_DEFER=0.05` | 232 (ended) | **2.99 tok/s** | 91% | **nominal** | 29/30, 7/9 |
+| **`INK_DEFER=0.12`** | 48 | **4.27 tok/s** | 88% | nominal | 27/30, 7/9 |
+| `INK_GPU_ROUTE=1` | 48 / 256 | 9.3 / 9.5 tok/s | 75% | nominal | 21/30, 5/9 |
+
+- **Defer 5%:** exact-level quality. It doubles sustained speed over exact (2.99 vs 1.48 tok/s) and stays cool, because the skipped low-weight misses cut sustained SSD traffic.
+- **Defer 12%:** +60–75% over exact at 48 tokens, with a small GSM8K cost (−2/30).
+- **Next:** defer 12% sustained (heat), and defer 8% as the midpoint. Defer 5% is the new exact-quality phone default.
