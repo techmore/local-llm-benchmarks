@@ -389,8 +389,8 @@ nokeepai's Prime LoRA (r32, trained to cut over-thinking on the full-precision m
 
 | Bonsai, llama.cpp | Agent tasks (20) | Total time | Steps that hit the 4,096-token cap | GSM8K (30) |
 |---|---|---|---|---|
-| Without Prime | **18/20** | **19.5 min** | 0 | 29/30 |
-| With Prime | 14/20 | 52.8 min | 4 | see below |
+| Without Prime | **18/20** | **19.5 min** | 0 | 29/30 (median 215 tokens) |
+| With Prime | 14/20 | 52.8 min | 4 | 29/30 (median 173 tokens vs 215) |
 
 - On log-triage, doc-extract, csv-join and write-a-tool, Prime thought for about 9.5 minutes each and never issued a command. Without Prime, Bonsai passed all four in under a minute each.
 - With Prime, env-vars ended early: the model said DONE before the job was finished.
