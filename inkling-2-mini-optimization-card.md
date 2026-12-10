@@ -284,3 +284,14 @@ Local Inkling 2 Mini (Bonsai on smol-server, 32K context) read the smol-metal do
 | + `INK_CACHE_PRIOR=0.10` | 3.95 tok/s | 87% |
 
 Cache prior adds a bonus to cached experts in the routing score, so a resident expert of similar rank wins over a miss. At 0.05 it is +64% over defer alone, with coherent text that diverges from exact after a few words. The Mac quality run (GSM8K, Multi-IF) for `INK_DEFER=0.05 INK_CACHE_PRIOR=0.05` is queued.
+
+### Phone, in Inkling Studio: llama.cpp vs smol-metal on long answers (2026-12-09)
+
+Same prompt, temperature 0, 256-token cap, both runs starting at nominal heat (app commit ac7aa88).
+
+| Engine | Tokens | Write | Prompt read | Peak heat |
+|---|---|---|---|---|
+| llama.cpp (CPU only, 4 threads, mmap, no mlock or pinning) | 231 | 2.08 tok/s | 1.9 tok/s | fair |
+| smol-metal, defer 0.05 | 233 | 2.38 tok/s | 6.0 tok/s | fair |
+
+The earlier 3.16 tok/s from llama.cpp at 48 tokens was a short-run effect. smol-metal is ahead on long writing and 3× on prompt reading. The in-app smol figure is below the probe app's 2.99 tok/s; that gap is unexplained and may be app overhead or the different prompt.
