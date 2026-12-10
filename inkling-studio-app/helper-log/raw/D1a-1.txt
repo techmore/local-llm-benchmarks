@@ -1,0 +1,13 @@
+FILE: App/Models.swift
+<<<<<<< SEARCH
+    var modelID: String?
+
+    var profile: ModelProfile { ModelProfile.byID(modelID ?? "inkling-2-mini") }
+=======
+    var modelID: String?
+    /// smol-metal INK_DEFER: skip an uncached expert whose routing share is below this (0 = exact). nil = device default.
+    var deferTau: Double?
+    var missDefer: Double { deferTau ?? (DeviceInfo.isPhone ? 0.05 : 0) }
+
+    var profile: ModelProfile { ModelProfile.byID(modelID ?? "inkling-2-mini") }
+>>>>>>> REPLACE

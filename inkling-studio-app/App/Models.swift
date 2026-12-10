@@ -158,6 +158,9 @@ struct EngineSettings: Codable, Equatable {
     var temperature = 0.6
     var maxTokens = DeviceInfo.isPhone ? 768 : 4096
     var modelID: String?
+    /// smol-metal INK_DEFER: skip an uncached expert whose routing share is below this (0 = exact). nil = device default.
+    var deferTau: Double?
+    var missDefer: Double { deferTau ?? (DeviceInfo.isPhone ? 0.05 : 0) }
 
     var profile: ModelProfile { ModelProfile.byID(modelID ?? "inkling-2-mini") }
 
@@ -178,7 +181,7 @@ struct EngineSettings: Codable, Equatable {
 
     var configKey: String {
         switch kind {
-        case .smol: "\(cacheMiB >= 1024 && cacheMiB % 1024 == 0 ? "\(cacheMiB / 1024) GiB" : "\(cacheMiB) MiB") cache\(mlock ? " locked" : "") · \(ioThreads) readers · batch \(ubatch)"
+        case .smol: "\(cacheMiB >= 1024 && cacheMiB % 1024 == 0 ? "\(cacheMiB / 1024) GiB" : "\(cacheMiB) MiB") cache\(mlock ? " locked" : "") · \(ioThreads) readers · batch \(ubatch)\(missDefer > 0 ? String(format: " · defer %.2f", missDefer) : "")"
         case .llama: "\(threads) threads · batch \(batch)"
         case .server: serverURL
         }

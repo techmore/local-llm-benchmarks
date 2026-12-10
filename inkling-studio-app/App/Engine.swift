@@ -130,6 +130,8 @@ final class EngineHost {
         cfg.contextSize = s.contextSize; cfg.cacheMiB = s.cacheMiB; cfg.ioThreads = s.ioThreads
         cfg.ubatch = s.ubatch; cfg.mlock = s.mlock; cfg.threads = s.threads; cfg.batch = s.batch
         cfg.chatFormat = s.profile.format == .chatml ? 1 : 0
+        // smol-metal reads INK_DEFER from the environment.
+        if s.kind == .smol && s.missDefer > 0 { setenv("INK_DEFER", String(s.missDefer), 1) } else { unsetenv("INK_DEFER") }
         let result: Result<InkRunner, Error> = await withCheckedContinuation { cont in
             queue.async {
                 do { cont.resume(returning: .success(try InkRunner(config: cfg))) }

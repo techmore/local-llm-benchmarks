@@ -65,3 +65,11 @@
 {"id": "A4d", "pass": true, "attempts": 1, "tokens": 464, "seconds": 9, "inkling_lines_added": 1}
   B7a attempt 1: ok
 {"id": "B7a", "pass": true, "attempts": 1, "tokens": 624, "seconds": 11, "inkling_lines_added": 4}
+  D1a attempt 1: ok
+{"id": "D1a", "pass": true, "attempts": 1, "tokens": 523, "seconds": 16, "inkling_lines_added": 3}
+  D1b attempt 1: ok
+{"id": "D1b", "pass": true, "attempts": 1, "tokens": 671, "seconds": 17, "inkling_lines_added": 1}
+  D2 attempt 1: ok
+{"id": "D2", "pass": true, "attempts": 1, "tokens": 659, "seconds": 14, "inkling_lines_added": 2}
+  D3 attempt 1: ok
+{"id": "D3", "pass": true, "attempts": 1, "tokens": 988, "seconds": 23, "inkling_lines_added": 7}

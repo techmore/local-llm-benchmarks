@@ -1,0 +1,10 @@
+FILE: App/Engine.swift
+<<<<<<< SEARCH
+        cfg.chatFormat = s.profile.format == .chatml ? 1 : 0
+        let result: Result<InkRunner, Error> = await withCheckedContinuation { cont in
+=======
+        cfg.chatFormat = s.profile.format == .chatml ? 1 : 0
+        // smol-metal reads INK_DEFER from the environment.
+        if s.kind == .smol && s.missDefer > 0 { setenv("INK_DEFER", String(s.missDefer), 1) } else { unsetenv("INK_DEFER") }
+        let result: Result<InkRunner, Error> = await withCheckedContinuation { cont in
+>>>>>>> REPLACE

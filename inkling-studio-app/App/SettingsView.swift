@@ -30,6 +30,13 @@ struct SettingsView: View {
                 Section("smol-metal") {
                     Stepper("Expert cache: \(store.engine.cacheMiB) MiB", value: $store.engine.cacheMiB, in: 256...8192, step: 256)
                     Toggle("Lock the cache in memory", isOn: $store.engine.mlock)
+                    Picker("Uncached experts", selection: Binding(get: { store.engine.missDefer }, set: { store.engine.deferTau = $0 })) {
+                        Text("Always read (exact)").tag(0.0)
+                        Text("Defer under 5% (balanced)").tag(0.05)
+                        Text("Defer under 12% (fast)").tag(0.12)
+                    }
+                    Text("Deferring skips an expert that is not in the cache when its share of the routing is small, and reads it in the background for later tokens. iPhone 14 Pro: exact 1.48 tok/s and hot; 5% 2.99 tok/s and cool, GSM8K 29/30 like exact; 12% 4.27 tok/s, GSM8K 27/30.")
+                        .font(.caption).foregroundStyle(.secondary)
                     if DeviceInfo.isPhone && store.engine.mlock && store.engine.cacheMiB >= 2048 {
                         Text("On the iPhone 14 Pro a locked 2 GB cache dropped writing to 0.2 tok/s. Leave this off.")
                             .font(.caption).foregroundStyle(.orange)

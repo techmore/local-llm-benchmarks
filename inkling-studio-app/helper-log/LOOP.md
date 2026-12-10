@@ -68,6 +68,11 @@ On the "Inkling on iPhone" project, "Suggest next steps with Inkling" (in-app, t
 | A4d | Model id on new receipts | pass | 1 | 464 | 9 s | 1 |
 | B7a | `STUDIO_MODEL` launch override | pass | 1 | 624 | 11 s | 4 |
 
+| D1a | `deferTau` / `missDefer` on EngineSettings (phone default 0.05) | pass | 1 | 523 | 16 s | 3 |
+| D1b | Defer in the smol config key | pass | 1 | 671 | 17 s | 1 |
+| D2 | Set `INK_DEFER` before smol-metal loads | pass | 1 | 659 | 14 s | 2 |
+| D3 | "Uncached experts" picker: exact, 5%, 12% | pass | 1 | 988 | 23 s | 7 |
+
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"
 - Thinking off: answered "405" (wrong) in 0.8 s; the turn stopped cleanly.
 - Thinking low: 32 thinking tokens shown separately, answered "395" (right), clean stop.
