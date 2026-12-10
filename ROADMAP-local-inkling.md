@@ -67,6 +67,8 @@ The Mac GPU runs one thing at a time; the app session stays off it until each st
 
 ## Rules we keep
 
+- Two engines are fine (one for the Mac, one for the iPhone) when each is the fastest on its platform; a shared codebase is not a goal in itself (user decision, 2026-12-10). That leaves mlxfast with no remaining advantage on the M1 (16.2 tok/s vs mlx-serve's 30.7 in round 2), so its retest is dropped.
+
 - Build engines from source; no closed or prebuilt engines.
 - One GPU job at a time; contended numbers don't count.
 - Every result goes into the card or this repo, and is pushed right after committing.
