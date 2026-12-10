@@ -26,4 +26,18 @@ python3 agenteval.py http://127.0.0.1:PORT MODEL out.jsonl [--effort low] [--onl
 |---|---|---|---|---|
 | Inkling 2 Mini oQ4e-mtp · mlx-serve, effort low | **12/12** | 15 s | 408 s (149 s for 9 tasks on a quiet GPU) | 3 tasks ran while another server held 3.2 GB of GPU memory; one of them took 229 s |
 
-12/12 means the set is too easy to rank strong models. A harder tier follows: multi-file edits, longer logs, tasks that need recovering from a failed command, and ambiguous instructions.
+Hard tier (`--tier hard`), 8 tasks:
+- rename a function across a package without touching a similar name;
+- fix a build that fails twice (missing executable bit, missing output folder);
+- find the first ERROR in a 3,000-line log and follow its request id;
+- join two CSVs with best-of-runs and a tie rule;
+- find a setting from a notes file and fix it for one platform only;
+- write a reusable script that is checked on hidden data;
+- find the commit that changed a value;
+- a bulk edit scoped to one folder and to YAML files only.
+
+| Model · engine | Hard tier | Median per task | Total |
+|---|---|---|---|
+| Inkling 2 Mini oQ4e-mtp · mlx-serve, effort low | **8/8** | 22 s | 182 s, quiet GPU |
+
+Inkling solves all 20 tasks. The bake-off ranks the other models against this, and speed decides between models that tie.
