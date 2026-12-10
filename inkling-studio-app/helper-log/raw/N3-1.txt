@@ -1,0 +1,11 @@
+FILE: App/Bench.swift
+<<<<<<< SEARCH
+                if bs.coolBetween && i == 0 { await coolDown() }
+=======
+                if i == 0 {
+                    if DeviceInfo.isPhone { r.coolWaitS = await coolGate() }
+                    r.startThermal = ProcessInfo.processInfo.thermalState.rawValue
+                    maxThermal = r.startThermal ?? 0   // judge heat from the measured start, not before the cool-down
+                    r.note += String(format: "Started at heat %d after %.0f s of cool-down. ", r.startThermal ?? 0, r.coolWaitS ?? 0)
+                }
+>>>>>>> REPLACE

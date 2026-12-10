@@ -93,6 +93,8 @@ struct Receipt: Codable, Identifiable, Equatable {
     var total: Int?
     var wallSeconds = 0.0
     var maxThermal = 0
+    var startThermal: Int?      // thermal state when the measured part began (after any cool-down)
+    var coolWaitS: Double?      // seconds spent waiting for nominal heat first
     var peakMemoryGB = 0.0
     var completed = true
     var verdict: Verdict = .baseline

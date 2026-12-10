@@ -1,0 +1,18 @@
+FILE: App/Bench.swift
+<<<<<<< SEARCH
+    func run(_ test: BenchTest, store: Store, engine: EngineHost) async -> Receipt? {
+=======
+    /// Response-time heat gate: wait for nominal, re-checking every 30 s, for up to 10 minutes. Returns the seconds waited.
+    private func coolGate() async -> Double {
+        let t0 = Date()
+        guard ProcessInfo.processInfo.thermalState.rawValue >= 1 else { return 0 }
+        cooling = true; itemLabel = "Cooling down"
+        while ProcessInfo.processInfo.thermalState.rawValue >= 1, Date().timeIntervalSince(t0) < 600, !stopRequested {
+            try? await Task.sleep(for: .seconds(30))
+        }
+        cooling = false
+        return Date().timeIntervalSince(t0)
+    }
+
+    func run(_ test: BenchTest, store: Store, engine: EngineHost) async -> Receipt? {
+>>>>>>> REPLACE

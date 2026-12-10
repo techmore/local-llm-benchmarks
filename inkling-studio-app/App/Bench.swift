@@ -129,6 +129,18 @@ final class BenchRunner {
         cooling = false
     }
 
+    /// Response-time heat gate: wait for nominal, re-checking every 30 s, for up to 10 minutes. Returns the seconds waited.
+    private func coolGate() async -> Double {
+        let t0 = Date()
+        guard ProcessInfo.processInfo.thermalState.rawValue >= 1 else { return 0 }
+        cooling = true; itemLabel = "Cooling down"
+        while ProcessInfo.processInfo.thermalState.rawValue >= 1, Date().timeIntervalSince(t0) < 600, !stopRequested {
+            try? await Task.sleep(for: .seconds(30))
+        }
+        cooling = false
+        return Date().timeIntervalSince(t0)
+    }
+
     func run(_ test: BenchTest, store: Store, engine: EngineHost) async -> Receipt? {
         guard running == nil else { return nil }
         running = test; stopRequested = false; lines = []; finishedItemSeconds = []; lastAnswer = ""
@@ -244,7 +256,12 @@ final class BenchRunner {
             var firsts: [Double] = [], chats: [Double] = []
             for i in 0..<3 {
                 if stopRequested { completed = false; break }
-                if bs.coolBetween && i == 0 { await coolDown() }
+                if i == 0 {
+                    if DeviceInfo.isPhone { r.coolWaitS = await coolGate() }
+                    r.startThermal = ProcessInfo.processInfo.thermalState.rawValue
+                    maxThermal = r.startThermal ?? 0   // judge heat from the measured start, not before the cool-down
+                    r.note += String(format: "Started at heat %d after %.0f s of cool-down. ", r.startThermal ?? 0, r.coolWaitS ?? 0)
+                }
                 itemIndex = i + 1; itemLabel = "Chat answer \(i + 1) of 3"
                 guard let res = await turn(GenRequest(messages: [(.user, Fixtures.speedPrompt)], effort: .none, maxTokens: 300, temperature: 0)) else { break }
                 let e2e = res.stats.prefillSeconds + res.stats.decodeSeconds

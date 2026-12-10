@@ -154,6 +154,8 @@ The hard-task cap was the test's fault: it used the phone's short GSM8K cap. M1 
 - Hard task: 17 s.
 - With 2 GiB earlier the chat median was 22.5 s, so 6 GiB is about twice as fast.
 
+| N1–N3 | Response-time heat gate on the phone (wait for nominal, check every 30 s, up to 10 min), plus `startThermal` and `coolWaitS` on the receipt | pass | 1 each | 1,928 | 37 s | 19 |
+
 C15 needed no code: nothing in `App/` or `Bridge/` sets or offers `INK_GPU_ROUTE`.
 
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"
