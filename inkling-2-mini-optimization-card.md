@@ -273,3 +273,14 @@ Local Inkling 2 Mini (Bonsai on smol-server, 32K context) read the smol-metal do
 - **Research notes only, not implemented:** HOBBIT-style low-precision substitution on a miss, draft-router or next-layer expert prediction, and hot/cold per-expert bit allocation. Inkling labelled several of these as features. Read its output as "mentioned in the repo", not "implemented".
 - **Verdict on Inkling as a reviewer:** useful for finding things. The CPU-rescue lead came from its first answer. It does not separate implemented from proposed, so every claim needs a grep.
 - **Untested on the phone and worth trying next:** `INK_CACHE_PRIOR` (prefer cached experts at routing time, rather than skipping), combined with `INK_DEFER=0.05`; and `INK_PREFETCH_K` / `INK_COACT_PF`.
+
+### Phone: cache prior plus defer 5% (2026-12-09, 48 tokens, nominal thermal)
+
+| Mode | Decode | Hit rate |
+|---|---|---|
+| `INK_DEFER=0.05` | 2.40 tok/s | 83% |
+| + `INK_CACHE_PRIOR=0.02` | 3.50 tok/s | 86% |
+| + `INK_CACHE_PRIOR=0.05` | **3.94 tok/s** | 87% |
+| + `INK_CACHE_PRIOR=0.10` | 3.95 tok/s | 87% |
+
+Cache prior adds a bonus to cached experts in the routing score, so a resident expert of similar rank wins over a miss. At 0.05 it is +64% over defer alone, with coherent text that diverges from exact after a few words. The Mac quality run (GSM8K, Multi-IF) for `INK_DEFER=0.05 INK_CACHE_PRIOR=0.05` is queued.
