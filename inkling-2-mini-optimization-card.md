@@ -255,3 +255,21 @@ Follow-up runs on the same setup:
 | `INK_DEFER=0.12` | 178 (ended) | **4.11 tok/s** | 95% | **nominal** |
 
 Defer 12% holds 4.1 tok/s through a long answer without heating: 2.8× exact's sustained 1.48 tok/s. 8% has not had a Mac quality run.
+
+### Local Inkling's review of smol-metal (2026-12-09)
+
+Local Inkling 2 Mini (Bonsai on smol-server, 32K context) read the smol-metal docs, research notes and 112 `INK_*` switches in 15 chunks. It returned 50 findings against our 9 needs. Each was checked against `ink_engine.mm`.
+
+- **Exist and are verified in code:**
+  - MTLIO → MTLSharedEvent streaming;
+  - GPU routing (`INK_GPU_ROUTE`) with CPU rescue (`INK_CPU_RESCUE_TAU`);
+  - defer (`INK_DEFER`);
+  - cache-prior routing bias (`INK_CACHE_PRIOR`), which favours a resident expert of similar rank over a miss;
+  - miss substitution ratio (`INK_MISS_SUB`, `INK_MISS_MIN_RES`);
+  - top-p and probability-tau pruning (`INK_TOP_P`, `INK_PROB_TAU`);
+  - prefetch switches (`INK_PREFETCH_K`, `INK_COACT_PF`, `INK_PF_PRIO`, `INK_GPU_PF_ROUTE`);
+  - early commit;
+  - the DSpark drafter.
+- **Research notes only, not implemented:** HOBBIT-style low-precision substitution on a miss, draft-router or next-layer expert prediction, and hot/cold per-expert bit allocation. Inkling labelled several of these as features. Read its output as "mentioned in the repo", not "implemented".
+- **Verdict on Inkling as a reviewer:** useful for finding things. The CPU-rescue lead came from its first answer. It does not separate implemented from proposed, so every claim needs a grep.
+- **Untested on the phone and worth trying next:** `INK_CACHE_PRIOR` (prefer cached experts at routing time, rather than skipping), combined with `INK_DEFER=0.05`; and `INK_PREFETCH_K` / `INK_COACT_PF`.
