@@ -78,6 +78,7 @@ enum MultiIFChecker {
 /// Runs a benchmark suite through the engine and turns it into a receipt.
 @MainActor @Observable
 final class BenchRunner {
+    var hotSeconds = 0.0   // seconds at thermal state serious or worse during the current Speed run
     var running: BenchTest?
     var itemIndex = 0
     var itemCount = 0
@@ -164,9 +165,23 @@ final class BenchRunner {
 
         switch test {
         case .speed:
-            itemCount = 1; itemIndex = 1; itemLabel = "Refrigerator prompt, 48 tokens"
-            if bs.coolBetween { itemLabel = "Waiting for the device to cool"; await coolDown(); itemLabel = "Refrigerator prompt, 48 tokens" }
-            if let res = await turn(GenRequest(messages: [(.user, Fixtures.speedPrompt)], effort: .none, maxTokens: 48, temperature: 0)) {
+            // STUDIO_SPEED_TOKENS=<n> writes a longer answer (default 48).
+            let n = Int(ProcessInfo.processInfo.environment["STUDIO_SPEED_TOKENS"] ?? "") ?? 48
+            if n != 48 { r.config += " · \(n) tokens" }
+            itemCount = 1; itemIndex = 1; itemLabel = "Refrigerator prompt, \(n) tokens"
+            if bs.coolBetween { itemLabel = "Waiting for the device to cool"; await coolDown(); itemLabel = "Refrigerator prompt, \(n) tokens" }
+            hotSeconds = 0
+            let watch = Task { @MainActor in
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(1))
+                    if ProcessInfo.processInfo.thermalState.rawValue >= 2 { self.hotSeconds += 1 }
+                }
+            }
+            defer { watch.cancel() }
+            let res = await turn(GenRequest(messages: [(.user, Fixtures.speedPrompt)], effort: .none, maxTokens: n, temperature: 0))
+            watch.cancel()
+            r.note += String(format: "%.0f s at serious heat or worse. ", hotSeconds)
+            if let res {
                 lines.append(String(format: "read %d tok in %.1f s (%.2f tok/s) · wrote %d tok in %.1f s (%.2f tok/s) · %@",
                                     res.stats.promptTokens, res.stats.prefillSeconds, res.stats.prefillTps,
                                     res.stats.generatedTokens, res.stats.decodeSeconds, res.stats.decodeTps, res.stats.finish))

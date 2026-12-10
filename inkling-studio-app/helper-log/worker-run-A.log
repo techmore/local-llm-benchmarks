@@ -91,3 +91,9 @@
 {"id": "G3", "pass": true, "attempts": 1, "tokens": 610, "seconds": 22, "inkling_lines_added": 1}
   G2b attempt 1: ok
 {"id": "G2b", "pass": true, "attempts": 1, "tokens": 872, "seconds": 33, "inkling_lines_added": 3}
+  H1 attempt 1: ok
+{"id": "H1", "pass": true, "attempts": 1, "tokens": 668, "seconds": 28, "inkling_lines_added": 4}
+  H2 attempt 1: ok
+{"id": "H2", "pass": true, "attempts": 1, "tokens": 362, "seconds": 17, "inkling_lines_added": 1}
+  H3 attempt 1: ok
+{"id": "H3", "pass": true, "attempts": 1, "tokens": 1429, "seconds": 49, "inkling_lines_added": 17}

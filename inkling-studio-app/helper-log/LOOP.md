@@ -97,6 +97,18 @@ Phone Speed check of the 1b0e475 build (in-app Speed, 48 tokens, Inkling 2 Mini)
 
 The receipt names smol-metal, so the engine fix works. A 48-token run is too short to show the sustained gain the parent session measured (2.99 vs 1.48 tok/s over 232 tokens), but the heat difference already shows.
 
+| H1 | `STUDIO_ENGINE` launch override | pass | 1 | 668 | 28 s | 4 |
+| H2–H3 | `STUDIO_SPEED_TOKENS` and seconds at serious heat in the Speed note | pass | 1 each | 1,791 | 66 s | 18 |
+
+Fair engine comparison on the phone (same refrigerator prompt, temperature 0, cool start, 256-token cap; both answers begin with the same text):
+
+| Engine | Tokens | Write | Read | Peak heat | Time at serious or worse |
+|---|---|---|---|---|---|
+| llama.cpp, CPU only, mmap, 4 threads, batch 32 | 231 | 2.08 tok/s | 1.9 tok/s | fair | 0 s |
+| smol-metal, defer 0.05, 2 GiB cache unlocked, 4 readers, batch 64 | 233 | **2.38 tok/s** | **6.0 tok/s** | fair | 0 s |
+
+The 3.16 tok/s llama.cpp result at 48 tokens didn't hold over a long answer. Its first tokens are fast, then it settles near the old ~2 tok/s. The app's llama.cpp on the phone runs CPU only (`n_gpu_layers = 0`, KV and op offload off), mmaps the file with no mlock or dense pinning, and uses 4 threads and batch 32.
+
 C15 needed no code: nothing in `App/` or `Bridge/` sets or offers `INK_GPU_ROUTE`.
 
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"

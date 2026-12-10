@@ -79,6 +79,10 @@ final class Store {
         if let id = ProcessInfo.processInfo.environment["STUDIO_MODEL"], ModelProfile.all.contains(where: { $0.id == id }) {
             engine.select(ModelProfile.byID(id))
         }
+        // STUDIO_ENGINE=smol|llama|server overrides the engine for this launch, if the model can run on it.
+        if let k = ProcessInfo.processInfo.environment["STUDIO_ENGINE"].flatMap(EngineKind.init(rawValue:)), engine.profile.engines.contains(k) {
+            engine.kind = k
+        }
     }
 
     static func url(_ name: String) -> URL { documents.appendingPathComponent(name) }
