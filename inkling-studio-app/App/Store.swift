@@ -75,6 +75,10 @@ final class Store {
         tasks = load("tasks.json") ?? Seeds.tasks(for: projects)
         engine = load("engine.json") ?? EngineSettings()
         bench = load("bench.json") ?? BenchSettings()
+        // STUDIO_MODEL=<profile id> picks the model for this launch (unattended runs and tests).
+        if let id = ProcessInfo.processInfo.environment["STUDIO_MODEL"], ModelProfile.all.contains(where: { $0.id == id }) {
+            engine.select(ModelProfile.byID(id))
+        }
     }
 
     static func url(_ name: String) -> URL { documents.appendingPathComponent(name) }

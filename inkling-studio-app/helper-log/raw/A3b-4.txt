@@ -1,0 +1,1 @@
+I need to see the actual file contents — the snippets you've shown may not match exactly. Could you paste the relevant sections of Bridge/InkBridge.mm (the ivar list and the token-setup block)?

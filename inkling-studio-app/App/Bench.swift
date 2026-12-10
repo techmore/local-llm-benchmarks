@@ -135,6 +135,7 @@ final class BenchRunner {
         defer { running = nil; cooling = false }
         let es = store.engine, bs = store.bench
         var r = Receipt(test: test, device: DeviceInfo.name, deviceKind: DeviceInfo.kind, engine: es.kind.label, config: es.configKey)
+        r.model = es.profile.id
         var maxThermal = ProcessInfo.processInfo.thermalState.rawValue
         var peak = 0.0
         var completed = true

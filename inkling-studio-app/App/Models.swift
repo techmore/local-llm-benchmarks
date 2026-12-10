@@ -161,6 +161,13 @@ struct EngineSettings: Codable, Equatable {
 
     var profile: ModelProfile { ModelProfile.byID(modelID ?? "inkling-2-mini") }
 
+    /// Switch model: point at its file and move to an engine that can run it (smol-metal runs Inkling only).
+    mutating func select(_ p: ModelProfile) {
+        modelID = p.id
+        modelPath = p.defaultPath
+        if !p.engines.contains(kind) { kind = p.engines.first ?? .llama }
+    }
+
     /// The model path to open. iOS moves the app's container between installs, so a stored absolute path
     /// is re-pointed at the same file name in the current documents folder.
     var resolvedModelPath: String {

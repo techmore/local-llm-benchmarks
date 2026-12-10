@@ -26,6 +26,7 @@ typedef NS_ENUM(NSInteger, InkChannel) {
 @property (nonatomic) BOOL mlock;              // smol-metal: lock the expert cache (slow on the phone with 2 GB)
 @property (nonatomic) NSInteger threads;       // llama.cpp CPU threads
 @property (nonatomic) NSInteger batch;         // llama.cpp prompt batch
+@property (nonatomic) NSInteger chatFormat;   // 0: Inkling tags, 1: ChatML with <think>
 @end
 
 @interface InkTurnResult : NSObject

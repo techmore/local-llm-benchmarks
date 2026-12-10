@@ -55,6 +55,22 @@ On the "Inkling on iPhone" project, "Suggest next steps with Inkling" (in-app, t
 | A1c | `gguf` format, Codable, load profiles from `models.json` | **partial**: built, but skipped the loader | 1 | 2,392 | 5.2 min | 2 |
 | A1d | The loader alone (`fallback`, `all = load()`, `load()`) at effort low | fail: empty edits | 4 | 7,317 | 8.6 min | 0 |
 | A1d | Same task at effort **none** | pass | 1 | 1,381 | 1.4 min | 9 |
+| A3a | `chatFormat` on InkConfig | pass | 1 | 542 | 13 s | 1 |
+| A3b–A3e (1st run) | ChatML tokens, channels, stop, renderer | fail: the server read Inkling's tags in the code as control tokens | 4 each | — | — | 0 |
+| A3b | ChatML token ids in the bridge | pass (tags escaped) | 1 | 1,220 | 23 s | 10 |
+| A3c | Starting channel from the prompt's `<think>` | pass, but skipped the second part (clean stop on `<|im_end|>`) | 1 | 1,475 | 21 s | 7 |
+| A3c2 | The clean stop alone | pass | 1 | 746 | 12 s | 5 |
+| A3d | `</think>` → answer; budget close and pending close per format | pass | 1 | 1,740 | 32 s | 3 |
+| A3e | `ChatMLPrompt` renderer and choosing it per profile | pass after re-anchoring | 1 | 1,614 | 35 s | 21 |
+| A4a | `macPath` and `defaultPath` on profiles | pass | 1 | 1,255 | 28 s | 11 |
+| A4b | `EngineSettings.select(_:)` moves to an engine that can run the model | pass | 1 | 644 | 13 s | 6 |
+| A4c | Model picker in Settings; engine list limited to the model's engines | pass | 1 | 724 | 13 s | 5 |
+| A4d | Model id on new receipts | pass | 1 | 464 | 9 s | 1 |
+| B7a | `STUDIO_MODEL` launch override | pass | 1 | 624 | 11 s | 4 |
+
+End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"
+- Thinking off: answered "405" (wrong) in 0.8 s; the turn stopped cleanly.
+- Thinking low: 32 thinking tokens shown separately, answered "395" (right), clean stop.
 
 What I had to fix after review:
 - **A6:** Inkling's code comment named a model that doesn't exist ("inkling-3-large"). I rewrote the comment; the code itself was right.
@@ -65,8 +81,12 @@ The models list (`Resources/models.json`) is data I wrote, not code: file names 
 - **A1c:** the worker marks a task passed when it builds. That isn't enough: Inkling did 2 of the 4 parts and it still counted as a pass. I now read every diff before keeping it.
 - **A1d:** this one was not Inkling's fault. The shared smol-server's loop detector (`tools/smol_server.mm:1442`) ends the reply when the same 20-token run appears 3 times in the last 1,024 generated tokens, and it counts the thinking. Inkling quoted the code it had to replace twice while thinking, so copying it into the SEARCH block ended the reply partway through a line (finish `stop`, about 60 answer tokens). With thinking off (`"effort": "none"` on the task) it passed on the first try in 84 s. The server belongs to another session, so I left it alone; the fix there would be to count only answer tokens.
 
+- **A3 first run:** the code being edited contains Inkling's own chat tags as text (`<|end_message|>`, `<|message_system|>`). The server tokenizes them as real control tokens, both in the prompt and in Inkling's reply: `"<|message_system|>"` came back as `" system"`, and a reply that wrote `<|end_message|>` ended right there. The worker now sends `<|` and `|>` as `⟨|` and `|⟩` and turns them back on the way in. After that change, every task passed on the first try.
+- **A3e** hit the loop cut again even with thinking off: its SEARCH anchor (`continuation()`) appeared once in SEARCH, once kept in REPLACE, and again in the new enum it was writing. Anchoring on a different, single line fixed it.
+- **Partial edits:** twice now (A1c, A3c), Inkling did the first part of a two-part brief and the build passed. One edit per task, or reading every diff, is needed.
+
 What I've learned so far:
 - Tasks that change 2–25 lines, with an exact brief, pass on the first try.
-- Time is mostly prefill and thinking on a shared GPU: 7–16 minutes per task at effort low, under 2 minutes at none.
+- Time is mostly prefill and thinking on a shared GPU: 7–16 minutes per task at effort low, 9–35 seconds at none.
 - For edits where the brief already spells out the code, use effort none: it is faster, and it avoids the loop-detector cut.
 - Raw replies are now saved in `helper-log/raw/`, and lines added are counted against the file as it was before the task.

@@ -1,0 +1,9 @@
+FILE: Bridge/InkBridge.h
+<<<<<<< SEARCH
+@property (nonatomic) NSInteger batch;         // llama.cpp prompt batch
+@end
+=======
+@property (nonatomic) NSInteger batch;         // llama.cpp prompt batch
+@property (nonatomic) NSInteger chatFormat;   // 0: Inkling tags, 1: ChatML with <think>
+@end
+>>>>>>> REPLACE

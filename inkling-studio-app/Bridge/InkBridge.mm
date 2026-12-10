@@ -91,6 +91,7 @@ struct LlamaBackend : Backend {
     std::string _pendingClose;      // tags owed to the transcript after an interrupted turn
     std::atomic<bool> _cancel;
     int _tThinking, _tText, _tEnd, _tEndSampling, _tModel, _tUser, _tSystem;
+    BOOL _chatml; int _tThinkEnd;   // ChatML models: <think> ... </think>, turns end with <|im_end|>
     NSInteger _ctx;
     int _slice;
     double _load;
@@ -164,6 +165,15 @@ static int singleToken(const llama_vocab *v, const char *s) {
     _tModel = singleToken(_vocab, "<|message_model|>");
     _tUser = singleToken(_vocab, "<|message_user|>");
     _tSystem = singleToken(_vocab, "<|message_system|>");
+    _chatml = c.chatFormat == 1;
+    _tThinkEnd = -1;
+    if (_chatml) {
+        _tThinking = singleToken(_vocab, "<think>");
+        _tThinkEnd = singleToken(_vocab, "</think>");
+        _tEnd = singleToken(_vocab, "<|im_end|>");
+        _tUser = _tSystem = singleToken(_vocab, "<|im_start|>");
+        _tText = _tEndSampling = _tModel = -1;
+    }
     _load = nowS() - t0;
     return self;
 }
@@ -245,6 +255,13 @@ static bool repeating(const std::vector<int32_t> &t) {
 
     enum Ch { None, Think, Answer } ch = None;
     if (!ids.empty() && ids.back() == _tText) ch = Answer;
+    if (_chatml) {   // the prompt opened <think> (thinking on) or closed it (thinking off)
+        ch = Answer;
+        for (auto it = ids.rbegin(); it != ids.rend(); ++it) {
+            if (*it == _tThinkEnd) break;
+            if (*it == _tThinking) { ch = Think; break; }
+        }
+    }
     std::mt19937_64 rng(seed);
     std::string answer, thinking, pending;
     std::vector<int32_t> gen;
@@ -274,6 +291,11 @@ static bool repeating(const std::vector<int32_t> &t) {
         if ((NSInteger)_cached.size() + 4 >= _ctx) { finish = @"context full"; break; }
         const int32_t id = sampleToken(lg, nv, temperature, rng);
         gen.push_back(id);
+        if (_chatml && id == _tEnd) {
+            flush(ch, true);
+            std::vector<int32_t> tail = [self tokens:"<|im_end|>\n"];
+            feed(tail.data(), (int)tail.size()); finish = @"stop"; clean = true; break;
+        }
         if (id == _tEndSampling) { flush(ch, true); feed(&id, 1); finish = @"stop"; clean = true; break; }
         if (llama_vocab_is_eog(_vocab, id)) { flush(ch, true); finish = @"stop"; break; }
         if (id == _tUser || id == _tSystem) { flush(ch, true); finish = @"stop"; break; }
@@ -285,6 +307,7 @@ static bool repeating(const std::vector<int32_t> &t) {
             feed(tail, 2); finish = @"stop"; clean = true; break;
         }
         if (id == _tThinking) { flush(ch, true); ch = Think; }
+        else if (_chatml && id == _tThinkEnd) { flush(ch, true); ch = Answer; }
         else if (id == _tText) { flush(ch, true); ch = Answer; }
         else if (id == _tEnd || id == _tModel || llama_vocab_is_control(_vocab, id)) { flush(ch, true); if (id == _tEnd) ch = None; }
         else {
@@ -298,7 +321,7 @@ static bool repeating(const std::vector<int32_t> &t) {
         if (thinkBudget > 0 && ch == Think && nThink >= thinkBudget) {
             // Budget spent: close thinking and open the answer, as the chat template writes them.
             flush(ch, true);
-            std::vector<int32_t> close = [self tokens:"<|end_message|><|message_model|><|content_text|>"];
+            std::vector<int32_t> close = [self tokens:_chatml ? "\n</think>\n\n" : "<|end_message|><|message_model|><|content_text|>"];
             if (!feed(close.data(), (int)close.size())) { finish = @"engine error"; break; }
             ch = Answer; r.thinkingCut = YES;
             if (onPiece) onPiece(@"", InkChannelAnswer, (NSInteger)gen.size(), nThink);
@@ -306,7 +329,7 @@ static bool repeating(const std::vector<int32_t> &t) {
         if (gen.size() >= 48 && repeating(gen)) { finish = @"loop"; break; }
     }
     flush(ch, true);
-    if (!clean) _pendingClose = "<|end_message|><|content_model_end_sampling|>";
+    if (!clean) _pendingClose = _chatml ? "<|im_end|>\n" : "<|end_message|><|content_model_end_sampling|>";
     const ink::Stats s1 = _be->stats();
     r.decodeSeconds = nowS() - d0;
     r.generatedTokens = (NSInteger)gen.size();

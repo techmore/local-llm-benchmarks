@@ -8,8 +8,12 @@ struct SettingsView: View {
         @Bindable var store = store
         Form {
             Section {
+                Picker("Model", selection: Binding(get: { store.engine.profile.id },
+                                                   set: { store.engine.select(ModelProfile.byID($0)) })) {
+                    ForEach(ModelProfile.all) { Text($0.name).tag($0.id) }
+                }
                 Picker("Engine", selection: $store.engine.kind) {
-                    ForEach(EngineKind.allCases) { Text($0.label).tag($0) }
+                    ForEach(store.engine.profile.engines) { Text($0.label).tag($0) }
                 }
                 LabeledContent("Model file") {
                     Text(modelStatus).font(.caption).foregroundStyle(modelExists ? .secondary : Color.red).multilineTextAlignment(.trailing)

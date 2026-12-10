@@ -18,3 +18,50 @@
 {"id": "A1d", "pass": false, "attempts": 1, "tokens": 1581, "seconds": 125, "inkling_lines_added": 0}
   A1d attempt 1: ok
 {"id": "A1d", "pass": true, "attempts": 1, "tokens": 1381, "seconds": 84, "inkling_lines_added": 0}
+  A3a attempt 1: ok
+{"id": "A3a", "pass": true, "attempts": 1, "tokens": 542, "seconds": 13, "inkling_lines_added": 1}
+  A3b attempt 1: SEARCH block for Bridge/InkBridge.mm matched 0 times (must be exactly once):
+  A3b attempt 2: SEARCH block for Bridge/InkBridge.mm matched 0 times (must be exactly once):
+  A3b attempt 3: SEARCH block for Bridge/InkBridge.mm matched 0 times (must be exactly once):
+  A3b attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3b", "pass": false, "attempts": 4, "tokens": 6991, "seconds": 66, "inkling_lines_added": 0}
+  A3c attempt 1: macOS build failed:
+  A3c attempt 2: macOS build failed:
+  A3c attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3c attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3c", "pass": false, "attempts": 4, "tokens": 8233, "seconds": 53, "inkling_lines_added": 0}
+  A3d attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3d attempt 2: macOS build failed:
+  A3d attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3d attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3d", "pass": false, "attempts": 4, "tokens": 4765, "seconds": 32, "inkling_lines_added": 0}
+  A3e attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 2: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3e", "pass": false, "attempts": 4, "tokens": 9822, "seconds": 84, "inkling_lines_added": 0}
+  A3b attempt 1: ok
+{"id": "A3b", "pass": true, "attempts": 1, "tokens": 1220, "seconds": 23, "inkling_lines_added": 10}
+  A3c attempt 1: ok
+{"id": "A3c", "pass": true, "attempts": 1, "tokens": 1475, "seconds": 21, "inkling_lines_added": 7}
+  A3d attempt 1: ok
+{"id": "A3d", "pass": true, "attempts": 1, "tokens": 1740, "seconds": 32, "inkling_lines_added": 3}
+  A3e attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 2: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3e", "pass": false, "attempts": 4, "tokens": 10030, "seconds": 86, "inkling_lines_added": 0}
+  A3c2 attempt 1: ok
+{"id": "A3c2", "pass": true, "attempts": 1, "tokens": 746, "seconds": 12, "inkling_lines_added": 5}
+  A3e attempt 1: ok
+{"id": "A3e", "pass": true, "attempts": 1, "tokens": 1614, "seconds": 35, "inkling_lines_added": 21}
+  A4a attempt 1: ok
+{"id": "A4a", "pass": true, "attempts": 1, "tokens": 1255, "seconds": 28, "inkling_lines_added": 11}
+  A4b attempt 1: ok
+{"id": "A4b", "pass": true, "attempts": 1, "tokens": 644, "seconds": 13, "inkling_lines_added": 6}
+  A4c attempt 1: ok
+{"id": "A4c", "pass": true, "attempts": 1, "tokens": 724, "seconds": 13, "inkling_lines_added": 5}
+  A4d attempt 1: ok
+{"id": "A4d", "pass": true, "attempts": 1, "tokens": 464, "seconds": 9, "inkling_lines_added": 1}
+  B7a attempt 1: ok
+{"id": "B7a", "pass": true, "attempts": 1, "tokens": 624, "seconds": 11, "inkling_lines_added": 4}

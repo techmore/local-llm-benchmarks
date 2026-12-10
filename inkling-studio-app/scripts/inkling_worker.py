@@ -22,16 +22,23 @@ SYSTEM = (
     "FILE: <path>\n<<<<<<< SEARCH\n<exact lines copied from the file>\n=======\n<new lines>\n>>>>>>> REPLACE\n"
     "SEARCH must match the file exactly, including indentation, and be short but unique (3-10 lines). "
     "To create a new file, use an empty SEARCH section. Several blocks are allowed.")
-BLOCK = re.compile(r"FILE:\s*(\S+)\s*\n<<<<<<< SEARCH\n(.*?)\n?=======\n(.*?)\n?>>>>>>> REPLACE", re.S)
+BLOCK = re.compile(r"(?:FILE:\s*(\S+)\s*\n)?<<<<<<< SEARCH\n(.*?)\n?=======\n(.*?)\n?>>>>>>> REPLACE", re.S)
+
+
+# Inkling's chat tags (<|end_message|> etc.) inside code would be read as real control tokens by the server,
+# so they travel as ⟨|...|⟩ and are turned back on the way in.
+ESC = lambda t: t.replace("<|", "⟨|").replace("|>", "|⟩")
+UNESC = lambda t: t.replace("⟨|", "<|").replace("|⟩", "|>")
 
 
 def ask(url, messages, max_tokens, effort="low"):
+    messages = [{**m, "content": ESC(m["content"])} for m in messages]
     body = {"messages": messages, "max_tokens": max_tokens, "temperature": 0, "reasoning_effort": effort, "stream": False}
     req = urllib.request.Request(url + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
     t0 = time.time()
     with urllib.request.urlopen(req, timeout=3600) as r:
         out = json.load(r)
-    return out["choices"][0]["message"].get("content") or "", out.get("usage", {}), time.time() - t0
+    return UNESC(out["choices"][0]["message"].get("content") or ""), out.get("usage", {}), time.time() - t0
 
 
 def show(spec):
@@ -49,7 +56,9 @@ def apply(text, allowed):
     blocks = BLOCK.findall(text)
     if not blocks:
         return "No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly."
+    last = allowed[0]
     for path, search, replace in blocks:
+        path = last = path or last   # a block without a FILE line edits the previous block's file
         if path not in allowed:
             return f"You may only edit: {', '.join(allowed)} (you wrote {path})."
         p = ROOT / path

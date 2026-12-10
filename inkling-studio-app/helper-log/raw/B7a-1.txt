@@ -1,0 +1,12 @@
+FILE: App/Store.swift
+<<<<<<< SEARCH
+        bench = load("bench.json") ?? BenchSettings()
+    }
+=======
+        bench = load("bench.json") ?? BenchSettings()
+        // STUDIO_MODEL=<profile id> picks the model for this launch (unattended runs and tests).
+        if let id = ProcessInfo.processInfo.environment["STUDIO_MODEL"], ModelProfile.all.contains(where: { $0.id == id }) {
+            engine.select(ModelProfile.byID(id))
+        }
+    }
+>>>>>>> REPLACE

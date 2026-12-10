@@ -1,0 +1,16 @@
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+    if (!ids.empty() && ids.back() == _tText) ch = Answer;
+=======
+    if (!ids.empty() && ids.back() == _tText) ch = Answer;
+    if (_chatml) {   // the prompt opened <think> (thinking on) or closed it (thinking off)
+        ch = Answer;
+        for (auto it = ids.rbegin(); it != ids.rend(); ++it) {
+            if (*it == _tThinkEnd) break;
+            if (*it == _tThinking) { ch = Think; break; }
+        }
+    }
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+=======
+    if (!ids.empty() && ids.back() == _tText) ch
