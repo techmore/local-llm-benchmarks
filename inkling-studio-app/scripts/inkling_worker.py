@@ -84,7 +84,8 @@ def build(check):
                "-derivedDataPath", f"{DD}/dd-{'mac' if t == 'macOS' else 'ios'}", "build"]
         if t == "iOS":
             cmd += ["-sdk", "iphoneos", "-allowProvisioningUpdates"]
-        out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
+        run = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        out = run.stdout + run.stderr   # xcodebuild prints some compiler errors on stderr
         if "BUILD SUCCEEDED" not in out:
             errs = sorted({l.replace(str(ROOT) + "/", "") for l in out.splitlines() if ": error:" in l})
             return f"{t} build failed:\n" + "\n".join(errs[:12])

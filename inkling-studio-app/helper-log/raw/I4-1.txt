@@ -1,0 +1,15 @@
+FILE: App/Engine.swift
+<<<<<<< SEARCH
+        let stats = TurnStats(engine: s.kind.label, promptTokens: out.promptTokens, reusedTokens: out.reusedTokens,
+=======
+        var stats = TurnStats(engine: s.kind.label, promptTokens: out.promptTokens, reusedTokens: out.reusedTokens,
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+                              finish: out.finishReason, thinkingCut: out.thinkingCut)
+        status = String(format: "Done: %.2f tok/s writing, %.1f tok/s reading", stats.decodeTps, stats.prefillTps)
+=======
+                              finish: out.finishReason, thinkingCut: out.thinkingCut)
+        stats.engineSeconds = out.engineSeconds
+        stats.cacheHits = Int(out.cacheHits); stats.cacheMisses = Int(out.cacheMisses)
+        status = String(format: "Done: %.2f tok/s writing, %.1f tok/s reading", stats.decodeTps, stats.prefillTps)
+>>>>>>> REPLACE

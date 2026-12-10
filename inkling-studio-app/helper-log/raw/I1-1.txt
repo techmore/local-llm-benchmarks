@@ -1,0 +1,9 @@
+FILE: Bridge/InkBridge.h
+<<<<<<< SEARCH
+@property (nonatomic) uint64_t peakFootprint;
+@end
+=======
+@property (nonatomic) uint64_t peakFootprint;
+@property (nonatomic) double engineSeconds;     // part of decodeSeconds spent inside the engine's eval
+@end
+>>>>>>> REPLACE

@@ -279,8 +279,11 @@ static bool repeating(const std::vector<int32_t> &t) {
             r.firstAnswerSeconds = nowS() - t0;
         if (onPiece) onPiece(piece, c == Think ? InkChannelThinking : InkChannelAnswer, (NSInteger)gen.size(), nThink);
     };
+    double engineS = 0;   // time inside the engine during decode; the rest is sampling, parsing and callbacks
     auto feed = [&](const int32_t *t, int n) -> bool {
+        const double e0 = nowS();
         lg = _be->eval(t, n, true);
+        engineS += nowS() - e0;
         _cached.insert(_cached.end(), t, t + n);
         peak = std::max(peak, footprint());
         return lg != nullptr;
@@ -338,6 +341,7 @@ static bool repeating(const std::vector<int32_t> &t) {
     r.answer = [[NSString alloc] initWithBytes:answer.data() length:answer.size() encoding:NSUTF8StringEncoding] ?: @"";
     r.thinking = [[NSString alloc] initWithBytes:thinking.data() length:thinking.size() encoding:NSUTF8StringEncoding] ?: @"";
     r.cacheHits = s1.hits - s0.hits; r.cacheMisses = s1.misses - s0.misses; r.bytesRead = s1.bytes_read - s0.bytes_read;
+    r.engineSeconds = engineS;
     r.peakFootprint = peak;
     return r;
 }

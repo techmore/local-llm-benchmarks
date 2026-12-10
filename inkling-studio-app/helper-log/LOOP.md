@@ -109,6 +109,30 @@ Fair engine comparison on the phone (same refrigerator prompt, temperature 0, co
 
 The 3.16 tok/s llama.cpp result at 48 tokens didn't hold over a long answer. Its first tokens are fast, then it settles near the old ~2 tok/s. The app's llama.cpp on the phone runs CPU only (`n_gpu_layers = 0`, KV and op offload off), mmaps the file with no mlock or dense pinning, and uses 4 threads and batch 32.
 
+| I1–I6 | Engine-vs-other time split, cache hit rate in the Speed note, `STUDIO_CTX` | pass | 1 each | 3,898 | 2.8 min | 18 |
+| J1 | New "Response time" benchmark kind, labels, placeholder | pass | 1 | 1,767 | 64 s | 6 |
+| J2 | Response-time runner: 3 chat answers + 1 hard task, median/worst, PASS/FAIL vs device targets | pass | 1 | 2,557 | 88 s | 40 |
+| J3 | PASS/FAIL badge on the receipt row | fail ×4: see below | 4 | 5,232 | 89 s | 0 |
+
+**J3:** I fixed this one by hand, and the fault was mine twice over:
+- My brief used `.foregroundStyle(pass ? .green : .red)`, which Swift can't type-check.
+- My brief said "right after the `Text(r.verdict.label)` line" without saying the modifier chain continues on the next lines. Inkling put the block in the middle of the chain.
+- The worker read only xcodebuild's stdout, and this error is printed on stderr. So Inkling was sent an empty error four times. The worker now reads both.
+
+**Why the app was slower than the probe (phone, smol-metal, defer 0.05, 256-token cap, same refrigerator prompt):**
+
+| Context | Write | Engine time / writing time | Cache hits | Peak heat |
+|---|---|---|---|---|
+| 4096 | 2.87 tok/s | 81.0 / 81.3 s | 91% | nominal |
+| 1024 | 2.46 tok/s | 94.3 / 94.6 s | 91% | nominal |
+
+App overhead is 0.2–0.3 s per answer: sampling (argmax at temperature 0), parsing, callbacks and UI together. The engine is 99.7% of writing time, the hit rate matches the probe's 91%, and `INK_EMB_PRELOAD` already defaults to 16,384 inside the engine. A smaller context didn't help. Back-to-back runs with the same settings range from 2.38 to 2.87 tok/s, so the gap to the probe's 2.99 is run-to-run variance (storage and background state), not the app.
+
+**Response time on the Mac (shared GPU, smol-metal):** PASS 4/4.
+- First words: median 1.3 s, worst 1.9 s (target 3 s).
+- Chat (193-token answer): median 22.5 s, worst 22.6 s (target 30 s).
+- Hard task (GSM8K q1, thinking low, 298 tokens): 37 s (target 120 s).
+
 C15 needed no code: nothing in `App/` or `Bridge/` sets or offers `INK_GPU_ROUTE`.
 
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"

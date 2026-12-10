@@ -1,0 +1,40 @@
+FILE: App/Models.swift
+<<<<<<< SEARCH
+    case speed, gsm8k, multiIF, prompts
+=======
+    case speed, response, gsm8k, multiIF, prompts
+>>>>>>> REPLACE
+
+FILE: App/Models.swift
+<<<<<<< SEARCH
+        switch self { case .speed: "Speed"; case .gsm8k: "GSM8K"; case .multiIF: "Multi-IF"; case .prompts: "Prompt set" }
+=======
+        switch self { case .speed: "Speed"; case .response: "Response time"; case .gsm8k: "GSM8K"; case .multiIF: "Multi-IF"; case .prompts: "Prompt set" }
+>>>>>>> REPLACE
+
+FILE: App/Models.swift
+<<<<<<< SEARCH
+        case .speed: "One fixed prompt (how a refrigerator moves heat), thinking skipped, 48 tokens, greedy. Measures how fast the model reads the prompt and writes the answer."
+=======
+        case .speed: "One fixed prompt (how a refrigerator moves heat), thinking skipped, 48 tokens, greedy. Measures how fast the model reads the prompt and writes the answer."
+        case .response: "Functional response time: first words, three 200-300 token chat answers and one hard task (a GSM8K question, thinking low), timed end to end against the device's targets (phone 8 s / 90 s / 5 min, Mac 3 s / 30 s / 2 min). Serious heat on the phone fails it."
+>>>>>>> REPLACE
+
+FILE: App/BenchView.swift
+<<<<<<< SEARCH
+        case .speed: return "\(who) · \(store.engine.configKey)"
+=======
+        case .speed: return "\(who) · \(store.engine.configKey)"
+        case .response: return "\(who) · 3 chat answers up to 300 tokens + 1 hard task · PASS/FAIL vs targets"
+>>>>>>> REPLACE
+
+FILE: App/Bench.swift
+<<<<<<< SEARCH
+            r.passed = passed; r.total = completed ? turns.count : itemIndex
+        case .prompts:
+=======
+            r.passed = passed; r.total = completed ? turns.count : itemIndex
+        case .response:
+            break
+        case .prompts:
+>>>>>>> REPLACE

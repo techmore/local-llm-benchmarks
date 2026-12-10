@@ -1,0 +1,13 @@
+FILE: App/BenchView.swift
+<<<<<<< SEARCH
+                Text(r.verdict.label).font(.caption.bold()).foregroundStyle(r.verdict == .newBest ? .primary : r.verdict.color)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+=======
+                Text(r.verdict.label).font(.caption.bold()).foregroundStyle(r.verdict == .newBest ? .primary : r.verdict.color)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                if r.test == .response {
+                    let pass = r.note.hasPrefix("PASS")
+                    AnyView(Text(pass ? "PASS" : "FAIL").font(.caption.bold()).padding(.horizontal, 6).padding(.vertical, 2)
+                        .background((pass ? Color.green : Color.red).opacity(0.2), in: Capsule()).foregroundStyle(pass ? .green : .red))
+                }
+>>>>>>> REPLACE

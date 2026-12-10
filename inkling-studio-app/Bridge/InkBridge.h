@@ -46,6 +46,7 @@ typedef NS_ENUM(NSInteger, InkChannel) {
 @property (nonatomic) uint64_t cacheMisses;
 @property (nonatomic) uint64_t bytesRead;
 @property (nonatomic) uint64_t peakFootprint;
+@property (nonatomic) double engineSeconds;     // part of decodeSeconds spent inside the engine's eval
 @end
 
 typedef void (^InkPieceHandler)(NSString *piece, InkChannel channel, NSInteger generated, NSInteger thinking);

@@ -39,6 +39,9 @@ struct TurnStats: Codable, Equatable {
     var firstAnswerSeconds: Double?
     var finish: String
     var thinkingCut: Bool = false
+    var engineSeconds: Double = 0   // local engines: part of decodeSeconds inside the engine
+    var cacheHits = 0
+    var cacheMisses = 0
     var decodeTps: Double { decodeSeconds > 0 ? Double(generatedTokens) / decodeSeconds : 0 }
     var prefillTps: Double { prefillSeconds > 0 ? Double(promptTokens) / prefillSeconds : 0 }
 }
@@ -55,14 +58,15 @@ struct Conversation: Codable, Identifiable, Equatable {
 // MARK: - Benchmarks
 
 enum BenchTest: String, Codable, CaseIterable, Identifiable {
-    case speed, gsm8k, multiIF, prompts
+    case speed, response, gsm8k, multiIF, prompts
     var id: String { rawValue }
     var title: String {
-        switch self { case .speed: "Speed"; case .gsm8k: "GSM8K"; case .multiIF: "Multi-IF"; case .prompts: "Prompt set" }
+        switch self { case .speed: "Speed"; case .response: "Response time"; case .gsm8k: "GSM8K"; case .multiIF: "Multi-IF"; case .prompts: "Prompt set" }
     }
     var blurb: String {
         switch self {
         case .speed: "One fixed prompt (how a refrigerator moves heat), thinking skipped, 48 tokens, greedy. Measures how fast the model reads the prompt and writes the answer."
+        case .response: "Functional response time: first words, three 200-300 token chat answers and one hard task (a GSM8K question, thinking low), timed end to end against the device's targets (phone 8 s / 90 s / 5 min, Mac 3 s / 30 s / 2 min). Serious heat on the phone fails it."
         case .gsm8k: "Grade-school maths from the fixed 30-question sample (seed 20261208). Scored on the #### final line."
         case .prompts: "Varied prompts written by Inkling on the Mac (prompts.jsonl in the app's documents). Answers are saved to answers.jsonl so the Mac helper can grade them."
         case .multiIF: "A fixed 9-turn instruction-following test: three conversations whose rules add up turn by turn. Scored by the app's rule checker."

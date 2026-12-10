@@ -186,6 +186,11 @@ final class BenchRunner {
                                     res.stats.promptTokens, res.stats.prefillSeconds, res.stats.prefillTps,
                                     res.stats.generatedTokens, res.stats.decodeSeconds, res.stats.decodeTps, res.stats.finish))
                 r.details = [res.answer]
+                let s = res.stats
+                let lookups = s.cacheHits + s.cacheMisses
+                r.note += String(format: "Engine %.1f s of %.1f s writing (other %.1f s). Cache hits %.0f%%. ",
+                                  s.engineSeconds, s.decodeSeconds, s.decodeSeconds - s.engineSeconds,
+                                  lookups > 0 ? 100.0 * Double(s.cacheHits) / Double(lookups) : 0)
             }
         case .gsm8k:
             r.effort = bs.gsmEffort
@@ -232,6 +237,47 @@ final class BenchRunner {
                 r.details.append("   reply: " + String(res.answer.replacingOccurrences(of: "\n", with: " ⏎ ").prefix(400)))
             }
             r.passed = passed; r.total = completed ? turns.count : itemIndex
+        case .response:
+            // Functional response time against the device's targets: first words, a 200-300 token answer, one hard task.
+            let target = DeviceInfo.isPhone ? (first: 8.0, chat: 90.0, hard: 300.0) : (first: 3.0, chat: 30.0, hard: 120.0)
+            itemCount = 4
+            var firsts: [Double] = [], chats: [Double] = []
+            for i in 0..<3 {
+                if stopRequested { completed = false; break }
+                if bs.coolBetween && i == 0 { await coolDown() }
+                itemIndex = i + 1; itemLabel = "Chat answer \(i + 1) of 3"
+                guard let res = await turn(GenRequest(messages: [(.user, Fixtures.speedPrompt)], effort: .none, maxTokens: 300, temperature: 0)) else { break }
+                let e2e = res.stats.prefillSeconds + res.stats.decodeSeconds
+                firsts.append(res.stats.firstAnswerSeconds ?? e2e); chats.append(e2e)
+                let line = String(format: "chat %d: first words %.1f s · %d tok in %.1f s end to end · %.2f tok/s", i + 1, firsts[i], res.stats.generatedTokens, e2e, res.stats.decodeTps)
+                lines.append(line); r.details.append(line)
+            }
+            var hard: Double? = nil
+            if completed, !stopRequested, let q = Fixtures.gsm.first {
+                itemIndex = 4; itemLabel = "Hard task (GSM8K q\(q.index), thinking low)"
+                if let res = await turn(GenRequest(messages: [(.user, Fixtures.gsmPrompt(q))], effort: .low, maxTokens: bs.gsmMaxTokens, temperature: 0)) {
+                    let e2e = res.stats.prefillSeconds + res.stats.decodeSeconds
+                    let answered = Fixtures.finalAnswer(res.answer) != nil
+                    if answered { hard = e2e }
+                    let line = String(format: "hard: %.1f s end to end · %d tok · %@", e2e, res.stats.generatedTokens, answered ? "answered" : "no final answer (cap hit)")
+                    lines.append(line); r.details.append(line)
+                }
+            }
+            let sortedFirsts = firsts.sorted(), sortedChats = chats.sorted()
+            let checks: [(String, Bool)] = [
+                ("first words", (sortedFirsts.last ?? .infinity) <= target.first),
+                ("chat answer", chats.count == 3 && (sortedChats.last ?? .infinity) <= target.chat),
+                ("hard task", (hard ?? .infinity) <= target.hard),
+                ("heat", !(DeviceInfo.isPhone && maxThermal >= 2)),
+            ]
+            r.passed = checks.filter { $0.1 }.count; r.total = checks.count
+            let fails = checks.filter { !$0.1 }.map { $0.0 }
+            r.note += (fails.isEmpty ? "PASS. " : "FAIL: " + fails.joined(separator: ", ") + ". ")
+                + String(format: "First words median %.1f s, worst %.1f s (target %.0f s). Chat median %.1f s, worst %.1f s (target %.0f s). ",
+                         sortedFirsts.isEmpty ? 0 : sortedFirsts[sortedFirsts.count / 2], sortedFirsts.last ?? 0, target.first,
+                         sortedChats.isEmpty ? 0 : sortedChats[sortedChats.count / 2], sortedChats.last ?? 0, target.chat)
+                + "Hard task " + (hard.map { String(format: "%.0f s", $0) } ?? "failed") + String(format: " (target %.0f s). ", target.hard)
+            r.config += DeviceInfo.isPhone ? " · phone targets" : " · Mac targets"
         case .prompts:
             let url = Store.url("prompts.jsonl")
             let items: [[String: String]] = ((try? String(contentsOf: url, encoding: .utf8)) ?? "").split(separator: "\n").compactMap {

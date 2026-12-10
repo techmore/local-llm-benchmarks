@@ -95,6 +95,7 @@ struct BenchView: View {
         let who = "\(store.engine.profile.name) on \(store.engine.kind.label)"
         switch t {
         case .speed: return "\(who) · \(store.engine.configKey)"
+        case .response: return "\(who) · 3 chat answers up to 300 tokens + 1 hard task · PASS/FAIL vs targets"
         case .gsm8k: return "\(who) · \(b.gsmCount) questions · thinking: \(b.gsmEffort.label.lowercased()) · up to \(b.gsmMaxTokens) tokens each"
         case .prompts: return "\(who) · thinking off · up to \(store.engine.maxTokens) tokens each"
         case .multiIF: return "\(who) · 9 turns · thinking: \(b.multiEffort.label.lowercased()) · up to \(b.multiMaxTokens) tokens each"
@@ -228,6 +229,11 @@ struct ReceiptRow: View {
                 Text(r.verdict.label).font(.caption.bold()).foregroundStyle(r.verdict == .newBest ? .primary : r.verdict.color)
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Capsule().fill(r.verdict.color.opacity(r.verdict == .newBest ? 0.45 : 0.15)))
+                if r.test == .response {
+                    let pass = r.note.hasPrefix("PASS")
+                    Text(pass ? "PASS" : "FAIL").font(.caption.bold()).padding(.horizontal, 6).padding(.vertical, 2)
+                        .background((pass ? Color.green : Color.red).opacity(0.2), in: Capsule()).foregroundStyle(pass ? Color.green : Color.red)
+                }
                 if isBest && r.verdict != .newBest {
                     Image(systemName: "star.fill").font(.caption).foregroundStyle(.green).help("Current best for these settings")
                 }

@@ -97,3 +97,24 @@
 {"id": "H2", "pass": true, "attempts": 1, "tokens": 362, "seconds": 17, "inkling_lines_added": 1}
   H3 attempt 1: ok
 {"id": "H3", "pass": true, "attempts": 1, "tokens": 1429, "seconds": 49, "inkling_lines_added": 17}
+  I1 attempt 1: ok
+{"id": "I1", "pass": true, "attempts": 1, "tokens": 385, "seconds": 15, "inkling_lines_added": 1}
+  I2 attempt 1: ok
+{"id": "I2", "pass": true, "attempts": 1, "tokens": 941, "seconds": 40, "inkling_lines_added": 4}
+  I3 attempt 1: ok
+{"id": "I3", "pass": true, "attempts": 1, "tokens": 474, "seconds": 21, "inkling_lines_added": 3}
+  I4 attempt 1: ok
+{"id": "I4", "pass": true, "attempts": 1, "tokens": 788, "seconds": 33, "inkling_lines_added": 3}
+  I5 attempt 1: ok
+{"id": "I5", "pass": true, "attempts": 1, "tokens": 692, "seconds": 27, "inkling_lines_added": 5}
+  I6 attempt 1: ok
+{"id": "I6", "pass": true, "attempts": 1, "tokens": 618, "seconds": 31, "inkling_lines_added": 2}
+  J1 attempt 1: ok
+{"id": "J1", "pass": true, "attempts": 1, "tokens": 1767, "seconds": 64, "inkling_lines_added": 6}
+  J2 attempt 1: ok
+{"id": "J2", "pass": true, "attempts": 1, "tokens": 2557, "seconds": 88, "inkling_lines_added": 40}
+  J3 attempt 1: macOS build failed:
+  J3 attempt 2: macOS build failed:
+  J3 attempt 3: macOS build failed:
+  J3 attempt 4: macOS build failed:
+{"id": "J3", "pass": false, "attempts": 4, "tokens": 5232, "seconds": 89, "inkling_lines_added": 0}

@@ -199,11 +199,13 @@ final class EngineHost {
         sessionOwner = owner; sessionEffort = q.effort
         sessionTurns = clean ? q.messages.count + 1 : -1   // an interrupted turn forces a full re-read next time
         if out.finishReason == "context full" { sessionOwner = nil }
-        let stats = TurnStats(engine: s.kind.label, promptTokens: out.promptTokens, reusedTokens: out.reusedTokens,
+        var stats = TurnStats(engine: s.kind.label, promptTokens: out.promptTokens, reusedTokens: out.reusedTokens,
                               prefillSeconds: out.prefillSeconds, generatedTokens: out.generatedTokens,
                               thinkingTokens: out.thinkingTokens, decodeSeconds: out.decodeSeconds,
                               firstAnswerSeconds: out.firstAnswerSeconds >= 0 ? out.firstAnswerSeconds : nil,
                               finish: out.finishReason, thinkingCut: out.thinkingCut)
+        stats.engineSeconds = out.engineSeconds
+        stats.cacheHits = Int(out.cacheHits); stats.cacheMisses = Int(out.cacheMisses)
         status = String(format: "Done: %.2f tok/s writing, %.1f tok/s reading", stats.decodeTps, stats.prefillTps)
         return GenResult(answer: out.answer, thinking: out.thinking, stats: stats)
     }

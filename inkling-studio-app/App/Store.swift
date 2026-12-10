@@ -83,6 +83,8 @@ final class Store {
         if let k = ProcessInfo.processInfo.environment["STUDIO_ENGINE"].flatMap(EngineKind.init(rawValue:)), engine.profile.engines.contains(k) {
             engine.kind = k
         }
+        // STUDIO_CTX=<tokens> sets the context size for this launch.
+        if let c = ProcessInfo.processInfo.environment["STUDIO_CTX"].flatMap({ Int($0) }), c >= 256 { engine.contextSize = c }
     }
 
     static func url(_ name: String) -> URL { documents.appendingPathComponent(name) }
