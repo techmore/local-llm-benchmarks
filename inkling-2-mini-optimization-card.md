@@ -382,3 +382,17 @@ Source: [JetBrains blog, 3 Dec 2026](https://blog.jetbrains.com/junie/2026/12/in
   - It's the answer to our context ladder. Our decode fell from 6.1 tok/s at 32K to 2.9 at 128K, because every token reads the whole global-attention KV. Their method makes that read almost constant.
   - Their branch is mostly CUDA: 38 CUDA files against 6 Metal files, and "tested only on Nvidia". The K2V1 kernels would need porting to Metal, in llama.cpp's Metal backend or in smol.
   - The faster prefill comes from attention-kernel work that applies to a normal cache too. That's the other half of our 256K problem, where prefill took hours.
+
+## Prime LoRA on Bonsai: rejected (2026-12-10)
+
+nokeepai's Prime LoRA (r32, trained to cut over-thinking on the full-precision model) was converted with our Rosetta converter and loaded into llama.cpp b12977 on top of Bonsai IQ2_XXS. The Mac had only this test running, but mlx-serve was still holding 16 GB during the base arm, so times compare only within this A/B. Effort was low, temperature 0, with a 4,096-token cap per step.
+
+| Bonsai, llama.cpp | Agent tasks (20) | Total time | Steps that hit the 4,096-token cap | GSM8K (30) |
+|---|---|---|---|---|
+| Without Prime | **18/20** | **19.5 min** | 0 | 29/30 |
+| With Prime | 14/20 | 52.8 min | 4 | see below |
+
+- On log-triage, doc-extract, csv-join and write-a-tool, Prime thought for about 9.5 minutes each and never issued a command. Without Prime, Bonsai passed all four in under a minute each.
+- With Prime, env-vars ended early: the model said DONE before the job was finished.
+- On the tasks Prime passed, it used about the same tokens and time as base. At low effort Bonsai already writes short answers, so there is no over-thinking for Prime to cut.
+- Receipts: `agenteval/prime-ab-base.jsonl`, `agenteval/prime-ab-prime.jsonl`.
