@@ -347,9 +347,10 @@ Each setting ran four ~174–247-token answers back to back, with launch-to-laun
 | Setting | Decode per answer | Tokens at serious | Peak heat |
 |---|---|---|---|
 | defer 0.05 + prior 0.05, 4 read threads | 3.10 / 3.57 / 3.44 / 4.32 tok/s | 0 | fair |
-| defer 0.12 + prior 0.05, 4 read threads | 3.75 / 3.96 / 3.92 / 3.18 tok/s | 0 | fair |
+| defer 0.12 + prior 0.05, 4 read threads (*) | 3.75 / 3.96 / 3.92 / 3.18 tok/s | 0 | fair |
 | **defer 0.05 + prior 0.05, 2 read threads** | **4.12 / 4.43 / 3.94 / 3.40 tok/s** | **0** | fair once, back to nominal by the end |
 
+- (*) The app session installed a build on the phone during this setting's runs, so this row may be disturbed (more likely slower and warmer, not cooler).
 - None of the three reached serious. The app's earlier Response-time heat FAIL most likely came from a warm start, so the app now waits for nominal heat before that test.
 - 2 read threads was no slower than 4, and on this run slightly faster and cooler: fewer parallel SSD reads, with the same hit rate. That's one run per setting, so it's a lead to confirm in the app.
 - On longer answers the 12% skip gives no clear speed win over 5% (its 48-token 4.27 tok/s didn't hold up), and it costs GSM8K (27/30 vs 29/30). Stay at 5%.
