@@ -361,3 +361,24 @@ Each setting ran four ~174–247-token answers back to back, with launch-to-laun
 - **BaseRT (basecompute):** it supports the M1 and has an Inkling 2 converter, but its engine ships only as a closed, prebuilt `libbaseRT.dylib`; the repo holds the converter, headers and bindings. Skipped at the user's call, since our rule is engines built from source.
 - **tinygrad:** no Apple Silicon LLM benchmark shows it ahead of MLX or llama.cpp, and it has no Inkling support. Kernel experiments only.
 - **smolmaxxing:** a patched llama.cpp that streams MoE experts from flash on Android CPUs. It confirms our approach: its expert "pool" is our cache, and its routing bias is our cache prior (misses halved for +0.7% perplexity). Its Qwen3.6-35B-A3B phone GGUF (12.3 GB) reaches 4.9–5.7 tok/s on a 2022 mid-range Android phone. That makes it a phone challenger to Inkling, and it's queued for the bake-off.
+
+### JetBrains Junie Local: Inkling at 500K context (read 2026-12-10)
+
+Source: [JetBrains blog, 3 Dec 2026](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/). Code: [JetBrains-Hardware/llama.cpp `inkling2-mini-500k`](https://github.com/JetBrains-Hardware/llama.cpp/tree/inkling2-mini-500k), 141 commits on top of llama.cpp. The algorithm is written up in `docs/development/kvq-algorithm.md`.
+
+- **What they did:**
+  - Keep a 2-bit-key, 1-bit-value ("K2V1") copy of the KV cache on the GPU, and the full Q8 cache in RAM.
+  - Two layers before each global-attention layer, predict the 1,024 most-attended positions and prefetch their Q8 rows.
+  - Compute exact attention on those rows and approximate attention on the rest.
+  - Keep a 4,096-row LRU of hot rows per layer.
+- **Quality:**
+  - Matches the full Q8+BF16 reference's top-1 token 97.8% of the time (KLD 0.008), and holds flat from 32K to 384K.
+  - Terminal-Bench 2.1: 44/88, against 40/88 for stock llama.cpp.
+  - Their weights are unsloth UD-Q3_K_XL.
+- **Speed:**
+  - RTX 4090: 106 tok/s decode at 64K, 76 at 384K.
+  - On unified memory (DGX Spark) at 384K: 2.15× decode and 3.2× prefill over stock llama.cpp, because each token reads far less KV data.
+- **For us:**
+  - It's the answer to our context ladder. Our decode fell from 6.1 tok/s at 32K to 2.9 at 128K, because every token reads the whole global-attention KV. Their method makes that read almost constant.
+  - Their branch is mostly CUDA: 38 CUDA files against 6 Metal files, and "tested only on Nvidia". The K2V1 kernels would need porting to Metal, in llama.cpp's Metal backend or in smol.
+  - The faster prefill comes from attention-kernel work that applies to a normal cache too. That's the other half of our 256K problem, where prefill took hours.
