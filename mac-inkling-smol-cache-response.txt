@@ -1,0 +1,16 @@
+{"cacheMiB": 2048, "rep": 1, "ttftS": 2.52, "totalS": 42.6, "chunks": 297}
+{"cacheMiB": 2048, "rep": 2, "ttftS": 1.72, "totalS": 47.5, "chunks": 300}
+{"cacheMiB": 2048, "rep": 3, "ttftS": 1.49, "totalS": 41.2, "chunks": 300}
+{"cacheMiB": 2048, "rep": 4, "ttftS": 1.35, "totalS": 30.6, "chunks": 300}
+gen=300 in 40.03s = 7.49 tok/s
+gen=300 in 45.80s = 6.55 tok/s
+gen=300 in 39.66s = 7.56 tok/s
+gen=300 in 29.20s = 10.27 tok/s
+{"cacheMiB": 6144, "rep": 1, "ttftS": 2.17, "totalS": 20.5, "chunks": 297}
+{"cacheMiB": 6144, "rep": 2, "ttftS": 1.22, "totalS": 16.5, "chunks": 297}
+{"cacheMiB": 6144, "rep": 3, "ttftS": 0.98, "totalS": 17.2, "chunks": 297}
+{"cacheMiB": 6144, "rep": 4, "ttftS": 0.56, "totalS": 16.8, "chunks": 297}
+gen=300 in 18.32s = 16.37 tok/s
+gen=300 in 15.29s = 19.62 tok/s
+gen=300 in 16.20s = 18.51 tok/s
+gen=300 in 16.29s = 18.42 tok/s

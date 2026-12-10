@@ -328,3 +328,14 @@ The earlier 3.16 tok/s from llama.cpp at 48 tokens was a short-run effect. smol-
 **New phone default:** `INK_DEFER=0.05 INK_CACHE_PRIOR=0.05`, 3.94 tok/s at 48 tokens (stayed nominal). Its 300-token chat estimate is about 77 s, against a 90 s target. The in-app response-time run on the phone is next.
 
 Mac cache size, 300-token chat end to end, GPU shared with another run (to be re-measured quiet): 2 GiB 28.3–32.4 s; 6 GiB (all experts resident) 21.1–27.6 s, improving as the cache filled.
+
+### Mac: a 6 GiB, all-resident expert cache is the new default (quiet Mac, 2026-12-09)
+
+300-token chat answer, low effort, end to end, 4 runs each (`mac-inkling-smol-cache-response.txt`):
+
+| Cache | End to end | First token | Decode |
+|---|---|---|---|
+| 2 GiB | 30.6–47.5 s | 1.35–2.52 s | 6.6–10.3 tok/s |
+| **6 GiB** | **16.5–20.5 s** | 0.56–2.17 s | **16.4–19.6 tok/s** |
+
+With all 5.54 GiB of experts resident, decode stops depending on SSD reads and on memory pressure from other apps. 6 GiB passes the Mac chat target (≤ 30 s) with room to spare; 2 GiB is borderline. The Mac has the RAM (32 GB), so smol-metal on the Mac should use `--cache-mib 6144`. This also makes speculative verify IO-free on the Mac, which is a precondition for prompt-lookup drafting.
