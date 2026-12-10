@@ -87,6 +87,16 @@ The phone Speed check of defer 0.05 ran on llama.cpp instead of smol-metal: afte
 | G2b | The other three cards | pass | 1 | 872 | 33 s | 3 |
 | G3 | Receipt rows start with "<model> on <engine>" | pass | 1 | 610 | 22 s | 1 |
 
+Phone Speed check of the 1b0e475 build (in-app Speed, 48 tokens, Inkling 2 Mini):
+
+| Engine | Setting | Write | Max heat |
+|---|---|---|---|
+| smol-metal | exact (12-09 19:58) | 2.79 tok/s | 2 (serious) |
+| smol-metal | **defer 0.05** (12-10 03:29) | **2.87 tok/s** | **0 (nominal)** |
+| llama.cpp | 4 threads (12-10 02:21, the accidental run) | 3.16 tok/s | 1 (fair) |
+
+The receipt names smol-metal, so the engine fix works. A 48-token run is too short to show the sustained gain the parent session measured (2.99 vs 1.48 tok/s over 232 tokens), but the heat difference already shows.
+
 C15 needed no code: nothing in `App/` or `Bridge/` sets or offers `INK_GPU_ROUTE`.
 
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"
