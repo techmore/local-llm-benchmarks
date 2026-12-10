@@ -81,3 +81,5 @@
 {"id": "C13", "pass": true, "attempts": 1, "tokens": 394, "seconds": 9, "inkling_lines_added": 1}
   C14 attempt 1: ok
 {"id": "C14", "pass": true, "attempts": 1, "tokens": 702, "seconds": 15, "inkling_lines_added": 3}
+  F1 attempt 1: ok
+{"id": "F1", "pass": true, "attempts": 1, "tokens": 653, "seconds": 35, "inkling_lines_added": 2}

@@ -78,6 +78,10 @@ On the "Inkling on iPhone" project, "Suggest next steps with Inkling" (in-app, t
 | C13 | Multi-IF receipts name the fixture (`multi.json`, 9 turns, sha dad86991) | pass | 1 | 394 | 9 s | 1 |
 | C14 | "Comparable GSM8K preset" button (30 · low · 4096) | pass | 1 | 702 | 15 s | 3 |
 
+| F1 | Switching model starts on that model's first engine (bug: Inkling stayed on llama.cpp after Nanbeige) | pass | 1 | 653 | 35 s | 2 |
+
+The phone Speed check of defer 0.05 ran on llama.cpp instead of smol-metal: after the Nanbeige test, choosing Inkling kept llama.cpp. That was my bug in the A4b brief, which Inkling wrote as specified. F1 fixes it. The phone was never in trouble: the run finished, and there was no crash or jetsam report.
+
 C15 needed no code: nothing in `App/` or `Bridge/` sets or offers `INK_GPU_ROUTE`.
 
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"
