@@ -45,18 +45,19 @@ Ruled out, with reasons in the card:
 The Mac GPU runs one thing at a time; the app session stays off it until each step is done.
 
 1. **MoL-Hybrid decode** (`INK_DECODE_PASSES=1` in smol, built). Reads the prompt with 3 passes and writes with 1, reading pass-3 memory. Test hybrid vs exact on the same model: GSM8K 30, Multi-IF 9, the 20 agent tasks, and the 300-token response time.
-   - **Keep** if GSM8K is within 1 and the agent tasks within 1, with a clear speed gain. Then it goes to the phone (step 6), where it should roughly halve expert reads.
+   - **Keep** if GSM8K is within 1 and the agent tasks within 1, with a clear speed gain. Then it goes to the phone (step 7), where it should roughly halve expert reads.
    - **Port it to mlx-serve** (MLX) if it holds, so the Mac's fastest engine gets it too.
-2. **Rosetta rerun** (quiet GPU, base vs LoRA, 20 decompile tasks, 8K-token cap at the recommended effort). The first run lost 7 of 10 base answers to a 3K cap. This answers whether RL post-training of Inkling, applied as a LoRA to our quantized model, keeps its gains. If it does, the same route can carry our own usability tuning (step 8).
-3. **mlxfast retest** of today's main (c7f04b3) against mlx-serve and smol: same 300-token chat and agent tasks.
-4. **Model bake-off on the Mac:** agent tasks (main score), then GSM8K, Multi-IF and response time. Order: Prime-merged Inkling, Shrunky-18B, Gemma 4 26B-A4B, LA-REAP-64E, gpt-oss-20b, Qwen 3.6 35B-A3B. Quality uses the GGUFs; finalists are timed on their fastest Mac engine, which is MLX where it exists.
-5. **App defaults:** Mac Inkling on mlx-serve (port 11234) once steps 1–4 confirm it, and the phone at io=2 once the app's response-time rerun passes.
-6. **Phone:**
+2. **Rosetta rerun** (quiet GPU, base vs LoRA, 20 decompile tasks, 8K-token cap at the recommended effort). The first run lost 7 of 10 base answers to a 3K cap. This answers whether RL post-training of Inkling, applied as a LoRA to our quantized model, keeps its gains. If it does, the same route can carry our own usability tuning (step 9).
+3. **MTPLX** (Apache-2.0, built from source): its Inkling Bare Speed pack, built locally from the SER8 checkpoint, with its MTP drafter on and off. Same speed test, agent tasks and GSM8K. A Danilo Poccia write-up (M5 Pro) had Inkling on MTPLX finish three agent coding tasks in 2 min 24 s, where Bonsai 2 27B took 12 min 22 s. Drafting may pay off on agent output even though it didn't on chat. Then a **native tool-call mode** for the agent eval: in that write-up Inkling broke 7 of 10 calls to a tool named `read_file`.
+4. **mlxfast retest** of today's main (c7f04b3) against mlx-serve and smol: same 300-token chat and agent tasks.
+5. **Model bake-off on the Mac:** agent tasks (main score), then GSM8K, Multi-IF and response time. Order: Prime-merged Inkling, Shrunky-18B, Gemma 4 26B-A4B, LA-REAP-64E, gpt-oss-20b, Qwen 3.6 35B-A3B. Quality uses the GGUFs; finalists are timed on their fastest Mac engine, which is MLX where it exists.
+6. **App defaults:** Mac Inkling on mlx-serve (port 11234) once steps 1–4 confirm it, and the phone at io=2 once the app's response-time rerun passes.
+7. **Phone:**
    - (a) MoL-Hybrid on smol: response time and heat.
    - (b) Qwen 3.6 35B-A3B phone GGUF, streamed the smolmaxxing way (expert pool, routing bias, 2 big-core threads), against Inkling. It runs 4.9–5.7 tok/s on a 2022 Android phone.
    - (c) Nanbeige 3B, fully resident, as the fast fallback.
-7. **Adaptive loop exit** (from Adaptive-Looped-Qwen4): stop after pass 1 or 2 on easy tokens using a free signal, such as top-1 agreement or a small hidden-state change. Measure first how often the pass-2 token matches the pass-3 token. This may stack with MoL-Hybrid's confidence fallback.
-8. **Our own post-training, only if steps 1–4 leave a gap:** a LoRA trained on our agent-task transcripts for shorter thinking and cleaner tool use, following the Prime and Rosetta recipes.
+8. **Adaptive loop exit** (from Adaptive-Looped-Qwen4): stop after pass 1 or 2 on easy tokens using a free signal, such as top-1 agreement or a small hidden-state change. Measure first how often the pass-2 token matches the pass-3 token. This may stack with MoL-Hybrid's confidence fallback.
+9. **Our own post-training, only if steps 1–4 leave a gap:** a LoRA trained on our agent-task transcripts for shorter thinking and cleaner tool use, following the Prime and Rosetta recipes.
 
 ## Long context (250K–1M), in parallel once the GPU is free
 
