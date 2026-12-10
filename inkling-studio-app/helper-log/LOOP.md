@@ -72,6 +72,11 @@ End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `S
 - Thinking off: answered "405" (wrong) in 0.8 s; the turn stopped cleanly.
 - Thinking low: 32 thinking tokens shown separately, answered "395" (right), clean stop.
 
+Same check on the iPhone 14 Pro (llama.cpp, 4 threads, 1.0 GB in use, heat cool; screenshot `screenshots/iphone-nanbeige-chat.png`):
+- Thinking off: "425" (wrong), clean stop; reading the 52-token prompt took 7.6 s.
+- Thinking low: 39 thinking tokens, "395" (right), clean stop. Read at 7.4 tok/s, wrote at 7.1 tok/s.
+- Still to fix: the message box still says "Message Inkling" when Nanbeige is selected.
+
 What I had to fix after review:
 - **A6:** Inkling's code comment named a model that doesn't exist ("inkling-3-large"). I rewrote the comment; the code itself was right.
 - **A5:** on its first try, Inkling ignored the reply format. The script re-asked automatically, with no help from me.
