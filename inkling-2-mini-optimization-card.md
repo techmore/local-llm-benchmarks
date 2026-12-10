@@ -4,6 +4,31 @@ This card is the working memory for everything tried, measured, rejected, or sti
 
 Last updated 2026-12-09.
 
+
+## Functional response time: a pass/fail metric (from 2026-12-09)
+
+Accuracy alone does not qualify a mode. A mode must also answer in a usable time on its device. A mode that misses a target is not shipped as a default, and it goes back on the speed list.
+
+| Task | Mac M1 Pro target | iPhone 14 Pro target |
+|---|---|---|
+| Time to first visible token (chat) | ≤ 3 s | ≤ 8 s |
+| Chat answer of about 200–300 tokens, low effort, end to end | ≤ 30 s | ≤ 90 s |
+| Hard task (GSM8K-style, decompile one function), end to end | ≤ 2 min | ≤ 5 min |
+| Long document question (128K context), document already read and cached | ≤ 60 s | not a phone target |
+
+Rules:
+- Measure end to end: prompt reading, thinking, then the answer. Report the median and the worst of at least 3 runs.
+- Measure on a quiet device. Runs that share the GPU are labelled shared and do not count toward pass/fail.
+- Report heat with phone numbers. A pass that heats the phone to serious within 5 minutes is a fail.
+- Cap thinking at the task's budget. A run that hits the cap without answering is a fail, whatever its accuracy.
+
+Where things stand today (estimates from tok/s; to be replaced by measured end-to-end times):
+- **Mac, chat:** Bonsai, 2 GiB cache, about 18 tok/s, so a 300-token answer takes about 17 s. Likely a pass; needs measuring.
+- **Phone, chat:** defer 0.05, about 2.4–3.0 tok/s, so 300 tokens take 100–125 s. **Fail.** Defer 0.05 + cache prior 0.05 at 3.9 tok/s gives about 77 s: a pass if its quality holds.
+- **Mac, Rosetta decompile:** low effort thinks past 3,000 tokens, about 2.8 min at an uncontended 18 tok/s. **Borderline fail.** It needs a thinking budget or faster decoding.
+
+Speed queue, Mac first: all-resident expert cache (6 GiB), then cache prior on the Mac, then the drafter in lossless mode with smaller blocks. Phone: cache prior, pending its Mac quality check.
+
 ## Devices
 
 | | Mac | iPhone |
