@@ -71,3 +71,7 @@ The Mac GPU runs one thing at a time; the app session stays off it until each st
 - One GPU job at a time; contended numbers don't count.
 - Every result goes into the card or this repo, and is pushed right after committing.
 - The phone runs only when it's free and unlocked, starts from nominal heat (the app's 30 s heat gate), and never shares runs with the app session.
+
+## Watch list (not released or not yet testable)
+
+- **Ai2 Olmo 72B MoE** (72.6B total, 4.1B active, fully open; previewed at NeurIPS on 2026-12-10, with no weights or benchmarks yet). Too large for the Mac at 4 bits (about 38 GB). At 2 bits (about 20 GB) it could be a phone streaming candidate: 4.1B active with no loops may mean fewer expert reads per token than Inkling's 48 layer visits. Test it once there's a GGUF and agent-task scores.
