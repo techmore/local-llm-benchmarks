@@ -82,6 +82,11 @@ On the "Inkling on iPhone" project, "Suggest next steps with Inkling" (in-app, t
 
 The phone Speed check of defer 0.05 ran on llama.cpp instead of smol-metal: after the Nanbeige test, choosing Inkling kept llama.cpp. That was my bug in the A4b brief, which Inkling wrote as specified. F1 fixes it. The phone was never in trouble: the run finished, and there was no crash or jetsam report.
 
+| G1 | Status bar and Settings name the model and the engine that loaded | pass | 1 | 431 | 19 s | 1 |
+| G2 | Benchmark cards say "<model> on <engine>" | partial: changed only the Speed line | 1 | 551 | 24 s | 2 |
+| G2b | The other three cards | pass | 1 | 872 | 33 s | 3 |
+| G3 | Receipt rows start with "<model> on <engine>" | pass | 1 | 610 | 22 s | 1 |
+
 C15 needed no code: nothing in `App/` or `Bridge/` sets or offers `INK_GPU_ROUTE`.
 
 End-to-end check on the Mac (Nanbeige 4.3 3B Q4_K_M, llama.cpp, launched with `STUDIO_MODEL=nanbeige-4.3-3b STUDIO_CHAT=...`): "What is 17*23+4?"

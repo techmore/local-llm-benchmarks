@@ -92,11 +92,12 @@ struct BenchView: View {
 
     private func settingsLine(_ t: BenchTest) -> String {
         let b = store.bench
+        let who = "\(store.engine.profile.name) on \(store.engine.kind.label)"
         switch t {
-        case .speed: return "\(store.engine.kind.label) · \(store.engine.configKey)"
-        case .gsm8k: return "\(b.gsmCount) questions · thinking: \(b.gsmEffort.label.lowercased()) · up to \(b.gsmMaxTokens) tokens each"
-        case .prompts: return "thinking off · up to \(store.engine.maxTokens) tokens each"
-        case .multiIF: return "9 turns · thinking: \(b.multiEffort.label.lowercased()) · up to \(b.multiMaxTokens) tokens each"
+        case .speed: return "\(who) · \(store.engine.configKey)"
+        case .gsm8k: return "\(who) · \(b.gsmCount) questions · thinking: \(b.gsmEffort.label.lowercased()) · up to \(b.gsmMaxTokens) tokens each"
+        case .prompts: return "\(who) · thinking off · up to \(store.engine.maxTokens) tokens each"
+        case .multiIF: return "\(who) · 9 turns · thinking: \(b.multiEffort.label.lowercased()) · up to \(b.multiMaxTokens) tokens each"
         }
     }
 
@@ -233,7 +234,7 @@ struct ReceiptRow: View {
                 Spacer()
                 Text(r.date, format: .dateTime.month(.abbreviated).day().hour().minute()).font(.caption).foregroundStyle(.secondary)
             }
-            Text("\(r.device) · \(r.engine) · \(r.config)\(r.effort == .none ? "" : " · thinking \(r.effort.label.lowercased())")")
+            Text("\(ModelProfile.byID(r.model ?? "inkling-2-mini").name) on \(r.engine) · \(r.device) · \(r.config)\(r.effort == .none ? "" : " · thinking \(r.effort.label.lowercased())")")
                 .font(.caption).foregroundStyle(.secondary)
             Text(metrics).font(.caption.monospacedDigit())
             if !r.note.isEmpty { Text(r.note).font(.caption2).foregroundStyle(.secondary) }

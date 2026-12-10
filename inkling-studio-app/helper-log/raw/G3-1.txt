@@ -1,0 +1,6 @@
+FILE: App/BenchView.swift
+<<<<<<< SEARCH
+            Text("\(r.device) · \(r.engine) · \(r.config)\(r.effort == .none ? "" : " · thinking \(r.effort.label.lowercased())")")
+=======
+            Text("\(ModelProfile.byID(r.model ?? "inkling-2-mini").name) on \(r.engine) · \(r.device) · \(r.config)\(r.effort == .none ? "" : " · thinking \(r.effort.label.lowercased())")")
+>>>>>>> REPLACE

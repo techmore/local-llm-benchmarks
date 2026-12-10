@@ -141,7 +141,7 @@ final class EngineHost {
         phase = .idle
         switch result {
         case .success(let r):
-            runner = r; runnerSettings = s; loadedName = r.engineName; loadSeconds = r.loadSeconds
+            runner = r; runnerSettings = s; loadedName = "\(s.profile.name) · \(r.engineName)"; loadSeconds = r.loadSeconds
             status = String(format: "%@ loaded in %.1f s", r.engineName, r.loadSeconds)
             sample()
             return r

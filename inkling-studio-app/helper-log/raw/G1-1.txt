@@ -1,0 +1,6 @@
+FILE: App/Engine.swift
+<<<<<<< SEARCH
+            runner = r; runnerSettings = s; loadedName = r.engineName; loadSeconds = r.loadSeconds
+=======
+            runner = r; runnerSettings = s; loadedName = "\(s.profile.name) · \(r.engineName)"; loadSeconds = r.loadSeconds
+>>>>>>> REPLACE
