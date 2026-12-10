@@ -355,3 +355,9 @@ Each setting ran four ~174–247-token answers back to back, with launch-to-laun
 - 2 read threads was no slower than 4, and on this run slightly faster and cooler: fewer parallel SSD reads, with the same hit rate. That's one run per setting, so it's a lead to confirm in the app.
 - On longer answers the 12% skip gives no clear speed win over 5% (its 48-token 4.27 tok/s didn't hold up), and it costs GSM8K (27/30 vs 29/30). Stay at 5%.
 - Busy-waiting isn't the heat source: smol-metal spins the CPU only while experts run on the CPU, which the phone default doesn't do.
+
+### Engines and models looked at but not run (2026-12-10)
+
+- **BaseRT (basecompute):** it supports the M1 and has an Inkling 2 converter, but its engine ships only as a closed, prebuilt `libbaseRT.dylib`; the repo holds the converter, headers and bindings. Skipped at the user's call, since our rule is engines built from source.
+- **tinygrad:** no Apple Silicon LLM benchmark shows it ahead of MLX or llama.cpp, and it has no Inkling support. Kernel experiments only.
+- **smolmaxxing:** a patched llama.cpp that streams MoE experts from flash on Android CPUs. It confirms our approach: its expert "pool" is our cache, and its routing bias is our cache prior (misses halved for +0.7% perplexity). Its Qwen3.6-35B-A3B phone GGUF (12.3 GB) reaches 4.9–5.7 tok/s on a 2022 mid-range Android phone. That makes it a phone challenger to Inkling, and it's queued for the bake-off.
