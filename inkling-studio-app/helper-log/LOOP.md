@@ -41,3 +41,32 @@ Roughly 4 in 5 of its suggestions were usable as written. One was factually wron
 ## Project suggestions
 
 On the "Inkling on iPhone" project, "Suggest next steps with Inkling" (in-app, thinking off) returned 4 tasks. Three restated tasks that were already open. One was new: "Profile event-chained GPU pipeline latency". The prompt asks for tasks "not already listed"; at thinking off this small model mostly ignores that. Suggestions are never added without a click.
+
+## Inkling as the developer (worker loop)
+
+`scripts/inkling_worker.py` hands Inkling one small task at a time: a brief, the lines it needs to see, and the files it may edit. Inkling answers with SEARCH/REPLACE blocks. The script applies them, builds the macOS target, and sends any compile errors back (up to 4 tries). If the build still fails, it reverts the change. Every task is logged to `worker.jsonl`. Settings: smol-metal server, effort low, temperature 0.
+
+| Task | What | Result | Tries | Tokens | Time | Lines Inkling added |
+|---|---|---|---|---|---|---|
+| A1a | New `ModelProfile.swift` (ChatFormat, profiles, `byID`) | pass | 1 | 1,938 | 7.1 min | 25 |
+| A6 | `model` on Receipt and in `comparisonKey` | pass | 1 | 1,216 | 12.7 min | 2 |
+| A1b | `modelID` and `profile` on EngineSettings | pass | 1 | 1,024 | 8.2 min | 5 |
+| A5 | Server request: `reasoning_effort` for Inkling, `chat_template_kwargs.enable_thinking` for the others | pass | 2 | 2,913 | 15.7 min | 6 |
+| A1c | `gguf` format, Codable, load profiles from `models.json` | **partial**: built, but skipped the loader | 1 | 2,392 | 5.2 min | 2 |
+| A1d | The loader alone (`fallback`, `all = load()`, `load()`) at effort low | fail: empty edits | 4 | 7,317 | 8.6 min | 0 |
+| A1d | Same task at effort **none** | pass | 1 | 1,381 | 1.4 min | 9 |
+
+What I had to fix after review:
+- **A6:** Inkling's code comment named a model that doesn't exist ("inkling-3-large"). I rewrote the comment; the code itself was right.
+- **A5:** on its first try, Inkling ignored the reply format. The script re-asked automatically, with no help from me.
+
+The models list (`Resources/models.json`) is data I wrote, not code: file names and SHA-256 hashes for Inkling, LFM3 1.7B and Nanbeige 4.3 3B (Q4_K_M). Qwen 4 is left out until there is a GGUF for it.
+
+- **A1c:** the worker marks a task passed when it builds. That isn't enough: Inkling did 2 of the 4 parts and it still counted as a pass. I now read every diff before keeping it.
+- **A1d:** this one was not Inkling's fault. The shared smol-server's loop detector (`tools/smol_server.mm:1442`) ends the reply when the same 20-token run appears 3 times in the last 1,024 generated tokens, and it counts the thinking. Inkling quoted the code it had to replace twice while thinking, so copying it into the SEARCH block ended the reply partway through a line (finish `stop`, about 60 answer tokens). With thinking off (`"effort": "none"` on the task) it passed on the first try in 84 s. The server belongs to another session, so I left it alone; the fix there would be to count only answer tokens.
+
+What I've learned so far:
+- Tasks that change 2–25 lines, with an exact brief, pass on the first try.
+- Time is mostly prefill and thinking on a shared GPU: 7–16 minutes per task at effort low, under 2 minutes at none.
+- For edits where the brief already spells out the code, use effort none: it is faster, and it avoids the loop-detector cut.
+- Raw replies are now saved in `helper-log/raw/`, and lines added are counted against the file as it was before the task.

@@ -1,0 +1,20 @@
+  A1a attempt 1: ok
+{"id": "A1a", "pass": true, "attempts": 1, "tokens": 1938, "seconds": 426, "inkling_lines_added": 25}
+  A6 attempt 1: ok
+{"id": "A6", "pass": true, "attempts": 1, "tokens": 1216, "seconds": 762, "inkling_lines_added": 2}
+  A1b attempt 1: ok
+{"id": "A1b", "pass": true, "attempts": 1, "tokens": 1024, "seconds": 492, "inkling_lines_added": 5}
+  A5 attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A5 attempt 2: ok
+{"id": "A5", "pass": true, "attempts": 2, "tokens": 2913, "seconds": 939, "inkling_lines_added": 6}
+  A1c attempt 1: ok
+{"id": "A1c", "pass": true, "attempts": 1, "tokens": 2392, "seconds": 313, "inkling_lines_added": 0}
+  A1d attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A1d attempt 2: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A1d attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A1d attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A1d", "pass": false, "attempts": 4, "tokens": 7317, "seconds": 516, "inkling_lines_added": 0}
+  A1d attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A1d", "pass": false, "attempts": 1, "tokens": 1581, "seconds": 125, "inkling_lines_added": 0}
+  A1d attempt 1: ok
+{"id": "A1d", "pass": true, "attempts": 1, "tokens": 1381, "seconds": 84, "inkling_lines_added": 0}

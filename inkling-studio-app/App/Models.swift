@@ -78,6 +78,7 @@ struct Receipt: Codable, Identifiable, Equatable {
     var device: String          // "iPhone 14 Pro", "MacBook Pro (M1 Pro)"
     var deviceKind: String      // "phone" or "mac"
     var engine: String          // "smol-metal", "llama.cpp", "server"
+    var model: String?          // ModelProfile.id, e.g. "inkling-2-mini", "lfm3"
     var config: String          // settings that make results comparable
     var effort: Effort = .none
     var promptTokens = 0
@@ -98,7 +99,7 @@ struct Receipt: Codable, Identifiable, Equatable {
 
     var decodeTps: Double { decodeSeconds > 0 ? Double(generatedTokens) / decodeSeconds : 0 }
     var prefillTps: Double { prefillSeconds > 0 ? Double(promptTokens) / prefillSeconds : 0 }
-    var comparisonKey: String { "\(test.rawValue)|\(device)|\(engine)|\(config)|\(effort.rawValue)" }
+    var comparisonKey: String { "\(model ?? "inkling-2-mini")|\(test.rawValue)|\(device)|\(engine)|\(config)|\(effort.rawValue)" }
     var scoreText: String? { passed.flatMap { p in total.map { "\(p)/\($0)" } } }
 }
 
@@ -156,6 +157,9 @@ struct EngineSettings: Codable, Equatable {
     var serverURL = "http://127.0.0.1:8098"
     var temperature = 0.6
     var maxTokens = DeviceInfo.isPhone ? 768 : 4096
+    var modelID: String?
+
+    var profile: ModelProfile { ModelProfile.byID(modelID ?? "inkling-2-mini") }
 
     /// The model path to open. iOS moves the app's container between installs, so a stored absolute path
     /// is re-pointed at the same file name in the current documents folder.

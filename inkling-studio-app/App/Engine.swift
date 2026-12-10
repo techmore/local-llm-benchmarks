@@ -195,9 +195,13 @@ final class EngineHost {
         var msgs: [[String: String]] = []
         if let sys = q.system, !sys.isEmpty { msgs.append(["role": "system", "content": sys]) }
         for m in q.messages { msgs.append(["role": m.role.rawValue, "content": m.text]) }
-        let body: [String: Any] = ["messages": msgs, "max_tokens": q.maxTokens, "temperature": q.temperature, "stream": true,
-                                   "reasoning_effort": q.effort == .none ? "0.0" : q.effort.level,
+        var body: [String: Any] = ["messages": msgs, "max_tokens": q.maxTokens, "temperature": q.temperature, "stream": true,
                                    "stream_options": ["include_usage": true]]
+        if s.profile.format == .inkling {
+            body["reasoning_effort"] = q.effort == .none ? "0.0" : q.effort.level
+        } else {
+            body["chat_template_kwargs"] = ["enable_thinking": q.effort != .none]
+        }
         var req = URLRequest(url: url); req.httpMethod = "POST"; req.timeoutInterval = 1800
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
