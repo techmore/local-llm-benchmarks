@@ -372,6 +372,59 @@ function compactQwenPlot(group) {
  group.append(panel);
 }
 
+function compactGatePlot(group) {
+ const event = events.findLast(e => e.device === devices[0] && e.compact_gate);
+ if (!event) return;
+ const panel = node('section',undefined,'prefix-plot');
+ panel.id = 'iphone-compact-four-stage';
+ panel.append(node('h3','Compact Qwen4 · four-stage gate'));
+ const {arms, prefill} = event.compact_gate;
+ const gate = document.createElement('table');
+ gate.createCaption().textContent = 'One continuously loaded model per run. Prefill times are in seconds.';
+ const heads = gate.createTHead().insertRow();
+ for (const title of ['Stage', ...arms.map(arm => arm.label)]) {
+  const cell = node('th',title);
+  cell.scope = 'col';
+  heads.append(cell);
+ }
+ const body = gate.createTBody();
+ arms[0].stages.forEach((stage,i) => {
+  const row = body.insertRow(), label = node('th',stage.name);
+  label.scope = 'row';
+  row.append(label);
+  for (const arm of arms) {
+   const item = arm.stages[i], cell = row.insertCell();
+   cell.append(node('span',Number.isFinite(item.prefill) ? item.prefill.toFixed(2)+' s' : 'Unmeasured'));
+   cell.append(node('small',item.accuracy+' · '+(item.thermal === '—' ? 'Thermal state unmeasured' : item.thermal)));
+  }
+ });
+ panel.append(gate);
+ for (const arm of arms) {
+  panel.append(node('p',arm.label+' · '+arm.completed+'/4 replied · '+arm.accurate+'/4 accurate · '+arm.clean+'/4 thermally clean','sub'));
+ }
+ if (prefill.length) {
+  panel.append(node('h4','Matched 116-token Multi-IF prefill'));
+  const maximum = Math.max(1,...prefill.map(row => row.prefill).filter(Number.isFinite));
+  for (const [i,row] of prefill.entries()) {
+   const entry = node('p');
+   entry.append(node('strong',row.label), ' · '+(Number.isFinite(row.prefill) ? row.prefill.toFixed(2)+' s' : 'Unmeasured'),
+                ' · '+row.accuracy+' instructions · '+row.thermal);
+   if (Number.isFinite(row.prefill)) {
+    const track = node('div',undefined,'prefix-meter');
+    track.setAttribute('aria-hidden','true');
+    const fill = node('span',undefined,'prefix-fill'+(i ? ' reuse' : ''));
+    fill.style.width = 100*row.prefill/maximum+'%';
+    track.append(fill);
+    panel.append(entry,track);
+   } else {
+    panel.append(entry);
+   }
+  }
+ }
+ panel.append(source(event.report,'Run report'),' · ',source(event.raw,'Raw data'));
+ group.append(panel);
+}
+
 function comparison(device) {
  const panel = node('section', undefined, 'device-panel');
  panel.dataset.device = device;
@@ -385,6 +438,7 @@ function comparison(device) {
   group.setAttribute('aria-label','iPhone optimization and quality plots');
   iphoneSpeedPlot(group);
   compactQwenPlot(group);
+  compactGatePlot(group);
  }
  panel.append(group);
  const quality=node('section',undefined,'quality-chart');

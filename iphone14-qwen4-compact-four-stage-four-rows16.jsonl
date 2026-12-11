@@ -1,0 +1,42 @@
+{"rows":16,"lowPower":false,"event":"preflight","plannedStages":4,"elapsed":3.3749998692655936e-05,"thermal":0,"revision":"814bb697ede4b6a3e28d9c6780bf4c88b86b9e21","battery":1,"cap":10,"powerState":2,"key":"1582:0:en","turn":1}
+{"thermal":0,"elapsed":0.00056866666636778973,"event":"waiting"}
+{"id":"compact-gate\/1","elapsed":5.0991226249971078,"stage":1,"event":"stageStart","thermal":0,"continues":false}
+{"event":"loading","peakBytes":135055272,"elapsed":5.3458672083324927,"thermal":0,"stage":1}
+{"event":"loaded","peakBytes":2600488624,"loadSeconds":3.3033495420022518,"elapsed":8.4059400416663266,"thermal":0,"stage":1}
+{"priorTokens":0,"elapsed":8.4177209166664397,"peakBytes":2600505008,"thermal":0,"stage":1,"event":"submit","id":"compact-gate\/1","promptTokens":74}
+{"elapsed":11.905357333333086,"peakBytes":2861092696,"pleBytes":18432,"pleReads":256,"through":16,"thermal":0,"stage":1,"event":"prefillBatch","seconds":3.4874211659989669}
+{"elapsed":16.327943458330992,"peakBytes":2861092696,"pleBytes":36864,"pleReads":512,"through":32,"thermal":0,"stage":1,"event":"prefillBatch","seconds":7.9100439579997328}
+{"stage":1,"pleBytes":55296,"peakBytes":2861092696,"event":"prefillBatch","through":48,"pleReads":768,"elapsed":21.403312499998719,"seconds":12.985397415999614,"thermal":0}
+{"stage":1,"pleBytes":73728,"peakBytes":2861092696,"event":"prefillBatch","through":64,"pleReads":1024,"elapsed":25.452450208333175,"seconds":17.034548040999653,"thermal":0}
+{"stage":1,"pleBytes":85248,"peakBytes":2861551448,"event":"prefillBatch","through":74,"pleReads":1184,"elapsed":28.596823916665016,"seconds":20.178924957999698,"thermal":0}
+{"reply":"The","stage":1,"peakBytes":2861551448,"event":"firstVisible","elapsed":28.598344166664901,"seconds":20.180476958001236,"thermal":0}
+{"priorTokens":0,"reply":"The purple boat crossed the quiet lake.","thermal":0,"prefillSeconds":20.179576750000706,"firstVisibleSeconds":20.180476958001236,"misses":11994,"stage":1,"elapsed":33.600916374998633,"tokenIDs":[760,24142,14882,26164,279,11012,21128,13,248046],"id":"compact-gate\/1","pleBytes":94464,"generatedTokens":9,"bytesRead":12380248608,"promptTokens":74,"pleReads":1312,"finish":"eos","completed":true,"decodeSeconds":5.0025519580012769,"peakBytes":2867220312,"event":"answer","turnSeconds":25.181921291001345,"hits":0}
+{"maxSampleGap":0.51474550000057206,"stage":1,"verdict":"clean","hotUpper":0,"maximumThermal":0,"event":"stageEnd","answered":true,"elapsed":33.607150958330749,"hotLower":0,"recoverySeconds":0.00045212500117486343,"thermal":0}
+{"event":"stageStart","elapsed":33.607322416664829,"thermal":0,"id":"compact-gate\/2","continues":true,"stage":2}
+{"stage":2,"id":"compact-gate\/2","peakBytes":2867220312,"event":"submit","promptTokens":30,"elapsed":33.607976624996809,"priorTokens":82,"thermal":0}
+{"stage":2,"pleBytes":18432,"peakBytes":2867269464,"event":"prefillBatch","through":16,"pleReads":256,"elapsed":36.607953874998202,"seconds":2.9998806660005357,"thermal":0}
+{"stage":2,"pleBytes":34560,"peakBytes":2867285848,"event":"prefillBatch","through":30,"pleReads":480,"elapsed":39.115550333332067,"seconds":5.5074843750007858,"thermal":0}
+{"reply":"Purple","stage":2,"peakBytes":2867285848,"event":"firstVisible","elapsed":39.116049916665361,"seconds":5.508022207999602,"thermal":0}
+{"priorTokens":82,"reply":"Purple boat.","thermal":0,"prefillSeconds":5.507647165999515,"firstVisibleSeconds":5.508022207999602,"misses":4842,"stage":2,"elapsed":40.644331166666234,"tokenIDs":[71978,14882,13,248046],"id":"compact-gate\/2","pleBytes":38016,"generatedTokens":4,"bytesRead":4997929104,"promptTokens":30,"pleReads":528,"finish":"eos","completed":true,"decodeSeconds":1.5286369590030517,"peakBytes":2869383000,"event":"answer","turnSeconds":7.0362831250022282,"hits":0}
+{"maxSampleGap":0.51299712499894667,"stage":2,"verdict":"clean","hotUpper":0,"maximumThermal":0,"event":"stageEnd","answered":true,"elapsed":40.644501041664626,"hotLower":0,"recoverySeconds":2.8125003154855222e-05,"thermal":0}
+{"continues":false,"event":"stageStart","elapsed":40.644913374999305,"thermal":0,"stage":3,"id":"compact-gate\/3"}
+{"stage":3,"id":"compact-gate\/3","peakBytes":2869415768,"event":"submit","promptTokens":71,"elapsed":40.650917208331521,"priorTokens":0,"thermal":0}
+{"stage":3,"pleBytes":18432,"peakBytes":2869432152,"event":"prefillBatch","through":16,"pleReads":256,"elapsed":43.215019708331965,"seconds":2.5639928329983377,"thermal":0}
+{"stage":3,"pleBytes":36864,"peakBytes":2869579608,"event":"prefillBatch","through":32,"pleReads":512,"elapsed":47.14007320833116,"seconds":6.4890413329994772,"thermal":0}
+{"elapsed":51.794399541664461,"stage":3,"seconds":11.143398917000013,"through":48,"peakBytes":2869579608,"thermal":0,"event":"prefillBatch","pleReads":768,"pleBytes":55296}
+{"elapsed":56.475964208333608,"stage":3,"seconds":15.824743582998053,"through":64,"peakBytes":2869595992,"thermal":0,"event":"prefillBatch","pleReads":1024,"pleBytes":73728}
+{"elapsed":59.176766541666439,"stage":3,"seconds":18.525729000000865,"through":71,"peakBytes":2869595992,"thermal":0,"event":"prefillBatch","pleReads":1136,"pleBytes":81792}
+{"elapsed":59.177593124997657,"stage":3,"seconds":18.526605041999574,"peakBytes":2869595992,"thermal":0,"event":"firstVisible","reply":"7"}
+{"priorTokens":0,"reply":"7","thermal":0,"prefillSeconds":18.526245042001392,"firstVisibleSeconds":18.526605041999574,"misses":9193,"stage":3,"elapsed":59.808633416665543,"tokenIDs":[22,248046],"id":"compact-gate\/3","pleBytes":82944,"generatedTokens":2,"bytesRead":9489062016,"promptTokens":71,"pleReads":1152,"finish":"eos","completed":true,"decodeSeconds":0.6313780409982428,"peakBytes":2870202200,"event":"answer","turnSeconds":19.157620458001475,"hits":0}
+{"elapsed":59.808856916664809,"hotLower":0,"stage":3,"answered":true,"maxSampleGap":0.51928745833356516,"maximumThermal":0,"thermal":0,"verdict":"clean","event":"stageEnd","recoverySeconds":5.1833336328854784e-05,"hotUpper":0}
+{"event":"stageStart","elapsed":59.809282874997734,"thermal":0,"id":"compact-gate\/4","continues":false,"stage":4}
+{"elapsed":59.814745291663712,"stage":4,"peakBytes":2870202200,"id":"compact-gate\/4","priorTokens":0,"promptTokens":68,"thermal":0,"event":"submit"}
+{"elapsed":62.405785374998231,"stage":4,"seconds":2.5909116670009098,"through":16,"peakBytes":2870218584,"thermal":0,"event":"prefillBatch","pleReads":256,"pleBytes":18432}
+{"elapsed":65.51859654166401,"stage":4,"seconds":5.7037383329989098,"through":32,"peakBytes":2870234968,"thermal":0,"event":"prefillBatch","pleReads":512,"pleBytes":36864}
+{"elapsed":68.869959583331365,"stage":4,"seconds":9.0550954579994141,"through":48,"peakBytes":2870251352,"thermal":0,"event":"prefillBatch","pleReads":768,"pleBytes":55296}
+{"elapsed":72.317985249999765,"stage":4,"seconds":12.503121833000478,"through":64,"peakBytes":2870251352,"thermal":0,"event":"prefillBatch","pleReads":1024,"pleBytes":73728}
+{"elapsed":74.698945291664131,"stage":4,"seconds":14.884087667000131,"through":68,"peakBytes":2870415192,"thermal":0,"event":"prefillBatch","pleReads":1088,"pleBytes":78336}
+{"elapsed":74.69995462499719,"stage":4,"peakBytes":2870415192,"seconds":14.885138707999431,"thermal":0,"event":"firstVisible","reply":"X"}
+{"priorTokens":0,"reply":"Xin chào! 👋","thermal":0,"prefillSeconds":14.884741249999934,"firstVisibleSeconds":14.885138707999431,"misses":10478,"stage":4,"elapsed":78.609090499998274,"tokenIDs":[55,258,176277,0,59720,233,248046],"id":"compact-gate\/4","pleBytes":85248,"generatedTokens":7,"bytesRead":10815432096,"promptTokens":68,"pleReads":1184,"finish":"eos","completed":true,"decodeSeconds":3.9094677079992834,"peakBytes":2874543960,"event":"answer","turnSeconds":18.794201749999047,"hits":0}
+{"elapsed":108.83009049999964,"hotLower":0,"stage":4,"answered":true,"maxSampleGap":0.51745204166581971,"maximumThermal":0,"thermal":0,"verdict":"clean","event":"stageEnd","recoverySeconds":30.220209291666833,"hotUpper":0}
+{"hotUpper":0,"hotLower":0,"elapsed":108.83198937499765,"cleanStages":4,"maxSampleGap":0.51745204166581971,"maximumThermal":0,"completedStages":4,"thermal":0,"event":"end","reason":"clean"}
