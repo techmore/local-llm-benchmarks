@@ -42,14 +42,16 @@ def split_inline(text):
     return "", text, True
 
 
-def run(url, model, prompt, effort, max_tokens, timeout):
-    body = {"messages": [{"role": "user", "content": prompt}], "max_tokens": max_tokens, "temperature": 0,
+def run(url, model, prompt, effort, max_tokens, timeout, extra=None):
+    messages = prompt if isinstance(prompt, list) else [{"role": "user", "content": prompt}]
+    body = {"messages": messages, "max_tokens": max_tokens, "temperature": 0,
             "stream": True, "stream_options": {"include_usage": True}}
     if model:
         body["model"] = model
     if effort:
         body["reasoning_effort"] = effort
         body["chat_template_kwargs"] = {"reasoning_effort": effort}
+    body.update(extra or {})
     req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))

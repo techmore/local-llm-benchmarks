@@ -1,0 +1,10 @@
+{"key": "1582:0:en", "turn": 1, "completed": true, "strict_checks": [true, true, true]}
+{"key": "1582:0:en", "turn": 2, "completed": true, "strict_checks": [true, true, true, true]}
+{"key": "1582:0:en", "turn": 3, "completed": true, "strict_checks": [true, true, true, true, true]}
+{"key": "2268:7:en", "turn": 1, "completed": true, "strict_checks": [true]}
+{"key": "2268:7:en", "turn": 2, "completed": true, "strict_checks": [true, true]}
+{"key": "2268:7:en", "turn": 3, "completed": true, "strict_checks": [true, true, true]}
+{"key": "3204:2:en", "turn": 1, "completed": true, "strict_checks": [true, true]}
+{"key": "3204:2:en", "turn": 2, "completed": true, "strict_checks": [true, true, false]}
+{"key": "3204:2:en", "turn": 3, "completed": true, "strict_checks": [true, true, false, true]}
+{"planned": 9, "completed": 9, "strict_passed": 7}
