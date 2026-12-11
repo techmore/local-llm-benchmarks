@@ -439,3 +439,66 @@ Every model ran on the same engine, one at a time, with the Mac otherwise idle. 
 Keep all three visits to each looped layer during the next timing probes. The earlier two-pass and hybrid results both lost answer quality. The current A16 test keeps the checkpoint and prompt fixed while measuring each prefill microbatch, including requested expert bytes, time spent waiting for reads, and time to first visible text. An opt-in candidate switches off speculative contiguous reads while retaining demand reads. [Matched A16 prompt and thermal result](iphone14-bonsai-smol-multi-if.md)
 
 The prefetchable Inkling store uses separate per-layer expert files, calibrated 4-bit resident projections for its phone-small profile, and NVFP4 copies of physical layers 20–23. Its author reports data for iPhone 15 Plus and tests agreement with the original engine. For the existing Bonsai GGUF, the smallest transferable experiment is improving which expert reads enter the cache or overlap GPU work while holding routing, weights and all loop passes fixed. The A16 measurements should establish whether this saves time before trying a new file format. [Prefetchable Inkling store](https://huggingface.co/jalenluorion/Inkling-2-Mini-prefetchable-store)
+
+## Shrunky on smol, MTPLX, verify and the M4 mini (2026-12-10)
+
+All agent numbers are the 20-task agenteval suite (bash blocks unless noted), one GPU job at a time.
+
+### Shrunky-Balanced-18B on smol-metal (M1 Pro)
+
+smol now runs 96-expert models: build with `-DINK_N_EXPERT=96 -DINK_N_FF=1024` (CXX and OBJCXX flags), and the routing
+shaders get the real expert count at load. Shrunky's Q4_K embedding was converted to Q8_0
+(`Shrunky-Balanced-18B-embdQ8.gguf`, 6.31 GB). **Speculative suffix decoding is still broken for 96 experts** (garbage
+output); run with `SMOL_SUFFIX_SPEC=0`.
+
+| Shrunky | Agent tasks | Median | Total | GSM8K | Multi-IF | 300-token answer |
+|---|---|---|---|---|---|---|
+| smol, no speculation | 20/20 | 24 s | 11.3 min | 28/30 | 6/9, no runaways | 14.7–16.2 s |
+| smol, 1,024-token thinking budget | 20/20 | 25 s | 11.5 min | 28/30 | 6/9 | 15.1–16.2 s |
+| llama.cpp (bake-off) | 20/20 | ~40 s | 13.4 min | 29/30 | 3/9, runaways | 18.1 s |
+
+The Multi-IF runaways were llama.cpp, not the model.
+
+### Thinking budget in smol-server
+
+Per request `thinking_budget` (or `reasoning_budget`, `max_thinking_tokens`), or `INK_THINK_BUDGET` for a server default.
+When the budget runs out, smol writes Strata's wrap-up line ("I have thought about this long enough; time to give my
+answer.") and closes the thinking (`INK_THINK_WRAPUP=0` for a bare cut). Usage reports `thinking_forced`. At 1,024 tokens it
+cost nothing on Shrunky (table above); at 128 tokens it costs accuracy (4-question probe: bare cut 2/4, wrap-up 3/4).
+
+### Inkling 4-bit on MTPLX (M1 Pro)
+
+| MTPLX, `inkling-mtplx-bare-speed` (17 GB) | Agent tasks | Median | Total | GSM8K | 300-token answer |
+|---|---|---|---|---|---|
+| multi-token drafting | 20/20 | 18 s | 7.7 min | 27/30 | 16.1–16.9 s (222 tokens) |
+| one token at a time | 20/20 | 19 s | 7.6 min | | 15.6–16.4 s |
+| native tool calls | 19/20, 0 broken | 27 s | 9.0 min | | |
+
+Fastest agent setup on this Mac. Drafting gave no speedup on the M1 Pro; the gain is the full 4-bit model wasting fewer
+steps. Needs 17 GB, so not for a 16 GB machine.
+
+### Harness verify step (`agenteval --verify`)
+
+| With verify | Agent tasks | Total | Without verify |
+|---|---|---|---|
+| Bonsai, smol | 19/20 (missed receipt-medians: repeated one broken script to max steps) | 20.6 min | 19/20 (missed env-vars), 9.6 min |
+| Shrunky, smol | 20/20 | 16.9 min | 20/20, 11.3 min |
+
+Verify fixes the env-vars comment trap but adds 50–100% time. Not on by default. `--nudge` (tell the model when an
+identical failing command repeats) targets the receipt-medians loop; measured in the harness bake-off below.
+
+### M4 mini (16 GB, base M4) as the server
+
+`techmores-Mac-mini-3` (192.168.222.222, user `techmore`), smol and llama.cpp b12977 built with a venv cmake.
+
+| Shrunky on smol | Agent tasks | Median | Total | 300-token answer |
+|---|---|---|---|---|
+| M4 mini, 16 GB | 19/20 (env-vars) | 24 s | 13.1 min | 14.5–15.2 s |
+| M1 Pro, 32 GB | 20/20 | 24 s | 11.3 min | 14.7–16.2 s |
+
+Same speed per token as the M1 Pro, about 20 tok/s, with 47% of memory free. Good enough to be the always-on server.
+
+### Hermes Agent as the harness (Shrunky on smol, M4 mini)
+
+20/20, median 62 s, 23 min total: more careful than agenteval (passes env-vars and receipt-medians) but about 2.5×
+slower. The first Hermes run's 0/20 was the test sandbox blocking Hermes's control socket, fixed in `hermes_eval.py`.
