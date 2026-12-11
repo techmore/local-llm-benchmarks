@@ -425,6 +425,33 @@ function compactGatePlot(group) {
  group.append(panel);
 }
 
+function compactNinePlot(group) {
+ const event = events.findLast(e => e.device === devices[0] && e.compact_nine);
+ if (!event) return;
+ const panel = node('section',undefined,'prefix-plot');
+ panel.id = 'iphone-compact-nine-turn';
+ panel.append(node('h3','Compact Qwen4 · nine-turn Multi-IF'));
+ panel.append(node('p',event.decision,'sub'));
+ const table = document.createElement('table');
+ table.createCaption().textContent = 'Timing medians use turns both configurations completed.';
+ const head = table.createTHead().insertRow();
+ for (const title of ['Metric','Saved NVFP4','Compact Qwen4 · 16 rows']) {
+  const th = node('th',title);
+  th.scope = 'col';
+  head.append(th);
+ }
+ const body = table.createTBody();
+ for (const [title,control,candidate] of event.compact_nine.metrics) {
+  const row = body.insertRow(), name = node('th',title);
+  name.scope = 'row';
+  row.append(name);
+  row.insertCell().textContent = control;
+  row.insertCell().textContent = candidate;
+ }
+ panel.append(table,source(event.report,'Run report'),' · ',source(event.raw,'Raw data'));
+ group.append(panel);
+}
+
 function comparison(device) {
  const panel = node('section', undefined, 'device-panel');
  panel.dataset.device = device;
@@ -439,6 +466,7 @@ function comparison(device) {
   iphoneSpeedPlot(group);
   compactQwenPlot(group);
   compactGatePlot(group);
+  compactNinePlot(group);
  }
  panel.append(group);
  const quality=node('section',undefined,'quality-chart');
