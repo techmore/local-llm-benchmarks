@@ -332,6 +332,46 @@ function iphoneCheckpoints(panel) {
  panel.append(box);
 }
 
+function compactQwenPlot(group) {
+ const event = events.findLast(e => e.device === devices[0] && e.report === 'iphone14-qwen4-compact.md');
+ if (!event) return;
+ const panel = node('section',undefined,'prefix-plot');
+ panel.id = 'iphone-compact-qwen';
+ panel.append(node('h3','Compact Qwen4 vs NVFP4 · one matched reply'));
+ const table = document.createElement('table');
+ table.createCaption().textContent = 'The first saved Multi-IF prompt on iPhone 14 Pro. Each configuration has one sample.';
+ const head = table.createTHead().insertRow();
+ for (const label of ['Metric','NVFP4 · resident Q8','Compact · Q2_K experts']) {
+  const th = node('th',label);
+  th.scope = 'col';
+  head.append(th);
+ }
+ const body = table.createTBody();
+ for (const [key,label,unit,fixedMax] of [
+  ['first','First visible text',' s'], ['prefill_s','Prefill',' s'],
+  ['decode','Decode',' tok/s'], ['instruction_strict','Instruction checks','%',100]
+ ]) {
+  const values = event.series.map(row => row.metrics[key]);
+  const max = fixedMax ?? Math.max(1,...values.filter(Number.isFinite));
+  const row = body.insertRow(), name = node('th',label);
+  name.scope = 'row';
+  row.append(name);
+  values.forEach((value,index) => {
+   const cell = row.insertCell();
+   cell.append(node('span',Number.isFinite(value) ? Number(value.toFixed(2))+unit : 'Unmeasured'));
+   if (!Number.isFinite(value)) return;
+   const track = node('div',undefined,'prefix-meter');
+   track.setAttribute('aria-hidden','true');
+   const bar = node('span',undefined,'prefix-fill'+(index ? ' reuse' : ''));
+   bar.style.width = 100*value/max+'%';
+   track.append(bar);
+   cell.append(track);
+  });
+ }
+ panel.append(table,node('p',event.decision,'sub'),source(event.report,'Run report'),' · ',source(event.raw,'Raw data'));
+ group.append(panel);
+}
+
 function comparison(device) {
  const panel = node('section', undefined, 'device-panel');
  panel.dataset.device = device;
@@ -344,6 +384,7 @@ function comparison(device) {
   group.id='iphone-checkpoints';
   group.setAttribute('aria-label','iPhone optimization and quality plots');
   iphoneSpeedPlot(group);
+  compactQwenPlot(group);
  }
  panel.append(group);
  const quality=node('section',undefined,'quality-chart');

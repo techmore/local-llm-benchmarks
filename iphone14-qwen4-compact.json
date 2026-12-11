@@ -1,0 +1,342 @@
+{
+  "device": "iPhone 14 Pro · A16 · 6 GB",
+  "checkpoint": {
+    "repo": "ShoggothAnalytics/Qwen4-35B-A3B-variable-GGUF",
+    "revision": "814bb697ede4b6a3e28d9c6780bf4c88b86b9e21",
+    "files": [
+      {
+        "path": "Qwen4-35B-A3B-backbone-Q6skel-Q2Kexperts.gguf",
+        "size": 13720875232,
+        "sha256": "4a9955fb96d734021346434b539c2fec8b5aa0b1f905e52d4d5cff9a190d739a"
+      },
+      {
+        "path": "Qwen4-35B-A3B-ple-IQ4_NL.gguf",
+        "size": 11520260992,
+        "sha256": "43198321321cbcb24832e9b087d66135d47497bf8bb87c075cbf198096f5113d"
+      }
+    ]
+  },
+  "prompt": "Criticize this sentence in a funny way: \"Nhiệm vụ của mẹ là nuôi dạy con cái.\"\n\nProvide exactly two critiques separated by ******. Each response should be entirely in Vietnamese, no other language is allowed, and should not contain commas.",
+  "system": "You are running entirely on this iPhone through the TensorFold engine. You work offline and need no internet connection. The app reads your answers aloud when the user asks by voice.",
+  "selected_prompt_sha256": "28e8a66d48330216c531b469de9e985e2fdaa86333d88a07892c50a3a6e708c8",
+  "baseline": {
+    "measurements": {
+      "rc": 0,
+      "errorName": "",
+      "termination": "eos",
+      "promptTokens": 116,
+      "generatedTokens": 173,
+      "prefillSeconds": 41.98499199999969,
+      "decodeSeconds": 83.28232099999968,
+      "contextTokens": 290,
+      "firstTokenSeconds": 41.993370124999274,
+      "turnSeconds": 125.27559408333309,
+      "peakFootprintBytes": 3209777128,
+      "thermalStateBefore": 0,
+      "thermalState": 1,
+      "sinceLaunch": 143.05153108333343
+    },
+    "strict_checks": [
+      true,
+      true,
+      true
+    ],
+    "completed": true
+  },
+  "candidate": {
+    "completed": true,
+    "strict_checks": [
+      true,
+      true,
+      true
+    ],
+    "visible_reply": "Câu này đúng như bảng phân loại động vật: \"Mẹ - nuôi dạy con - còn lại là bố.\" Nhưng mà nếu nhiệm vụ duy nhất của mẹ là nuôi dạy con thì bố có nhiệm vụ gì ngoài việc hỏi \"Con ăn chưa?\" mỗi chiều?******\n\nNói \"nhiệm vụ của mẹ là nuôi dạy con cái\" nghe giống một bản hợp đồng lao động không có lương lại còn làm quá giờ. Mẹ không phải nhân viên mà mẹ là giám đốc vận hành kiêm đầu bếp kiêm giáo viên kiêm bác sĩ kiêm nhà tâm lý học - tất cả trong một - mà không có hợp đồng nào ghi rõ điều đó.",
+    "prefill_batches": [
+      {
+        "peakBytes": 2855325528,
+        "through": 8,
+        "event": "prefillBatch",
+        "elapsed": 9.757866833333537,
+        "thermal": 0,
+        "seconds": 3.4865404590018443,
+        "pleBytes": 9216,
+        "pleReads": 128
+      },
+      {
+        "peakBytes": 2855325528,
+        "through": 16,
+        "event": "prefillBatch",
+        "elapsed": 12.683881124998152,
+        "thermal": 0,
+        "seconds": 6.412574875001155,
+        "pleBytes": 18432,
+        "pleReads": 256
+      },
+      {
+        "peakBytes": 2855325528,
+        "through": 24,
+        "event": "prefillBatch",
+        "elapsed": 14.767504999999801,
+        "thermal": 0,
+        "seconds": 8.496251125001436,
+        "pleBytes": 27648,
+        "pleReads": 384
+      },
+      {
+        "peakBytes": 2855325528,
+        "through": 32,
+        "event": "prefillBatch",
+        "elapsed": 17.02740570833339,
+        "thermal": 0,
+        "seconds": 10.75618704199951,
+        "pleBytes": 36864,
+        "pleReads": 512
+      },
+      {
+        "peakBytes": 2855325528,
+        "through": 40,
+        "event": "prefillBatch",
+        "elapsed": 19.310992583334155,
+        "thermal": 0,
+        "seconds": 13.039742542001477,
+        "pleBytes": 46080,
+        "pleReads": 640
+      },
+      {
+        "peakBytes": 2855325528,
+        "through": 48,
+        "event": "prefillBatch",
+        "elapsed": 21.59214408333355,
+        "thermal": 0,
+        "seconds": 15.320925459000136,
+        "pleBytes": 55296,
+        "pleReads": 768
+      },
+      {
+        "peakBytes": 2855325528,
+        "through": 56,
+        "event": "prefillBatch",
+        "elapsed": 23.739964000000327,
+        "thermal": 0,
+        "seconds": 17.468747584000084,
+        "pleBytes": 64512,
+        "pleReads": 896
+      },
+      {
+        "peakBytes": 2855325528,
+        "through": 64,
+        "event": "prefillBatch",
+        "elapsed": 25.917564833333017,
+        "thermal": 0,
+        "seconds": 19.646347166999476,
+        "pleBytes": 73728,
+        "pleReads": 1024
+      },
+      {
+        "peakBytes": 2855325528,
+        "through": 72,
+        "event": "prefillBatch",
+        "elapsed": 28.153865624997707,
+        "thermal": 0,
+        "seconds": 21.882621625001775,
+        "pleBytes": 82944,
+        "pleReads": 1152
+      },
+      {
+        "peakBytes": 2855325528,
+        "through": 80,
+        "event": "prefillBatch",
+        "elapsed": 31.084605249998276,
+        "thermal": 0,
+        "seconds": 24.81326474999878,
+        "pleBytes": 92160,
+        "pleReads": 1280
+      },
+      {
+        "peakBytes": 2855554904,
+        "through": 88,
+        "event": "prefillBatch",
+        "elapsed": 34.71796595833075,
+        "thermal": 0,
+        "seconds": 28.446728792001522,
+        "pleBytes": 101376,
+        "pleReads": 1408
+      },
+      {
+        "peakBytes": 2855554904,
+        "through": 96,
+        "event": "prefillBatch",
+        "elapsed": 38.71664833333125,
+        "thermal": 0,
+        "seconds": 32.445381417001045,
+        "pleBytes": 110592,
+        "pleReads": 1536
+      },
+      {
+        "peakBytes": 2855554904,
+        "through": 104,
+        "event": "prefillBatch",
+        "elapsed": 41.52347020833258,
+        "thermal": 0,
+        "seconds": 35.25222620899876,
+        "pleBytes": 119808,
+        "pleReads": 1664
+      },
+      {
+        "peakBytes": 2855554904,
+        "through": 112,
+        "event": "prefillBatch",
+        "elapsed": 43.82542929166448,
+        "thermal": 0,
+        "seconds": 37.55418266700144,
+        "pleBytes": 129024,
+        "pleReads": 1792
+      },
+      {
+        "peakBytes": 2856521560,
+        "through": 116,
+        "event": "prefillBatch",
+        "elapsed": 45.360675708332565,
+        "thermal": 0,
+        "seconds": 39.08945841700188,
+        "pleBytes": 133632,
+        "pleReads": 1856
+      }
+    ],
+    "measurements": {
+      "finish": "eos",
+      "generatedTokens": 131,
+      "promptTokens": 116,
+      "prefillSeconds": 39.090054374999454,
+      "decodeSeconds": 60.328266542001074,
+      "turnSeconds": 99.4183014170012,
+      "firstVisibleSeconds": 39.09209858400209,
+      "peakBytes": 2947059592,
+      "hits": 0,
+      "misses": 61021,
+      "bytesRead": 62985801312,
+      "pleReads": 3936,
+      "pleBytes": 283392
+    },
+    "terminal": {
+      "maxSampleGap": 0.5198437083345198,
+      "reason": "clean",
+      "hotLower": 0,
+      "maximumThermal": 0,
+      "hotUpper": 0
+    },
+    "thermal": {
+      "before_load": "nominal",
+      "at_answer": "nominal",
+      "peak_during_response": "nominal",
+      "peak_through_recovery": "nominal",
+      "hot_lower_seconds": 0,
+      "hot_upper_seconds": 0,
+      "max_sample_gap_seconds": 0.5198437083345198
+    }
+  },
+  "setup": {
+    "app_revision": "8d36e39",
+    "signed_executable_sha256": "88b623137efe703d832a7081e636e5bdf1f1f108619e55ef49994e40c75df27f",
+    "smol_metal_revision": "c35f44135becd4dd670f19c254f9e99364ab6e87",
+    "llama_cpp_revision": "1579b02545274244eb159d204218d8dfab37baf0",
+    "context_tokens": 2048,
+    "generation_cap": 256,
+    "thinking": false,
+    "sampling": "greedy",
+    "prefill_microbatch_tokens": 8,
+    "expert_cache_mib": 256,
+    "io_threads": 2,
+    "mlock": false,
+    "gate": "nominal start, stop after over 30 seconds of observed serious or critical heat"
+  },
+  "reference": "iphone14-multi-if.json",
+  "receipt_sha256": "064fa16e2a590b3e0dc6daff7536a5df5153f561f26df5557f17c1644c18f292",
+  "table": [
+    [
+      "Weight files (GB)",
+      "46.92",
+      "25.24"
+    ],
+    [
+      "Load (s)",
+      "17.77",
+      "6.24"
+    ],
+    [
+      "Prompt tokens",
+      "116",
+      116
+    ],
+    [
+      "First visible text after submission (s)",
+      "41.99",
+      "39.09"
+    ],
+    [
+      "Prefill (s)",
+      "41.98",
+      "39.09"
+    ],
+    [
+      "Prefill (tok/s)",
+      "2.76",
+      "2.97"
+    ],
+    [
+      "Decode (tok/s)",
+      "2.08",
+      "2.17"
+    ],
+    [
+      "Generated tokens",
+      "173",
+      131
+    ],
+    [
+      "Submission to end of generation (s)",
+      "125.28",
+      "99.42"
+    ],
+    [
+      "Peak process footprint (GiB)",
+      "2.99",
+      "2.74"
+    ],
+    [
+      "Visible reply completed",
+      "Yes",
+      "Yes"
+    ],
+    [
+      "Terminal outcome",
+      "eos",
+      "eos"
+    ],
+    [
+      "Strict instruction checks",
+      "3/3",
+      "3/3"
+    ],
+    [
+      "OS thermal state from load/submit to reply",
+      "nominal → fair",
+      "nominal → nominal"
+    ],
+    [
+      "Peak sampled OS thermal state during response",
+      "fair",
+      "nominal"
+    ],
+    [
+      "Peak OS thermal state through recovery",
+      "Unmeasured for the matched turn",
+      "nominal"
+    ],
+    [
+      "Serious or critical heat through recovery",
+      "Unmeasured for the matched turn",
+      "0.00–0.00 s"
+    ]
+  ]
+}

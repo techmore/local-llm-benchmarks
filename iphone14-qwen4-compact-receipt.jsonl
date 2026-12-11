@@ -1,0 +1,21 @@
+{"turn":1,"thermal":0,"elapsed":2.2166666894918308e-05,"key":"1582:0:en","revision":"814bb697ede4b6a3e28d9c6780bf4c88b86b9e21","cap":256,"event":"preflight"}
+{"elapsed":0.26503683333430672,"event":"loading","promptTokens":116,"thermal":0,"peakBytes":137594816}
+{"loadSeconds":6.2428815000021132,"thermal":0,"peakBytes":2593312432,"elapsed":6.2549308749985357,"event":"loaded"}
+{"peakBytes":2855325528,"through":8,"event":"prefillBatch","elapsed":9.7578668333335372,"thermal":0,"seconds":3.4865404590018443,"pleBytes":9216,"pleReads":128}
+{"peakBytes":2855325528,"through":16,"event":"prefillBatch","elapsed":12.683881124998152,"thermal":0,"seconds":6.4125748750011553,"pleBytes":18432,"pleReads":256}
+{"peakBytes":2855325528,"through":24,"event":"prefillBatch","elapsed":14.767504999999801,"thermal":0,"seconds":8.4962511250014359,"pleBytes":27648,"pleReads":384}
+{"peakBytes":2855325528,"through":32,"event":"prefillBatch","elapsed":17.02740570833339,"thermal":0,"seconds":10.75618704199951,"pleBytes":36864,"pleReads":512}
+{"peakBytes":2855325528,"through":40,"event":"prefillBatch","elapsed":19.310992583334155,"thermal":0,"seconds":13.039742542001477,"pleBytes":46080,"pleReads":640}
+{"peakBytes":2855325528,"through":48,"event":"prefillBatch","elapsed":21.592144083333551,"thermal":0,"seconds":15.320925459000136,"pleBytes":55296,"pleReads":768}
+{"peakBytes":2855325528,"through":56,"event":"prefillBatch","elapsed":23.739964000000327,"thermal":0,"seconds":17.468747584000084,"pleBytes":64512,"pleReads":896}
+{"peakBytes":2855325528,"through":64,"event":"prefillBatch","elapsed":25.917564833333017,"thermal":0,"seconds":19.646347166999476,"pleBytes":73728,"pleReads":1024}
+{"peakBytes":2855325528,"through":72,"event":"prefillBatch","elapsed":28.153865624997707,"thermal":0,"seconds":21.882621625001775,"pleBytes":82944,"pleReads":1152}
+{"peakBytes":2855325528,"through":80,"event":"prefillBatch","elapsed":31.084605249998276,"thermal":0,"seconds":24.81326474999878,"pleBytes":92160,"pleReads":1280}
+{"peakBytes":2855554904,"through":88,"event":"prefillBatch","elapsed":34.717965958330751,"thermal":0,"seconds":28.446728792001522,"pleBytes":101376,"pleReads":1408}
+{"peakBytes":2855554904,"through":96,"event":"prefillBatch","elapsed":38.71664833333125,"thermal":0,"seconds":32.445381417001045,"pleBytes":110592,"pleReads":1536}
+{"peakBytes":2855554904,"through":104,"event":"prefillBatch","elapsed":41.523470208332583,"thermal":0,"seconds":35.252226208998763,"pleBytes":119808,"pleReads":1664}
+{"peakBytes":2855554904,"through":112,"event":"prefillBatch","elapsed":43.825429291664477,"thermal":0,"seconds":37.554182667001442,"pleBytes":129024,"pleReads":1792}
+{"peakBytes":2856521560,"through":116,"event":"prefillBatch","elapsed":45.360675708332565,"thermal":0,"seconds":39.089458417001879,"pleBytes":133632,"pleReads":1856}
+{"reply":"Câu","elapsed":45.363304958333174,"seconds":39.092098584002088,"peakBytes":2856521560,"event":"firstVisible","thermal":0}
+{"decodeSeconds":60.328266542001074,"pleReads":3936,"turnSeconds":99.418301417001203,"event":"answer","elapsed":105.6911028333343,"peakBytes":2947059592,"prefillSeconds":39.090054374999454,"hits":0,"finish":"eos","generatedTokens":131,"bytesRead":62985801312,"pleBytes":283392,"reply":"Câu này đúng như bảng phân loại động vật: \"Mẹ - nuôi dạy con - còn lại là bố.\" Nhưng mà nếu nhiệm vụ duy nhất của mẹ là nuôi dạy con thì bố có nhiệm vụ gì ngoài việc hỏi \"Con ăn chưa?\" mỗi chiều?******\n\nNói \"nhiệm vụ của mẹ là nuôi dạy con cái\" nghe giống một bản hợp đồng lao động không có lương lại còn làm quá giờ. Mẹ không phải nhân viên mà mẹ là giám đốc vận hành kiêm đầu bếp kiêm giáo viên kiêm bác sĩ kiêm nhà tâm lý học - tất cả trong một - mà không có hợp đồng nào ghi rõ điều đó.","completed":true,"thermal":0,"promptTokens":116,"firstVisibleSeconds":39.092098584002088,"id":"1582:0:en\/1","misses":61021}
+{"thermal":0,"event":"end","elapsed":136.00927133333244,"maxSampleGap":0.51984370833451976,"reason":"clean","hotLower":0,"maximumThermal":0,"hotUpper":0}
