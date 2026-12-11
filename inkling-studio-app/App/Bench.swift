@@ -142,6 +142,11 @@ final class BenchRunner {
     }
 
     func run(_ test: BenchTest, store: Store, engine: EngineHost) async -> Receipt? {
+#if os(iOS)
+        if test == .multiIF && ProcessInfo.processInfo.environment["STUDIO_OFFICIAL_BONSAI"] == "1" {
+            return await runBonsaiComparison(store: store, engine: engine)
+        }
+#endif
         guard running == nil else { return nil }
         running = test; stopRequested = false; lines = []; finishedItemSeconds = []; lastAnswer = ""
         started = Date(); itemIndex = 0

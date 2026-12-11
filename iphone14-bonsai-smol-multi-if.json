@@ -1,0 +1,134 @@
+{
+  "source_base": "02aa58b9ef62070773675aff6fffa76aad90d3c5",
+  "signed_executable_sha256": "ef452b498e4044e96b1180d97abff348848417edc85edab671a6b2ec34326b59",
+  "events": [
+    {
+      "sinceLaunch": 0.00023479166702600196,
+      "thermal": 0,
+      "event": "preflight"
+    },
+    {
+      "temperature": 0,
+      "cacheMiB": 2048,
+      "sinceLaunch": 0.00035037500492762774,
+      "event": "runStart",
+      "strategy": "smol-metal",
+      "context": 2048,
+      "maxTokens": 256,
+      "prior": 0.05,
+      "readers": 2,
+      "channelMode": "forced answer (Studio thinking off)",
+      "system": "You are running entirely on this iPhone through the TensorFold engine. You work offline and need no internet connection. The app reads your answers aloud when the user asks by voice.",
+      "defer": 0.05
+    },
+    {
+      "event": "loaded",
+      "sinceLaunch": 2.770117250001931,
+      "loadSeconds": 2.7697143749974202
+    },
+    {
+      "resetBefore": true,
+      "sinceLaunch": 2.7720082083396846,
+      "thermal": 0,
+      "event": "submit",
+      "id": "1582:0:en/1",
+      "turn": 1
+    },
+    {
+      "prefillSeconds": 97.88452766599949,
+      "decodeSeconds": 28.21188370800519,
+      "cacheMisses": 7133,
+      "generatedTokens": 8,
+      "reusedTokens": 0,
+      "completed": false,
+      "event": "answer",
+      "freshTokens": 111,
+      "thinkingTokens": 0,
+      "firstVisibleSeconds": 98.01895399999921,
+      "finishReason": "cancelled",
+      "cacheHits": 7591,
+      "reply": "******\nCâu này nghe như một khẩu",
+      "id": "1582:0:en/1",
+      "turnSeconds": 126.12126129166427,
+      "sinceLaunch": 128.8938059583379
+    },
+    {
+      "hotSecondsLower": 32.77714129166998,
+      "sinceLaunch": 128.9014416666687,
+      "maxSampleGapSeconds": 4.674179291672772,
+      "id": "1582:0:en/1",
+      "maximumThermal": 2,
+      "hotSecondsUpper": 40.029053750004095,
+      "recoverySeconds": 0.001954375002242159,
+      "event": "gate"
+    },
+    {
+      "visibleCompleted": 0,
+      "event": "end",
+      "sinceLaunch": 128.9236070416664,
+      "status": "stopped",
+      "reason": "ThermalRework"
+    }
+  ],
+  "official_grades": [
+    {
+      "key": "1582:0:en",
+      "turn": 1,
+      "completed": false,
+      "strict_checks": null
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 2,
+      "completed": false,
+      "strict_checks": null
+    },
+    {
+      "key": "1582:0:en",
+      "turn": 3,
+      "completed": false,
+      "strict_checks": null
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 1,
+      "completed": false,
+      "strict_checks": null
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 2,
+      "completed": false,
+      "strict_checks": null
+    },
+    {
+      "key": "2268:7:en",
+      "turn": 3,
+      "completed": false,
+      "strict_checks": null
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 1,
+      "completed": false,
+      "strict_checks": null
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 2,
+      "completed": false,
+      "strict_checks": null
+    },
+    {
+      "key": "3204:2:en",
+      "turn": 3,
+      "completed": false,
+      "strict_checks": null
+    }
+  ],
+  "summary": {
+    "planned": 9,
+    "completed": 0,
+    "strict_passed": 0
+  }
+}
