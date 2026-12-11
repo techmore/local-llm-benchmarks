@@ -452,6 +452,42 @@ function compactNinePlot(group) {
  group.append(panel);
 }
 
+function expertCachePlot(group) {
+ const event = events.findLast(item => item.device === devices[0] && item.expert_cache);
+ if (!event) return;
+ const panel = node('section',undefined,'prefix-plot');
+ panel.id = 'iphone-expert-cache';
+ panel.style.scrollMarginTop = '48px';
+ panel.append(node('h3','Qwen4 · expert cache and decode speed'),node('p',event.decision,'sub'));
+ const table = document.createElement('table');
+ table.createCaption().textContent = event.expert_cache.caption;
+ const head = table.createTHead().insertRow();
+ for (const label of ['Cache','Tokens/s','Hits','Peak GiB']) {
+  const header = node('th',label);
+  header.scope = 'col';
+  head.append(header);
+ }
+ const body = table.createTBody();
+ const ceiling = Math.max(...event.series.map(entry => entry.metrics.decode));
+ for (const {label,metrics} of event.series) {
+  const row = body.insertRow();
+  const name = node('th',label);
+  name.scope = 'row';
+  row.append(name);
+  const speed = row.insertCell();
+  const meter = node('div',undefined,'prefix-meter');
+  const bar = node('span',undefined,'prefix-fill reuse');
+  bar.style.width = (100 * metrics.decode / ceiling) + '%';
+  meter.append(bar);
+  speed.append(metrics.decode.toFixed(2),meter);
+  row.insertCell().textContent = metrics.hit.toFixed(1)+'%';
+  row.insertCell().textContent = metrics.memory.toFixed(2);
+  row.title = 'Prefill ' + metrics.prefill_s.toFixed(2) + ' s · expert reads ' + metrics.reads.toFixed(2) + ' GiB';
+ }
+ panel.append(table,source(event.report,'Run report'),' · ',source(event.raw,'Raw data'));
+ group.append(panel);
+}
+
 function comparison(device) {
  const panel = node('section', undefined, 'device-panel');
  panel.dataset.device = device;
@@ -463,6 +499,7 @@ function comparison(device) {
  if (phone) {
   group.id='iphone-checkpoints';
   group.setAttribute('aria-label','iPhone optimization and quality plots');
+  expertCachePlot(group);
   iphoneSpeedPlot(group);
   compactQwenPlot(group);
   compactGatePlot(group);
@@ -520,7 +557,7 @@ function navigate() {
  for (const link of document.querySelectorAll('nav a')) {
   if (link.hash === '#'+activeID) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
  }
- if (['iphone','iphone-checkpoints','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
+ if (['iphone','iphone-checkpoints','iphone-expert-cache','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }
