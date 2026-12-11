@@ -372,13 +372,17 @@ function compactQwenPlot(group) {
  group.append(panel);
 }
 
-function compactGatePlot(group) {
- const event = events.findLast(e => e.device === devices[0] && e.compact_gate);
+function compactGatePlot(group, tiled=false) {
+ const key = tiled ? 'tiled_gate' : 'compact_gate';
+ const event = events.findLast(e => e.device === devices[0] && e[key]);
  if (!event) return;
  const panel = node('section',undefined,'prefix-plot');
- panel.id = 'iphone-compact-four-stage';
- panel.append(node('h3','Compact Qwen4 · four-stage gate'));
- const {arms, prefill} = event.compact_gate;
+ panel.id = tiled ? 'iphone-tiled' : 'iphone-compact-four-stage';
+ panel.style.scrollMarginTop = '48px';
+ panel.append(node('h3',tiled ? 'Qwen4 chat · faster prompt processing' : 'Compact Qwen4 · four-stage gate'));
+ if (tiled) panel.append(node('p',event.decision,'sub'));
+ const {arms, prefill} = event[key];
+ const ceiling = Math.max(1,...arms.flatMap(a=>a.stages.map(s=>s.prefill || 0)));
  const gate = document.createElement('table');
  gate.createCaption().textContent = 'One continuously loaded model per run. Prefill times are in seconds.';
  const heads = gate.createTHead().insertRow();
@@ -395,6 +399,13 @@ function compactGatePlot(group) {
   for (const arm of arms) {
    const item = arm.stages[i], cell = row.insertCell();
    cell.append(node('span',Number.isFinite(item.prefill) ? item.prefill.toFixed(2)+' s' : 'Unmeasured'));
+   if (tiled && Number.isFinite(item.prefill)) {
+    const track = node('div',undefined,'prefix-meter');
+    const bar = node('span',undefined,arm === arms[0] ? 'prefix-fill' : 'prefix-fill reuse');
+    bar.style.width = 100*item.prefill/ceiling+'%';
+    track.append(bar);
+    cell.append(track);
+   }
    cell.append(node('small',item.accuracy+' · '+(item.thermal === '—' ? 'Thermal state unmeasured' : item.thermal)));
   }
  });
@@ -632,6 +643,7 @@ function comparison(device) {
  if (phone) {
   group.id='iphone-checkpoints';
   group.setAttribute('aria-label','iPhone optimization and quality plots');
+  compactGatePlot(group,true);
   expertCachePlot(group,'whole_prompt');
   nativeMTPPlot(group);
   forecastPlot(group);
@@ -699,7 +711,7 @@ function navigate() {
  for (const link of document.querySelectorAll('nav a')) {
   if (link.hash === '#'+activeID) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
  }
- if (['iphone','iphone-checkpoints','iphone-paced-nine','iphone-whole','iphone-mtp','iphone-forecast','iphone-a16','iphone-deferred','iphone-expert-cache','iphone-decode-policy','iphone-metal','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
+ if (['iphone','iphone-checkpoints','iphone-paced-nine','iphone-tiled','iphone-whole','iphone-mtp','iphone-forecast','iphone-a16','iphone-deferred','iphone-expert-cache','iphone-decode-policy','iphone-metal','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }
