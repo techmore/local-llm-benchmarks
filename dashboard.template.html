@@ -452,6 +452,43 @@ function compactNinePlot(group) {
  group.append(panel);
 }
 
+function forecastPlot(group) {
+ const event = events.findLast(item => item.device === devices[0] && item.forecast);
+ if (!event) return;
+ const panel = node('section',undefined,'prefix-plot');
+ panel.id = 'iphone-forecast';
+ panel.style.scrollMarginTop = '48px';
+ panel.append(node('h3','A16 · predictive expert loading'),node('p',event.decision,'sub'));
+ const table = document.createElement('table');
+ table.createCaption().textContent = 'Decode only · shorter read bars are better · one reply per row';
+ const header = table.createTHead().insertRow();
+ for (const title of ['Trial','Tokens/s','Read GiB','Hits']) {
+  const cell = node('th',title);
+  cell.scope = 'col';
+  header.append(cell);
+ }
+ const body = table.createTBody();
+ const maxSpeed = Math.max(2.5,...event.series.map(r => r.metrics.decode));
+ const maxRead = Math.max(...event.series.map(r => r.forecast.gib));
+ for (const {label,metrics,forecast} of event.series) {
+  const row = body.insertRow();
+  const heading = node('th',label);
+  heading.scope = 'row';
+  row.append(heading);
+  for (const [value,scale,style] of [[metrics.decode,maxSpeed,'prefix-fill reuse'],[forecast.gib,maxRead,'prefix-fill']]) {
+   const track = node('div',undefined,'prefix-meter');
+   const bar = node('span',undefined,style);
+   bar.style.width = (100 * value / scale) + '%';
+   track.append(bar);
+   row.insertCell().append(value.toFixed(3),track);
+  }
+  row.insertCell().textContent = metrics.hit.toFixed(1)+'%';
+  row.title = forecast.useful+' of '+forecast.predicted+' predictions used immediately · '+metrics.first.toFixed(2)+' s to first text';
+ }
+ panel.append(table,source(event.report,'Run report'),' · ',source(event.raw,'Raw data'));
+ group.append(panel);
+}
+
 function expertCachePlot(group,experiment) {
  const event = events.findLast(item => item.device === devices[0] && item[experiment]);
  if (!event) return;
@@ -559,6 +596,7 @@ function comparison(device) {
  if (phone) {
   group.id='iphone-checkpoints';
   group.setAttribute('aria-label','iPhone optimization and quality plots');
+  forecastPlot(group);
   deferredTurns(group);
   expertCachePlot(group,'a16_wide');
   expertCachePlot(group,'deferred_cache');
@@ -623,7 +661,7 @@ function navigate() {
  for (const link of document.querySelectorAll('nav a')) {
   if (link.hash === '#'+activeID) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
  }
- if (['iphone','iphone-checkpoints','iphone-paced-nine','iphone-a16','iphone-deferred','iphone-expert-cache','iphone-decode-policy','iphone-metal','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
+ if (['iphone','iphone-checkpoints','iphone-paced-nine','iphone-forecast','iphone-a16','iphone-deferred','iphone-expert-cache','iphone-decode-policy','iphone-metal','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }
