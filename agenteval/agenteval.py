@@ -383,6 +383,13 @@ def chat(url, model, messages, effort, max_tokens, tools=None):
     if tools: return m, c, r.get("usage", {}), time.time() - t0
     return c, r.get("usage", {}), time.time() - t0
 
+NUDGE = ("\n\n[harness] You just ran this exact command and it failed the same way as last time. "
+         "Repeating it will not help. Read the error, change your approach, then continue.")
+def nudge(seen, cmd, out):
+    """Return a note when this failing (command, output) pair was already seen."""
+    key = (cmd.strip(), out)
+    hit = not out.startswith("exit code 0") and key in seen
+    seen.add(key); return NUDGE if hit else ""
 VERIFY = ("Before you finish, check your work. Re-read the task, then look at your result with one command "
           "(for example, print the output file or rerun the tests). Watch for traps: commented-out code, duplicates, "
           "wrong sort order or format, files you were told not to touch. If everything is right, reply DONE. If not, fix it.")
@@ -392,6 +399,7 @@ def main():
     ap.add_argument("url"); ap.add_argument("model"); ap.add_argument("out")
     ap.add_argument("--tier", default="base", help="base, hard or all"); ap.add_argument("--effort", default="low"); ap.add_argument("--max-steps", type=int, default=12)
     ap.add_argument("--max-tokens", type=int, default=4096); ap.add_argument("--only", default=""); ap.add_argument("--tools", action="store_true", help="native tool calls instead of bash blocks")
+    ap.add_argument("--nudge", action="store_true", help="when the same failing command repeats with the same output, tell the model to change approach")
     ap.add_argument("--verify", action="store_true", help="on the first DONE, ask the model once to check its result")
     a = ap.parse_args()
     only = set(filter(None, a.only.split(",")))
@@ -402,7 +410,7 @@ def main():
         d = os.path.join(root, t["name"]); tmp = os.path.join(root, t["name"] + "-tmp"); os.makedirs(d); os.makedirs(tmp)
         t["setup"](d)
         msgs = [{"role": "system", "content": TOOL_SYSTEM if a.tools else SYSTEM}, {"role": "user", "content": t["prompt"]}]
-        steps = 0; toks = 0; secs = 0.0; status = "max-steps"; t0 = time.time(); calls = 0; broken = 0; verified = False
+        steps = 0; toks = 0; secs = 0.0; status = "max-steps"; t0 = time.time(); calls = 0; broken = 0; verified = False; seen = set(); nudged = 0
         while a.tools and steps < a.max_steps:
             try: m, c, u, s = chat(a.url, a.model, msgs, a.effort, a.max_tokens, TOOLS)
             except urllib.error.HTTPError as e: status = f"api-error: {e.code} {e.read()[:200]!r}"; break
@@ -421,7 +429,10 @@ def main():
                 try: args = json.loads(f.get("arguments") or "{}")
                 except Exception: args = None
                 if not isinstance(args, dict): broken += 1; out = "error: arguments are not valid JSON"
-                elif f.get("name") == "run_bash": out = run_bash(args.get("command", ""), d, tmp)
+                elif f.get("name") == "run_bash":
+                    out = run_bash(args.get("command", ""), d, tmp)
+                    if a.nudge:
+                        n = nudge(seen, args.get("command", ""), out); nudged += bool(n); out += n
                 elif f.get("name") in ("read_file", "write_file"): out = file_tool(f["name"], args, d)
                 else: broken += 1; out = f"error: unknown tool {f.get('name')}"
                 msgs.append({"role": "tool", "tool_call_id": call.get("id", ""), "content": out})
@@ -436,10 +447,13 @@ def main():
                 if "DONE" in c and a.verify and not verified:
                     verified = True; msgs.append({"role": "user", "content": VERIFY}); continue
                 status = "done" if "DONE" in c else "no-command"; break
-            msgs.append({"role": "user", "content": run_bash(m.group(1), d, tmp)})
+            out = run_bash(m.group(1), d, tmp)
+            if a.nudge:
+                n = nudge(seen, m.group(1), out); nudged += bool(n); out += n
+            msgs.append({"role": "user", "content": out})
         try: ok = bool(t["check"](d))
         except Exception: ok = False
-        row = dict(task=t["name"], passed=ok, status=status, steps=steps, completion_tokens=toks, tool_calls=calls, broken_calls=broken, verify_asked=verified,
+        row = dict(task=t["name"], passed=ok, status=status, steps=steps, completion_tokens=toks, tool_calls=calls, broken_calls=broken, verify_asked=verified, nudges=nudged,
                    model_seconds=round(secs, 1), wall_seconds=round(time.time() - t0, 1))
         res.append(row); print(json.dumps(row), flush=True)
         with open(a.out, "a") as f: f.write(json.dumps(dict(row, model=a.model, transcript=msgs[2:])) + "\n")
