@@ -499,6 +499,42 @@ function expertCachePlot(group,experiment) {
  group.append(panel);
 }
 
+function deferredTurns(group) {
+ const event = events.findLast(item => item.device === devices[0] && item.deferred_turns);
+ if (!event) return;
+ const panel = node('section',undefined,'prefix-plot');
+ panel.id = 'iphone-paced-nine';
+ panel.style.scrollMarginTop = '48px';
+ panel.append(node('h3','Multi-IF · decode by turn'), node('p',event.decision,'sub'));
+ const table = document.createElement('table');
+ table.createCaption().textContent = 'Tokens/s after the first token, including pauses during decode.';
+ const header = table.createTHead().insertRow();
+ for (const label of ['Turn','Baseline','Paced','Checks']) {
+  const cell = node('th',label);
+  cell.scope = 'col';
+  header.append(cell);
+ }
+ const body = table.createTBody();
+ const ceiling = Math.max(3,...event.deferred_turns.flatMap(turn=>[turn.base,turn.rate]));
+ for (const turn of event.deferred_turns) {
+  const row = body.insertRow();
+  const name = node('th',String(turn.stage));
+  name.scope = 'row';
+  row.append(name);
+  for (const key of ['base','rate']) {
+   const meter = node('div',undefined,'prefix-meter');
+   const bar = node('span',undefined,key === 'base' ? 'prefix-fill' : 'prefix-fill reuse');
+   bar.style.width = (100 * turn[key] / ceiling) + '%';
+   meter.append(bar);
+   row.insertCell().append(turn[key].toFixed(2),meter);
+  }
+  row.insertCell().textContent = turn.checks;
+  row.title = turn.details;
+ }
+ panel.append(table,source(event.report,'Run report'),' · ',source(event.raw,'Raw data'));
+ group.append(panel);
+}
+
 function comparison(device) {
  const panel = node('section', undefined, 'device-panel');
  panel.dataset.device = device;
@@ -510,6 +546,7 @@ function comparison(device) {
  if (phone) {
   group.id='iphone-checkpoints';
   group.setAttribute('aria-label','iPhone optimization and quality plots');
+  deferredTurns(group);
   expertCachePlot(group,'deferred_cache');
   expertCachePlot(group,'metal_profile');
   expertCachePlot(group,'decode_policy');
@@ -572,7 +609,7 @@ function navigate() {
  for (const link of document.querySelectorAll('nav a')) {
   if (link.hash === '#'+activeID) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
  }
- if (['iphone','iphone-checkpoints','iphone-deferred','iphone-expert-cache','iphone-decode-policy','iphone-metal','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
+ if (['iphone','iphone-checkpoints','iphone-paced-nine','iphone-deferred','iphone-expert-cache','iphone-decode-policy','iphone-metal','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }
