@@ -1,0 +1,1 @@
+I need to see the actual file before I can fix this — the errors say `_chatml` and `_tThinkEnd` don't exist, so I must check what identifiers are actually available in Bridge/InkBridge.mm.

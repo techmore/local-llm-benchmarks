@@ -1,0 +1,25 @@
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+    int _tThinking, _tText, _tEnd, _tEndSampling, _tModel, _tUser, _tSystem;
+=======
+    int _tThinking, _tText, _tEnd, _tEndSampling, _tModel, _tUser, _tSystem;
+    BOOL _chatml; int _tThinkEnd;   // ChatML models: <think> ... </think>, turns end with <|im_end|>
+>>>>>>> REPLACE
+
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+    _tSystem = singleToken(_vocab, " system");
+    _load = nowS() - t0;
+=======
+    _tSystem = singleToken(_vocab, " system");
+    _chatml = c.chatFormat == 1;
+    _tThinkEnd = -1;
+    if (_chatml) {
+        _tThinking = singleToken(_vocab, "<think>");
+        _tThinkEnd = singleToken(_vocab, "</think>");
+        _tEnd = singleToken(_vocab, "<|im_end|>");
+        _tUser = _tSystem = singleToken(_vocab, "<|im_start|>");
+        _tText = _tEndSampling = _tModel = -1;
+    }
+    _load = nowS() - t0;
+>>>>>>> REPLACE

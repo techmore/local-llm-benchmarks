@@ -1,0 +1,18 @@
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+    auto feed = [&](const int32_t *t, int n) -> bool {
+        lg = _be->eval(t, n, true);
+=======
+    double engineS = 0;   // time inside the engine during decode; the rest is sampling, parsing and callbacks
+    auto feed = [&](const int32_t *t, int n) -> bool {
+        const double e0 = nowS();
+        lg = _be->eval(t, n, true);
+        engineS += nowS() - e0;
+>>>>>>> REPLACE
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+    r.cacheHits = s1.hits - s0.hits; r.cacheMisses = s1.misses - s0.misses; r.bytesRead = s1.bytes_read - s0.bytes_read;
+=======
+    r.cacheHits = s1.hits - s0.hits; r.cacheMisses = s1.misses - s0.misses; r.bytesRead = s1.bytes_read - s0.bytes_read;
+    r.engineSeconds = engineS;
+>>>>>>> REPLACE

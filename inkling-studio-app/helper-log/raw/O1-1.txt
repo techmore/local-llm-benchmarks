@@ -1,0 +1,8 @@
+FILE: App/Store.swift
+<<<<<<< SEARCH
+        if let c = ProcessInfo.processInfo.environment["STUDIO_CTX"].flatMap({ Int($0) }), c >= 256 { engine.contextSize = c }
+=======
+        if let c = ProcessInfo.processInfo.environment["STUDIO_CTX"].flatMap({ Int($0) }), c >= 256 { engine.contextSize = c }
+        // STUDIO_IO=<n> sets smol-metal's storage read threads for this launch.
+        if let n = ProcessInfo.processInfo.environment["STUDIO_IO"].flatMap({ Int($0) }), (1...16).contains(n) { engine.ioThreads = n }
+>>>>>>> REPLACE

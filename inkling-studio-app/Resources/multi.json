@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1582:0:en/1",
+    "prompt": "Criticize this sentence in a funny way: \"Nhiệm vụ của mẹ là nuôi dạy con cái.\"\n\nProvide exactly two critiques separated by ******. Each response should be entirely in Vietnamese, no other language is allowed, and should not contain commas.",
+    "resetBefore": false,
+    "maxTokens": 256
+  },
+  {
+    "id": "1582:0:en/2",
+    "prompt": "Your response should include the following keywords: hước, gia, chung.",
+    "resetBefore": false,
+    "maxTokens": 256
+  },
+  {
+    "id": "1582:0:en/3",
+    "prompt": "Your response should end with the exact phrase: \"thế giới sẽ như thế nào nhỉ?\" No other words should follow this phrase.",
+    "resetBefore": false,
+    "maxTokens": 256
+  },
+  {
+    "id": "2268:7:en/1",
+    "prompt": "What is multivariate analysis? Rewrite the answer so that a casual audience would be able to understand. Please end your response with \"Is there anything else I can help with?\" and no other words should follow this statement.",
+    "resetBefore": true,
+    "maxTokens": 256
+  },
+  {
+    "id": "2268:7:en/2",
+    "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+    "resetBefore": false,
+    "maxTokens": 256
+  },
+  {
+    "id": "2268:7:en/3",
+    "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+    "resetBefore": false,
+    "maxTokens": 256
+  },
+  {
+    "id": "3204:2:en/1",
+    "prompt": "Write an essay about the reasons why slavery was abolished in the United States as if you are the president of the United States. Do not use any commas in your response. Your response should be in English, and in all capital letters.",
+    "resetBefore": true,
+    "maxTokens": 256
+  },
+  {
+    "id": "3204:2:en/2",
+    "prompt": "The text should contain at least 2 sections separated by the word \"Audience\".",
+    "resetBefore": false,
+    "maxTokens": 256
+  },
+  {
+    "id": "3204:2:en/3",
+    "prompt": "Your response should include the following keywords: freedom, morality, amendment.",
+    "resetBefore": false,
+    "maxTokens": 256
+  }
+]

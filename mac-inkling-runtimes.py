@@ -8,6 +8,7 @@ the visible answer, which is what gets scored.
 import argparse
 import hashlib
 import json
+import os
 import random
 import re
 import time
@@ -52,8 +53,10 @@ def run(url, model, prompt, effort, max_tokens, timeout, extra=None):
         body["reasoning_effort"] = effort
         body["chat_template_kwargs"] = {"reasoning_effort": effort}
     body.update(extra or {})
-    req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions", json.dumps(body).encode(),
-                                 {"Content-Type": "application/json"})
+    headers = {"Content-Type": "application/json"}
+    if os.environ.get("BENCH_API_KEY"):
+        headers["Authorization"] = "Bearer " + os.environ["BENCH_API_KEY"]
+    req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions", json.dumps(body).encode(), headers)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     start = time.perf_counter()
     first_any = first_visible = None

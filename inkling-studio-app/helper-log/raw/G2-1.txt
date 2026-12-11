@@ -1,0 +1,14 @@
+FILE: App/BenchView.swift
+<<<<<<< SEARCH
+        let b = store.bench
+        switch t {
+=======
+        let b = store.bench
+        let who = "\(store.engine.profile.name) on \(store.engine.kind.label)"
+        switch t {
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+        case .speed: return "\(store.engine.kind.label) · \(store.engine.configKey)"
+=======
+        case .speed: return "\(who) · \(store.engine.configKey)"
+>>>>>>> REPLACE

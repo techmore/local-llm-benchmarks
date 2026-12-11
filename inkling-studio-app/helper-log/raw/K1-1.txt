@@ -1,0 +1,11 @@
+FILE: App/Models.swift
+<<<<<<< SEARCH
+    var missDefer: Double { deferTau ?? (DeviceInfo.isPhone ? 0.05 : 0) }
+
+=======
+    var missDefer: Double { deferTau ?? (DeviceInfo.isPhone ? 0.05 : 0) }
+    /// smol-metal INK_CACHE_PRIOR: favour experts already in the cache when routing (0 = off). nil = device default.
+    var cachePrior: Double?
+    var missPrior: Double { cachePrior ?? (DeviceInfo.isPhone ? 0.05 : 0) }
+
+>>>>>>> REPLACE

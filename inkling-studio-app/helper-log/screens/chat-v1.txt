@@ -1,0 +1,13 @@
+SCREEN: Chat (macOS window, sidebar on the left with: Chat, Benchmarks, Projects, Performance, Settings)
+Top bar: title = first user message ("Plan my week: three priorities and one thing to"); toolbar buttons: clock icon menu "Chats", brain icon toggle "Show thinking", pencil icon "New chat".
+Status strip under the toolbar (small grey text, coloured dot on the left, thermometer label on the right):
+  idle: "smol-metal · cache 2048 MiB locked · ready · 4.0 GB"        right: "cool"
+  while running: "Reading…" then "Thinking 40 tok (40 thinking) · 15.2 tok/s · at most ~260 s left"
+Messages: user messages are right-aligned blue bubbles. Assistant replies are plain left-aligned text (markdown bold rendered).
+  Above a reply with thinking: a disclosure row "Thought for 61 tokens" (while running: "Thinking…") that expands to grey thinking text.
+  Under each reply, tiny grey line: "smol-metal · read 170 tok at 26.9 tok/s · wrote 79 tok at 15.22 tok/s · first words 10.5 s"
+Empty chat (no messages): sparkles icon, "Inkling 2 Mini, on this device", "Everything runs locally. Nothing leaves the device.", then four suggestion buttons:
+  "Plan my week: three priorities and one thing to drop." / "Explain why a mixture-of-experts model can run on a phone." / "Draft a short, friendly status update for my team." / "What is 17 × 23? Show the steps."
+Bottom composer: rounded text field placeholder "Message Inkling", round up-arrow send button (becomes a stop button while generating).
+  Under it: label "Thinking" + segmented control Off | Minimal | Low | Medium | High; at right small grey text "smol-metal · thinking up to 512 tok".
+Notes: on the iPhone the same screen runs at about 2.4 tok/s, so a 200-token answer takes ~80 s.

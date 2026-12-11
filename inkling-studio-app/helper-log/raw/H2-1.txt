@@ -1,0 +1,9 @@
+FILE: App/Bench.swift
+<<<<<<< SEARCH
+final class BenchRunner {
+    var running: BenchTest?
+=======
+final class BenchRunner {
+    var hotSeconds = 0.0   // seconds at thermal state serious or worse during the current Speed run
+    var running: BenchTest?
+>>>>>>> REPLACE

@@ -1,0 +1,13 @@
+FILE: App/Bench.swift
+<<<<<<< SEARCH
+                r.details = [res.answer]
+            }
+=======
+                r.details = [res.answer]
+                let s = res.stats
+                let lookups = s.cacheHits + s.cacheMisses
+                r.note += String(format: "Engine %.1f s of %.1f s writing (other %.1f s). Cache hits %.0f%%. ",
+                                  s.engineSeconds, s.decodeSeconds, s.decodeSeconds - s.engineSeconds,
+                                  lookups > 0 ? 100.0 * Double(s.cacheHits) / Double(lookups) : 0)
+            }
+>>>>>>> REPLACE

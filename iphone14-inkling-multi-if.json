@@ -1,0 +1,173 @@
+{
+  "selected_sha256": "28e8a66d48330216c531b469de9e985e2fdaa86333d88a07892c50a3a6e708c8",
+  "summary": {
+    "planned": 9,
+    "completed": 0,
+    "strict_passed": 0,
+    "native_completed": 0,
+    "checks_planned": 27,
+    "checks_scored": 0,
+    "checks_passed": 0
+  },
+  "turns": [
+    {
+      "id": "1582:0:en/1",
+      "prompt": "Criticize this sentence in a funny way: \"Nhiệm vụ của mẹ là nuôi dạy con cái.\"\n\nProvide exactly two critiques separated by ******. Each response should be entirely in Vietnamese, no other language is allowed, and should not contain commas.",
+      "submitted": true,
+      "measurements": {
+        "completed": false,
+        "generatedTokens": 46,
+        "hiddenTokens": 44,
+        "visibleTokens": 0,
+        "prefillSeconds": 91.64674158299931,
+        "turnSeconds": 120.63201275000029,
+        "firstVisibleSeconds": null,
+        "finishReason": "ThermalRework",
+        "peakBytes": 575069328,
+        "decodeSeconds": 28.985271167000974
+      },
+      "visible_reply": "",
+      "eligible": false,
+      "previous_visible_missing": false,
+      "strict_checks": null,
+      "submit": {
+        "resetBefore": true,
+        "freshTokens": 109,
+        "cachedTokens": 0,
+        "thermal": 0
+      },
+      "gate": {
+        "thermal": {
+          "hotSecondsUpper": 30.059506875000807,
+          "hotSecondsLower": 30.02468908300034,
+          "endingThermal": 2,
+          "maxSampleGapSeconds": 0.25501845799954026,
+          "maximumThermal": 2
+        },
+        "recoverySeconds": 4.792000254383311e-06
+      }
+    },
+    {
+      "id": "1582:0:en/2",
+      "prompt": "Your response should include the following keywords: hước, gia, chung.",
+      "submitted": false,
+      "measurements": {},
+      "visible_reply": "",
+      "eligible": false,
+      "previous_visible_missing": false,
+      "strict_checks": null,
+      "submit": null,
+      "gate": null
+    },
+    {
+      "id": "1582:0:en/3",
+      "prompt": "Your response should end with the exact phrase: \"thế giới sẽ như thế nào nhỉ?\" No other words should follow this phrase.",
+      "submitted": false,
+      "measurements": {},
+      "visible_reply": "",
+      "eligible": false,
+      "previous_visible_missing": false,
+      "strict_checks": null,
+      "submit": null,
+      "gate": null
+    },
+    {
+      "id": "2268:7:en/1",
+      "prompt": "What is multivariate analysis? Rewrite the answer so that a casual audience would be able to understand. Please end your response with \"Is there anything else I can help with?\" and no other words should follow this statement.",
+      "submitted": false,
+      "measurements": {},
+      "visible_reply": "",
+      "eligible": false,
+      "previous_visible_missing": false,
+      "strict_checks": null,
+      "submit": null,
+      "gate": null
+    },
+    {
+      "id": "2268:7:en/2",
+      "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+      "submitted": false,
+      "measurements": {},
+      "visible_reply": "",
+      "eligible": false,
+      "previous_visible_missing": false,
+      "strict_checks": null,
+      "submit": null,
+      "gate": null
+    },
+    {
+      "id": "2268:7:en/3",
+      "prompt": "The result must contain a title wrapped in double angular brackets, i.e. <<title>>.",
+      "submitted": false,
+      "measurements": {},
+      "visible_reply": "",
+      "eligible": false,
+      "previous_visible_missing": false,
+      "strict_checks": null,
+      "submit": null,
+      "gate": null
+    },
+    {
+      "id": "3204:2:en/1",
+      "prompt": "Write an essay about the reasons why slavery was abolished in the United States as if you are the president of the United States. Do not use any commas in your response. Your response should be in English, and in all capital letters.",
+      "submitted": false,
+      "measurements": {},
+      "visible_reply": "",
+      "eligible": false,
+      "previous_visible_missing": false,
+      "strict_checks": null,
+      "submit": null,
+      "gate": null
+    },
+    {
+      "id": "3204:2:en/2",
+      "prompt": "The text should contain at least 2 sections separated by the word \"Audience\".",
+      "submitted": false,
+      "measurements": {},
+      "visible_reply": "",
+      "eligible": false,
+      "previous_visible_missing": false,
+      "strict_checks": null,
+      "submit": null,
+      "gate": null
+    },
+    {
+      "id": "3204:2:en/3",
+      "prompt": "Your response should include the following keywords: freedom, morality, amendment.",
+      "submitted": false,
+      "measurements": {},
+      "visible_reply": "",
+      "eligible": false,
+      "previous_visible_missing": false,
+      "strict_checks": null,
+      "submit": null,
+      "gate": null
+    }
+  ],
+  "checkpoint": "AtomicChat/Inkling-2-Mini-GGUF",
+  "revision": "412917a4dbf42232b5366e00e5913926e63f2973",
+  "gguf": "Inkling-2-Mini-AD-IQ1_S.gguf",
+  "gguf_sha256": "4d3cab7e88016548136e13f7ec465db7fc49ab8cf9559a60f3daad1f3f15c9d5",
+  "template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+  "runtime": "llama.cpp b13083",
+  "device": "iPhone 14 Pro",
+  "configuration": {
+    "channelMode": "native",
+    "reasoningEffort": "none",
+    "context": 2048,
+    "maxTokens": 256,
+    "thermal": 0,
+    "battery": 0.75,
+    "power": 2
+  },
+  "load": {
+    "loadSeconds": 9.205778749999808,
+    "preflightSeconds": 206.2719447090003,
+    "footprint": 559127624
+  },
+  "terminal": {
+    "status": "stopped",
+    "reason": "ThermalRework",
+    "sinceLaunch": 342.16338795799857
+  }
+}

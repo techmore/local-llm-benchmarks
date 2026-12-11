@@ -1,0 +1,28 @@
+FILE: App/Engine.swift
+<<<<<<< SEARCH
+    static func continuation(_ q: GenRequest) -> String {
+        guard let last = q.messages.last else { return "" }
+        return message(last.role, last.text) + generationTail(q.effort)
+    }
+}
+=======
+    static func continuation(_ q: GenRequest) -> String {
+        guard let last = q.messages.last else { return "" }
+        return message(last.role, last.text) + generationTail(q.effort)
+    }
+}
+
+/// ChatML with <think>, as written by Nanbeige's and Qwen's templates. Thinking off pre-fills an empty think block.
+enum ChatMLPrompt {
+    static let defaultSystem = "你是南北阁，一款由BOSS直聘自主研发并训练的专业大语言模型。"
+    static func message(_ r: ChatMessage.Role, _ text: String) -> String { "<|im_start|>\(r.rawValue)\n\(text)<|im_end|>\n" }
+    static func generationTail(_ effort: Effort) -> String {
+        "<|im_start|>assistant\n" + (effort == .none ? "<think>\n\n</think>\n\n" : "<think>\n")
+    }
+    static func render(_ q: GenRequest) -> String {
+        var s = message(.system, q.system?.isEmpty == false ? q.system! : defaultSystem)
+        for m in q.messages where m.role != .system { s += message(m.role, m.text) }
+        return s + generationTail(q.effort)
+    }
+    static func continuation(_ q: GenRequest) -> String {
+        guard let last

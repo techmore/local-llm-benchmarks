@@ -1,0 +1,16 @@
+FILE: App/Models.swift
+<<<<<<< SEARCH
+    /// Switch model: point at its file and move to an engine that can run it (smol-metal runs Inkling only).
+    mutating func select(_ p: ModelProfile) {
+        modelID = p.id
+        modelPath = p.defaultPath
+        if !p.engines.contains(kind) { kind = p.engines.first ?? .llama }
+    }
+=======
+    /// Switch model: point at its file and start on its preferred engine (smol-metal runs Inkling only).
+    mutating func select(_ p: ModelProfile) {
+        modelID = p.id
+        modelPath = p.defaultPath
+        kind = p.engines.first ?? .llama   // a model's first engine is its best one (smol-metal for Inkling)
+    }
+>>>>>>> REPLACE

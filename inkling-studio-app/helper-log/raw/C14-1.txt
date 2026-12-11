@@ -1,0 +1,11 @@
+FILE: App/SettingsView.swift
+<<<<<<< SEARCH
+            Section("Benchmarks") {
+                Stepper("GSM8K questions: \(store.bench.gsmCount)", value: $store.bench.gsmCount, in: 1...30)
+=======
+            Section("Benchmarks") {
+                Button("Use the comparable GSM8K preset (30 questions · thinking low · cap 4096)") {
+                    store.bench.gsmCount = 30; store.bench.gsmEffort = .low; store.bench.gsmMaxTokens = 4096
+                }
+                Stepper("GSM8K questions: \(store.bench.gsmCount)", value: $store.bench.gsmCount, in: 1...30)
+>>>>>>> REPLACE

@@ -1,0 +1,23 @@
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+    if (!ids.empty() && ids.back() == _tText) ch = Answer;
+=======
+    if (!ids.empty() && ids.back() == _tText) ch = Answer;
+    if (_chatml) {   // the prompt opened <think> (thinking on) or closed it (thinking off)
+        ch = Answer;
+        for (auto it = ids.rbegin(); it != ids.rend(); ++it) {
+            if (*it == _tThinkEnd) break;
+            if (*it == _tThinking) { ch = Think; break; }
+        }
+    }
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+        gen.push_back(id);
+=======
+        gen.push_back(id);
+        if (_chatml && id == _tEnd) {
+            flush(ch, true);
+            std::vector<int32_t> tail = [self tokens:"<|im_end|>\n"];
+            feed(tail.data(), (int)tail.size()); finish = @"stop"; clean = true; break;
+        }
+>>>>>>> REPLACE

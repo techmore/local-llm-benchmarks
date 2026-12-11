@@ -1,0 +1,146 @@
+  A1a attempt 1: ok
+{"id": "A1a", "pass": true, "attempts": 1, "tokens": 1938, "seconds": 426, "inkling_lines_added": 25}
+  A6 attempt 1: ok
+{"id": "A6", "pass": true, "attempts": 1, "tokens": 1216, "seconds": 762, "inkling_lines_added": 2}
+  A1b attempt 1: ok
+{"id": "A1b", "pass": true, "attempts": 1, "tokens": 1024, "seconds": 492, "inkling_lines_added": 5}
+  A5 attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A5 attempt 2: ok
+{"id": "A5", "pass": true, "attempts": 2, "tokens": 2913, "seconds": 939, "inkling_lines_added": 6}
+  A1c attempt 1: ok
+{"id": "A1c", "pass": true, "attempts": 1, "tokens": 2392, "seconds": 313, "inkling_lines_added": 0}
+  A1d attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A1d attempt 2: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A1d attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A1d attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A1d", "pass": false, "attempts": 4, "tokens": 7317, "seconds": 516, "inkling_lines_added": 0}
+  A1d attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A1d", "pass": false, "attempts": 1, "tokens": 1581, "seconds": 125, "inkling_lines_added": 0}
+  A1d attempt 1: ok
+{"id": "A1d", "pass": true, "attempts": 1, "tokens": 1381, "seconds": 84, "inkling_lines_added": 0}
+  A3a attempt 1: ok
+{"id": "A3a", "pass": true, "attempts": 1, "tokens": 542, "seconds": 13, "inkling_lines_added": 1}
+  A3b attempt 1: SEARCH block for Bridge/InkBridge.mm matched 0 times (must be exactly once):
+  A3b attempt 2: SEARCH block for Bridge/InkBridge.mm matched 0 times (must be exactly once):
+  A3b attempt 3: SEARCH block for Bridge/InkBridge.mm matched 0 times (must be exactly once):
+  A3b attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3b", "pass": false, "attempts": 4, "tokens": 6991, "seconds": 66, "inkling_lines_added": 0}
+  A3c attempt 1: macOS build failed:
+  A3c attempt 2: macOS build failed:
+  A3c attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3c attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3c", "pass": false, "attempts": 4, "tokens": 8233, "seconds": 53, "inkling_lines_added": 0}
+  A3d attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3d attempt 2: macOS build failed:
+  A3d attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3d attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3d", "pass": false, "attempts": 4, "tokens": 4765, "seconds": 32, "inkling_lines_added": 0}
+  A3e attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 2: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3e", "pass": false, "attempts": 4, "tokens": 9822, "seconds": 84, "inkling_lines_added": 0}
+  A3b attempt 1: ok
+{"id": "A3b", "pass": true, "attempts": 1, "tokens": 1220, "seconds": 23, "inkling_lines_added": 10}
+  A3c attempt 1: ok
+{"id": "A3c", "pass": true, "attempts": 1, "tokens": 1475, "seconds": 21, "inkling_lines_added": 7}
+  A3d attempt 1: ok
+{"id": "A3d", "pass": true, "attempts": 1, "tokens": 1740, "seconds": 32, "inkling_lines_added": 3}
+  A3e attempt 1: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 2: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 3: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+  A3e attempt 4: No edit blocks found. Use the FILE / SEARCH / REPLACE format exactly.
+{"id": "A3e", "pass": false, "attempts": 4, "tokens": 10030, "seconds": 86, "inkling_lines_added": 0}
+  A3c2 attempt 1: ok
+{"id": "A3c2", "pass": true, "attempts": 1, "tokens": 746, "seconds": 12, "inkling_lines_added": 5}
+  A3e attempt 1: ok
+{"id": "A3e", "pass": true, "attempts": 1, "tokens": 1614, "seconds": 35, "inkling_lines_added": 21}
+  A4a attempt 1: ok
+{"id": "A4a", "pass": true, "attempts": 1, "tokens": 1255, "seconds": 28, "inkling_lines_added": 11}
+  A4b attempt 1: ok
+{"id": "A4b", "pass": true, "attempts": 1, "tokens": 644, "seconds": 13, "inkling_lines_added": 6}
+  A4c attempt 1: ok
+{"id": "A4c", "pass": true, "attempts": 1, "tokens": 724, "seconds": 13, "inkling_lines_added": 5}
+  A4d attempt 1: ok
+{"id": "A4d", "pass": true, "attempts": 1, "tokens": 464, "seconds": 9, "inkling_lines_added": 1}
+  B7a attempt 1: ok
+{"id": "B7a", "pass": true, "attempts": 1, "tokens": 624, "seconds": 11, "inkling_lines_added": 4}
+  D1a attempt 1: ok
+{"id": "D1a", "pass": true, "attempts": 1, "tokens": 523, "seconds": 16, "inkling_lines_added": 3}
+  D1b attempt 1: ok
+{"id": "D1b", "pass": true, "attempts": 1, "tokens": 671, "seconds": 17, "inkling_lines_added": 1}
+  D2 attempt 1: ok
+{"id": "D2", "pass": true, "attempts": 1, "tokens": 659, "seconds": 14, "inkling_lines_added": 2}
+  D3 attempt 1: ok
+{"id": "D3", "pass": true, "attempts": 1, "tokens": 988, "seconds": 23, "inkling_lines_added": 7}
+  E1 attempt 1: ok
+{"id": "E1", "pass": true, "attempts": 1, "tokens": 406, "seconds": 12, "inkling_lines_added": 1}
+  E2 attempt 1: ok
+{"id": "E2", "pass": true, "attempts": 1, "tokens": 642, "seconds": 16, "inkling_lines_added": 1}
+  C13 attempt 1: ok
+{"id": "C13", "pass": true, "attempts": 1, "tokens": 394, "seconds": 9, "inkling_lines_added": 1}
+  C14 attempt 1: ok
+{"id": "C14", "pass": true, "attempts": 1, "tokens": 702, "seconds": 15, "inkling_lines_added": 3}
+  F1 attempt 1: ok
+{"id": "F1", "pass": true, "attempts": 1, "tokens": 653, "seconds": 35, "inkling_lines_added": 2}
+  G1 attempt 1: ok
+{"id": "G1", "pass": true, "attempts": 1, "tokens": 431, "seconds": 19, "inkling_lines_added": 1}
+  G2 attempt 1: ok
+{"id": "G2", "pass": true, "attempts": 1, "tokens": 551, "seconds": 24, "inkling_lines_added": 2}
+  G3 attempt 1: ok
+{"id": "G3", "pass": true, "attempts": 1, "tokens": 610, "seconds": 22, "inkling_lines_added": 1}
+  G2b attempt 1: ok
+{"id": "G2b", "pass": true, "attempts": 1, "tokens": 872, "seconds": 33, "inkling_lines_added": 3}
+  H1 attempt 1: ok
+{"id": "H1", "pass": true, "attempts": 1, "tokens": 668, "seconds": 28, "inkling_lines_added": 4}
+  H2 attempt 1: ok
+{"id": "H2", "pass": true, "attempts": 1, "tokens": 362, "seconds": 17, "inkling_lines_added": 1}
+  H3 attempt 1: ok
+{"id": "H3", "pass": true, "attempts": 1, "tokens": 1429, "seconds": 49, "inkling_lines_added": 17}
+  I1 attempt 1: ok
+{"id": "I1", "pass": true, "attempts": 1, "tokens": 385, "seconds": 15, "inkling_lines_added": 1}
+  I2 attempt 1: ok
+{"id": "I2", "pass": true, "attempts": 1, "tokens": 941, "seconds": 40, "inkling_lines_added": 4}
+  I3 attempt 1: ok
+{"id": "I3", "pass": true, "attempts": 1, "tokens": 474, "seconds": 21, "inkling_lines_added": 3}
+  I4 attempt 1: ok
+{"id": "I4", "pass": true, "attempts": 1, "tokens": 788, "seconds": 33, "inkling_lines_added": 3}
+  I5 attempt 1: ok
+{"id": "I5", "pass": true, "attempts": 1, "tokens": 692, "seconds": 27, "inkling_lines_added": 5}
+  I6 attempt 1: ok
+{"id": "I6", "pass": true, "attempts": 1, "tokens": 618, "seconds": 31, "inkling_lines_added": 2}
+  J1 attempt 1: ok
+{"id": "J1", "pass": true, "attempts": 1, "tokens": 1767, "seconds": 64, "inkling_lines_added": 6}
+  J2 attempt 1: ok
+{"id": "J2", "pass": true, "attempts": 1, "tokens": 2557, "seconds": 88, "inkling_lines_added": 40}
+  J3 attempt 1: macOS build failed:
+  J3 attempt 2: macOS build failed:
+  J3 attempt 3: macOS build failed:
+  J3 attempt 4: macOS build failed:
+{"id": "J3", "pass": false, "attempts": 4, "tokens": 5232, "seconds": 89, "inkling_lines_added": 0}
+  K1 attempt 1: ok
+{"id": "K1", "pass": true, "attempts": 1, "tokens": 525, "seconds": 15, "inkling_lines_added": 3}
+  K2 attempt 1: ok
+{"id": "K2", "pass": true, "attempts": 1, "tokens": 725, "seconds": 19, "inkling_lines_added": 1}
+  K3 attempt 1: ok
+{"id": "K3", "pass": true, "attempts": 1, "tokens": 628, "seconds": 15, "inkling_lines_added": 1}
+  K4 attempt 1: ok
+{"id": "K4", "pass": true, "attempts": 1, "tokens": 821, "seconds": 18, "inkling_lines_added": 1}
+  L1 attempt 1: ok
+{"id": "L1", "pass": true, "attempts": 1, "tokens": 431, "seconds": 11, "inkling_lines_added": 1}
+  L2 attempt 1: ok
+{"id": "L2", "pass": true, "attempts": 1, "tokens": 673, "seconds": 13, "inkling_lines_added": 5}
+  M1 attempt 1: ok
+{"id": "M1", "pass": true, "attempts": 1, "tokens": 659, "seconds": 13, "inkling_lines_added": 2}
+  N1 attempt 1: ok
+{"id": "N1", "pass": true, "attempts": 1, "tokens": 411, "seconds": 11, "inkling_lines_added": 2}
+  N2 attempt 1: ok
+{"id": "N2", "pass": true, "attempts": 1, "tokens": 841, "seconds": 15, "inkling_lines_added": 11}
+  N3 attempt 1: ok
+{"id": "N3", "pass": true, "attempts": 1, "tokens": 676, "seconds": 11, "inkling_lines_added": 6}
+  O1 attempt 1: ok
+{"id": "O1", "pass": true, "attempts": 1, "tokens": 629, "seconds": 12, "inkling_lines_added": 2}
+  P1 attempt 1: ok
+{"id": "P1", "pass": true, "attempts": 1, "tokens": 1231, "seconds": 27, "inkling_lines_added": 18}
+  P2 attempt 1: ok
+{"id": "P2", "pass": true, "attempts": 1, "tokens": 863, "seconds": 19, "inkling_lines_added": 6}

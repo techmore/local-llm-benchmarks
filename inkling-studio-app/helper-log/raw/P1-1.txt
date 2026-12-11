@@ -1,0 +1,27 @@
+FILE: App/Models.swift
+<<<<<<< SEARCH
+    var prefillTps: Double { prefillSeconds > 0 ? Double(promptTokens) / prefillSeconds : 0 }
+}
+=======
+    var prefillTps: Double { prefillSeconds > 0 ? Double(promptTokens) / prefillSeconds : 0 }
+}
+
+extension TurnStats {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        engine = try c.decode(String.self, forKey: .engine)
+        promptTokens = try c.decode(Int.self, forKey: .promptTokens)
+        reusedTokens = try c.decodeIfPresent(Int.self, forKey: .reusedTokens) ?? 0
+        prefillSeconds = try c.decode(Double.self, forKey: .prefillSeconds)
+        generatedTokens = try c.decode(Int.self, forKey: .generatedTokens)
+        thinkingTokens = try c.decodeIfPresent(Int.self, forKey: .thinkingTokens) ?? 0
+        decodeSeconds = try c.decode(Double.self, forKey: .decodeSeconds)
+        firstAnswerSeconds = try c.decodeIfPresent(Double.self, forKey: .firstAnswerSeconds)
+        finish = try c.decodeIfPresent(String.self, forKey: .finish) ?? ""
+        thinkingCut = try c.decodeIfPresent(Bool.self, forKey: .thinkingCut) ?? false
+        engineSeconds = try c.decodeIfPresent(Double.self, forKey: .engineSeconds) ?? 0
+        cacheHits = try c.decodeIfPresent(Int.self, forKey: .cacheHits) ?? 0
+        cacheMisses = try c.decodeIfPresent(Int.self, forKey: .cacheMisses) ?? 0
+    }
+}
+>>>>>>> REPLACE

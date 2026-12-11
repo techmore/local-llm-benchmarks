@@ -1,0 +1,10 @@
+FILE: App/BenchView.swift
+<<<<<<< SEARCH
+        case .gsm8k: return "\(b.gsmCount) questions · thinking: \(b.gsmEffort.label.lowercased()) · up to \(b.gsmMaxTokens) tokens each"
+        case .prompts: return "thinking off · up to \(store.engine.maxTokens) tokens each"
+        case .multiIF: return "9 turns · thinking: \(b.multiEffort.label.lowercased()) · up to \(b.multiMaxTokens) tokens each"
+=======
+        case .gsm8k: return "\(who) · \(b.gsmCount) questions · thinking: \(b.gsmEffort.label.lowercased()) · up to \(b.gsmMaxTokens) tokens each"
+        case .prompts: return "\(who) · thinking off · up to \(store.engine.maxTokens) tokens each"
+        case .multiIF: return "\(who) · 9 turns · thinking: \(b.multiEffort.label.lowercased()) · up to \(b.multiMaxTokens) tokens each"
+>>>>>>> REPLACE

@@ -1,0 +1,21 @@
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+        if (id == _tThinking) { flush(ch, true); ch = Think; }
+=======
+        if (id == _tThinking) { flush(ch, true); ch = Think; }
+        else if (_chatml && id == _tThinkEnd) { flush(ch, true); ch = Answer; }
+>>>>>>> REPLACE
+
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+            std::vector<int32_t> close = [self tokens:"
+=======
+            std::vector<int32_t> close = [self tokens:_chatml ? "\n</think>\n\n" : "
+>>>>>>> REPLACE
+
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+    if (!clean) _pendingClose = "
+=======
+    if (!clean) _pendingClose = _chatml ? "<|im_end|>\n" : "
+>>>>>>> REPLACE

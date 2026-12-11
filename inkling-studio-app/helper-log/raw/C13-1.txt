@@ -1,0 +1,6 @@
+FILE: App/Bench.swift
+<<<<<<< SEARCH
+            r.config += " · cap \(bs.multiMaxTokens)"
+=======
+            r.config += " · cap \(bs.multiMaxTokens) · fixture multi.json 9 turns sha dad86991"
+>>>>>>> REPLACE

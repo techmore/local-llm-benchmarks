@@ -1,0 +1,6 @@
+FILE: App/Models.swift
+<<<<<<< SEARCH
+        case .smol: "\(cacheMiB >= 1024 && cacheMiB % 1024 == 0 ? "\(cacheMiB / 1024) GiB" : "\(cacheMiB) MiB") cache\(mlock ? " locked" : "") · \(ioThreads) readers · batch \(ubatch)"
+=======
+        case .smol: "\(cacheMiB >= 1024 && cacheMiB % 1024 == 0 ? "\(cacheMiB / 1024) GiB" : "\(cacheMiB) MiB") cache\(mlock ? " locked" : "") · \(ioThreads) readers · batch \(ubatch)\(missDefer > 0 ? String(format: " · defer %.2f", missDefer) : "")"
+>>>>>>> REPLACE

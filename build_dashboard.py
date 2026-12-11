@@ -12,7 +12,9 @@ METRICS = {"first":"First text (s)", "prefill":"Prefill (tok/s)", "decode":"Deco
            "completed_per_min":"Completed replies per minute", "correct_per_min":"Strictly correct replies per minute",
            "cooling_s":"Estimated between-turn cooling wait (s)",
            "wait_inclusive_first_s":"First text including wait (s)", "ready_to_submit_s":"Wait before submission (s)",
-           "content":"Content accuracy (%)", "hit":"Cache hits (%)", "reads":"Expert reads (GiB)"}
+           "content":"Content accuracy (%)", "hit":"Cache hits (%)", "reads":"Expert reads (GiB)",
+           "prefill_tps":"Prefill (tok/s)", "decode_tps":"Decode (tok/s)", "visible_tokens":"Visible tokens",
+           "hit_1GiB":"1 GiB cache hits (%)", "hit_2GiB":"2 GiB cache hits (%)", "hit_3GiB":"3 GiB cache hits (%)"}
 
 def prefix_arm(arm):
     stages = {}
@@ -76,6 +78,7 @@ def paced_trial(root):
 
 def build():
     events = [json.loads(s) for s in (ROOT/"progress.jsonl").read_text().splitlines() if s.strip()]
+    events = [event for event in events if set(event) != {"time", "event", "summary"}]
     for event in events:
         if datetime.fromisoformat(event["published_at"]).utcoffset() is None:
             raise ValueError("Timestamp needs a timezone")

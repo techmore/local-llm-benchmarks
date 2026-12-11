@@ -1,0 +1,11 @@
+FILE: App/Models.swift
+<<<<<<< SEARCH
+    var thinkingCut: Bool = false
+    var decodeTps: Double { decodeSeconds > 0 ? Double(generatedTokens) / decodeSeconds : 0 }
+=======
+    var thinkingCut: Bool = false
+    var engineSeconds: Double = 0   // local engines: part of decodeSeconds inside the engine
+    var cacheHits = 0
+    var cacheMisses = 0
+    var decodeTps: Double { decodeSeconds > 0 ? Double(generatedTokens) / decodeSeconds : 0 }
+>>>>>>> REPLACE

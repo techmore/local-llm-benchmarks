@@ -1,0 +1,25 @@
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+        if (id == _tThinking) { flush(ch, true); ch = Think; }
+        else if (id == _tText) { flush(ch, true); ch = Answer; }
+=======
+        if (id == _tThinking) { flush(ch, true); ch = Think; }
+        else if (_chatml && id == _tThinkEnd) { flush(ch, true); ch = Answer; }
+        else if (id == _tText) { flush(ch, true); ch = Answer; }
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+        if (thinkBudget > 0 && ch == Think && nThink >= thinkBudget) {
+            // Budget spent: close thinking and open the answer, as the chat template writes them.
+            flush(ch, true);
+            std::vector<int32_t> close = [self tokens:"<|end_message|><|message_model|><|content_text|>"];
+=======
+        if (thinkBudget > 0 && ch == Think && nThink >= thinkBudget) {
+            // Budget spent: close thinking and open the answer, as the chat template writes them.
+            flush(ch, true);
+            std::vector<int32_t> close = [self tokens:_chatml ? "\n</think>\n\n" : "<|end_message|><|message_model|><|content_text|>"];
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+    if (!clean) _pendingClose = "<|end_message|><|content_model_end_sampling|>";
+=======
+    if (!clean) _pendingClose = _chatml ? "<|im_end|>\n" : "<|end_message|><|content_model_end_sampling|>";
+>>>>>>> REPLACE

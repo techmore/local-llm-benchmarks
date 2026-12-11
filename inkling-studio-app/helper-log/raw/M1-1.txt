@@ -1,0 +1,8 @@
+FILE: App/Bench.swift
+<<<<<<< SEARCH
+                itemIndex = 4; itemLabel = "Hard task (GSM8K q\(q.index), thinking low)"
+                if let res = await turn(GenRequest(messages: [(.user, Fixtures.gsmPrompt(q))], effort: .low, maxTokens: bs.gsmMaxTokens, temperature: 0)) {
+=======
+                itemIndex = 4; itemLabel = "Hard task (GSM8K q\(q.index), thinking low, up to 2048 tokens)"
+                if let res = await turn(GenRequest(messages: [(.user, Fixtures.gsmPrompt(q))], effort: .low, maxTokens: 2048, temperature: 0)) {
+>>>>>>> REPLACE

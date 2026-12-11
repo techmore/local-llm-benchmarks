@@ -1,0 +1,17 @@
+FILE: App/ModelProfile.swift
+<<<<<<< SEARCH
+    static let all: [ModelProfile] = [
+        ModelProfile(id: "inkling-2-mini", name: "Inkling 2 Mini", fileName: DeviceInfo.modelFile, sha256: "7f6716b2c1afcd00cedf3ca49e2ac61c19074c7eea01f81ab2e4498968d40529", engines: [.smol, .llama, .server], format: .inkling, defaultEffort: .none),
+        ModelProfile(id: "lfm3", name: "LFM3", fileName: "LFM3.gguf", sha256: nil, engines: [.llama, .server], format: .lfm, defaultEffort: .none),
+        ModelProfile(id: "qwen4", name: "Qwen 4", fileName: "Qwen4.gguf", sha256: nil, engines: [.llama, .server], format: .chatml, defaultEffort: .none)
+    ]
+=======
+    static let fallback = ModelProfile(id: "inkling-2-mini", name: "Inkling 2 Mini", fileName: DeviceInfo.modelFile, sha256: "7f6716b2c1afcd00cedf3ca49e2ac61c19074c7eea01f81ab2e4498968d40529", engines: [.smol, .llama, .server], format: .inkling, defaultEffort: .none)
+    static let all: [ModelProfile] = load()
+
+    private static func load() -> [ModelProfile] {
+        guard let url = Bundle.main.url(forResource: "models", withExtension: "json"), let data = try? Data(contentsOf: url) else { return [fallback] }
+        let decoded = (try? JSONDecoder().decode([ModelProfile].self, from: data)) ?? []
+        return decoded.isEmpty ? [fallback] : decoded
+    }
+>>>>>>> REPLACE

@@ -1,0 +1,11 @@
+{"event":"verifyStart","sinceLaunch":0.0093564999988302588,"pid":3407}
+{"bytes":7664593536,"sinceLaunch":7.2186933330012835,"event":"verified","pid":3407}
+{"maxTokens":256,"reasoningEffort":"none","channelMode":"native","pid":3407,"event":"runStart","context":2048,"power":1,"battery":0.94999998807907104,"sinceLaunch":7.3302567499995348,"thermal":0}
+{"preflightSeconds":0.00044066699774703011,"pid":3407,"sinceLaunch":17.791883833000611,"event":"loaded","footprint":563781256,"loadSeconds":10.460841749998508}
+{"pid":3407,"id":"1582:0:en\/1","freshTokens":109,"cachedTokens":0,"event":"submit","resetBefore":true,"sinceLaunch":17.817452957999194,"thermal":0}
+{"id":"1582:0:en\/1","generatedTokens":256,"decodeSeconds":227.8611209160008,"finishReason":"length","event":"answer","completed":true,"reply":"","peakBytes":574873272,"visibleTokens":0,"freshTokens":109,"prefillSeconds":112.18796024999756,"turnSeconds":340.04908116599836,"thermal":1,"sinceLaunch":357.86784066599648,"firstVisibleSeconds":null,"pid":3407,"hasVisibleAnswer":false,"hiddenTokens":254}
+{"id":"1582:0:en\/1","thermal":{"hotSecondsUpper":0,"hotSecondsLower":0,"endingThermal":1,"maxSampleGapSeconds":0.25503329200000735,"maximumThermal":1},"recoverySeconds":6.6249995143152773e-06,"event":"gate","sinceLaunch":357.87050195800111,"pid":3407}
+{"pid":3407,"id":"1582:0:en\/2","freshTokens":131,"cachedTokens":0,"event":"submit","resetBefore":false,"sinceLaunch":358.40699995799514,"thermal":1}
+{"id":"1582:0:en\/2","generatedTokens":42,"decodeSeconds":32.15156662499794,"finishReason":"ThermalRework","event":"answer","completed":false,"reply":"","peakBytes":574906040,"visibleTokens":0,"freshTokens":131,"prefillSeconds":133.54987495900423,"turnSeconds":165.70144158400217,"thermal":2,"sinceLaunch":523.96906229099841,"firstVisibleSeconds":null,"pid":3407,"hasVisibleAnswer":false,"hiddenTokens":40}
+{"id":"1582:0:en\/2","thermal":{"hotSecondsUpper":30.010114624994458,"hotSecondsLower":30.004663791994972,"endingThermal":2,"maxSampleGapSeconds":0.25510075000056531,"maximumThermal":2},"recoverySeconds":5.708003300242126e-06,"event":"gate","sinceLaunch":523.97032154099725,"pid":3407}
+{"status":"stopped","sinceLaunch":523.97044954099692,"reason":"ThermalRework","event":"end","pid":3407}

@@ -1,0 +1,7 @@
+FILE: App/Bench.swift
+<<<<<<< SEARCH
+        var r = Receipt(test: test, device: DeviceInfo.name, deviceKind: DeviceInfo.kind, engine: es.kind.label, config: es.configKey)
+=======
+        var r = Receipt(test: test, device: DeviceInfo.name, deviceKind: DeviceInfo.kind, engine: es.kind.label, config: es.configKey)
+        r.model = es.profile.id
+>>>>>>> REPLACE

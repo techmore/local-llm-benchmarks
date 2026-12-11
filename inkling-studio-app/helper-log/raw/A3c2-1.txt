@@ -1,0 +1,13 @@
+FILE: Bridge/InkBridge.mm
+<<<<<<< SEARCH
+        const int32_t id = sampleToken(lg, nv, temperature, rng);
+        gen.push_back(id);
+=======
+        const int32_t id = sampleToken(lg, nv, temperature, rng);
+        gen.push_back(id);
+        if (_chatml && id == _tEnd) {
+            flush(ch, true);
+            std::vector<int32_t> tail = [self tokens:"<|im_end|>\n"];
+            feed(tail.data(), (int)tail.size()); finish = @"stop"; clean = true; break;
+        }
+>>>>>>> REPLACE
