@@ -433,3 +433,9 @@ Every model ran on the same engine, one at a time, with the Mac otherwise idle. 
 - **LA-REAP-64E:** pruning to 64 experts broke it for agent work, consistent with the MAPLE prune result.
 - **Not run:** gpt-oss-20b and Qwen 3.6 35B-A3B (the user expected both to lose, and the files were deleted to make room); Qwen 4 (a 32 GB GGUF; the user skipped it).
 - Receipts: `receipts-bakeoff/`.
+
+### Layer-specific A16 tuning references
+
+Keep all three visits to each looped layer during the next timing probes. The earlier two-pass and hybrid results both lost answer quality. The current A16 test keeps the checkpoint and prompt fixed while measuring each prefill microbatch, including requested expert bytes, time spent waiting for reads, and time to first visible text. An opt-in candidate switches off speculative contiguous reads while retaining demand reads. [Matched A16 prompt and thermal result](iphone14-bonsai-smol-multi-if.md)
+
+The prefetchable Inkling store uses separate per-layer expert files, calibrated 4-bit resident projections for its phone-small profile, and NVFP4 copies of physical layers 20–23. Its author reports data for iPhone 15 Plus and tests agreement with the original engine. For the existing Bonsai GGUF, the smallest transferable experiment is improving which expert reads enter the cache or overlap GPU work while holding routing, weights and all loop passes fixed. The A16 measurements should establish whether this saves time before trying a new file format. [Prefetchable Inkling store](https://huggingface.co/jalenluorion/Inkling-2-Mini-prefetchable-store)
