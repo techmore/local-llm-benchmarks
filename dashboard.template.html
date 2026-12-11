@@ -457,16 +457,17 @@ function expertCachePlot(group,experiment) {
  if (!event) return;
  const metal = experiment === 'metal_profile';
  const sprint = experiment === 'deferred_cache';
+ const a16 = experiment === 'a16_wide';
  const policy = metal || experiment === 'decode_policy';
  const panel = node('section',undefined,'prefix-plot');
- panel.id = sprint ? 'iphone-deferred' : metal ? 'iphone-metal' : policy ? 'iphone-decode-policy' : 'iphone-expert-cache';
+ panel.id = a16 ? 'iphone-a16' : sprint ? 'iphone-deferred' : metal ? 'iphone-metal' : policy ? 'iphone-decode-policy' : 'iphone-expert-cache';
  panel.style.scrollMarginTop = '48px';
- const title = sprint ? 'Qwen4 · deferred waits and cache size' : metal ? 'Qwen4 · Metal decode profile' : policy ? 'Qwen4 · retention and GPU overlap' : 'Qwen4 · expert cache and decode speed';
+ const title = a16 ? 'A16 · wide Q2_K dispatch and prefill' : sprint ? 'Qwen4 · deferred waits and cache size' : metal ? 'Qwen4 · Metal decode profile' : policy ? 'Qwen4 · retention and GPU overlap' : 'Qwen4 · expert cache and decode speed';
  panel.append(node('h3',title),node('p',event.decision,'sub'));
  const table = document.createElement('table');
  table.createCaption().textContent = event[experiment].caption;
  const head = table.createTHead().insertRow();
- const columns = metal ? ['Run','Tokens/s','Fetch ms','Wait ms'] : [policy ? 'Policy' : 'Cache','Tokens/s','Hits','Peak GiB'];
+ const columns = a16 ? ['Trial','Decode tok/s','Prefill s','First text s'] : metal ? ['Run','Tokens/s','Fetch ms','Wait ms'] : [policy ? 'Policy' : 'Cache','Tokens/s','Hits','Peak GiB'];
  for (const label of columns) {
   const header = node('th',label);
   header.scope = 'col';
@@ -474,6 +475,7 @@ function expertCachePlot(group,experiment) {
  }
  const body = table.createTBody();
  const ceiling = Math.max(2.5,...event.series.map(entry => entry.metrics.decode));
+ const longestPrefill = a16 ? Math.max(...event.series.map(entry => entry.metrics.prefill_s)) : 0;
  for (const {label,metrics,profile} of event.series) {
   const row = body.insertRow();
   const name = node('th',label);
@@ -484,7 +486,18 @@ function expertCachePlot(group,experiment) {
   const bar = node('span',undefined,policy && metrics.decode <= 2 ? 'prefix-fill' : 'prefix-fill reuse');
   bar.style.width = (100 * metrics.decode / ceiling) + '%';
   meter.append(bar);
-  speed.append(metrics.decode.toFixed(policy || sprint ? 3 : 2),meter);
+  speed.append(metrics.decode.toFixed(policy || sprint || a16 ? 3 : 2),meter);
+  if (a16) {
+   const time = row.insertCell();
+   const track = node('div',undefined,'prefix-meter');
+   const duration = node('span',undefined,'prefix-fill');
+   duration.style.width = 100 * metrics.prefill_s / longestPrefill + '%';
+   track.append(duration);
+   time.append(metrics.prefill_s.toFixed(2),track);
+   row.insertCell().textContent = metrics.first.toFixed(2);
+   row.title = 'Peak ' + metrics.memory.toFixed(2) + ' GiB · decode hits ' + metrics.hit.toFixed(1) + '%';
+   continue;
+  }
   if (metal) {
    row.insertCell().textContent = profile.fetch.toFixed(1);
    row.insertCell().textContent = profile.wait.toFixed(1);
@@ -547,6 +560,7 @@ function comparison(device) {
   group.id='iphone-checkpoints';
   group.setAttribute('aria-label','iPhone optimization and quality plots');
   deferredTurns(group);
+  expertCachePlot(group,'a16_wide');
   expertCachePlot(group,'deferred_cache');
   expertCachePlot(group,'metal_profile');
   expertCachePlot(group,'decode_policy');
@@ -609,7 +623,7 @@ function navigate() {
  for (const link of document.querySelectorAll('nav a')) {
   if (link.hash === '#'+activeID) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
  }
- if (['iphone','iphone-checkpoints','iphone-paced-nine','iphone-deferred','iphone-expert-cache','iphone-decode-policy','iphone-metal','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
+ if (['iphone','iphone-checkpoints','iphone-paced-nine','iphone-a16','iphone-deferred','iphone-expert-cache','iphone-decode-policy','iphone-metal','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }
