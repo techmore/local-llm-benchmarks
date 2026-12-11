@@ -455,23 +455,25 @@ function compactNinePlot(group) {
 function expertCachePlot(group,experiment) {
  const event = events.findLast(item => item.device === devices[0] && item[experiment]);
  if (!event) return;
- const policy = experiment === 'decode_policy';
+ const metal = experiment === 'metal_profile';
+ const policy = metal || experiment === 'decode_policy';
  const panel = node('section',undefined,'prefix-plot');
- panel.id = policy ? 'iphone-decode-policy' : 'iphone-expert-cache';
+ panel.id = metal ? 'iphone-metal' : policy ? 'iphone-decode-policy' : 'iphone-expert-cache';
  panel.style.scrollMarginTop = '48px';
- const title = policy ? 'Qwen4 · retention and GPU overlap' : 'Qwen4 · expert cache and decode speed';
+ const title = metal ? 'Qwen4 · Metal decode profile' : policy ? 'Qwen4 · retention and GPU overlap' : 'Qwen4 · expert cache and decode speed';
  panel.append(node('h3',title),node('p',event.decision,'sub'));
  const table = document.createElement('table');
  table.createCaption().textContent = event[experiment].caption;
  const head = table.createTHead().insertRow();
- for (const label of [policy ? 'Policy' : 'Cache','Tokens/s','Hits','Peak GiB']) {
+ const columns = metal ? ['Run','Tokens/s','Fetch ms','Wait ms'] : [policy ? 'Policy' : 'Cache','Tokens/s','Hits','Peak GiB'];
+ for (const label of columns) {
   const header = node('th',label);
   header.scope = 'col';
   head.append(header);
  }
  const body = table.createTBody();
  const ceiling = Math.max(2.5,...event.series.map(entry => entry.metrics.decode));
- for (const {label,metrics} of event.series) {
+ for (const {label,metrics,profile} of event.series) {
   const row = body.insertRow();
   const name = node('th',label);
   name.scope = 'row';
@@ -482,9 +484,15 @@ function expertCachePlot(group,experiment) {
   bar.style.width = (100 * metrics.decode / ceiling) + '%';
   meter.append(bar);
   speed.append(metrics.decode.toFixed(policy ? 3 : 2),meter);
-  row.insertCell().textContent = metrics.hit.toFixed(1)+'%';
-  row.insertCell().textContent = metrics.memory.toFixed(2);
-  row.title = 'Prefill ' + metrics.prefill_s.toFixed(2) + ' s · expert reads ' + metrics.reads.toFixed(2) + ' GiB';
+  if (metal) {
+   row.insertCell().textContent = profile.fetch.toFixed(1);
+   row.insertCell().textContent = profile.wait.toFixed(1);
+   row.title = 'Expert command buffer ' + profile.expert.toFixed(1) + ' ms/token · Peak ' + metrics.memory.toFixed(2) + ' GiB';
+  } else {
+   row.insertCell().textContent = metrics.hit.toFixed(1)+'%';
+   row.insertCell().textContent = metrics.memory.toFixed(2);
+   row.title = 'Prefill ' + metrics.prefill_s.toFixed(2) + ' s · expert reads ' + metrics.reads.toFixed(2) + ' GiB';
+  }
  }
  panel.append(table,source(event.report,'Run report'),' · ',source(event.raw,'Raw data'));
  group.append(panel);
@@ -501,6 +509,7 @@ function comparison(device) {
  if (phone) {
   group.id='iphone-checkpoints';
   group.setAttribute('aria-label','iPhone optimization and quality plots');
+  expertCachePlot(group,'metal_profile');
   expertCachePlot(group,'decode_policy');
   expertCachePlot(group,'expert_cache');
   iphoneSpeedPlot(group);
@@ -560,7 +569,7 @@ function navigate() {
  for (const link of document.querySelectorAll('nav a')) {
   if (link.hash === '#'+activeID) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
  }
- if (['iphone','iphone-checkpoints','iphone-expert-cache','iphone-decode-policy','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
+ if (['iphone','iphone-checkpoints','iphone-expert-cache','iphone-decode-policy','iphone-metal','iphone-prefix-quality','iphone-paced-prefix-quality','iphone-lfm3-quality','iphone-inkling-quality','m1-pro','iterations','changes'].includes(id)) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({block:'start'}));
  }
 }
